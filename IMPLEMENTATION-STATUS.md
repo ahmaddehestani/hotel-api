@@ -1,3 +1,147 @@
+# وضعیت پیاده‌سازی — Snapshot مبنا
+
+این سند سه وضعیت مستقل را گزارش می‌کند: وجود قابلیت در سورس، انطباق ایستای سورس با نیازمندی هدف، و راستی‌آزمایی runtime. وجود کلاس یا route به‌تنهایی اثبات رفتار اجراشده نیست. CURRENT-PROJECT-AUDIT.md snapshot تاریخی Commit مبناست؛ نتیجه‌های گزارش‌های قدیمی‌تر نیز در انتهای این فایل آرشیو شده‌اند و وضعیت جاری محسوب نمی‌شوند.
+
+## Baseline Implementation Snapshot
+
+| شاخص | مقدار مبنا و شاهد |
+|---|---|
+| Repository / Branch / Commit | ahmaddehestani/hotel-api / master / a7fbbdbda63c6be90f2cd3ac3499f50713173c66 |
+| تاریخ ممیزی | 2026-12-05، تاریخ ثبت ممیزی در این گفتگو؛ خود فایل ممیزی تاریخ مستقل در سرصفحه ندارد |
+| PHP هدف | 8.3؛ نسخهٔ runtime در محیط ممیزی در دسترس نبود |
+| Laravel در composer.lock | 13.45.0؛ مقدار نصب‌شده در محیط ممیزی UNKNOWN |
+| دیتابیس هدف | MySQL؛ اتصال، نسخهٔ سرور، schema زنده و migrationهای اعمال‌شده UNKNOWN |
+| بسته‌های اصلی قفل‌شده | Sanctum 4.5.0؛ Spatie Permission 8.5.2؛ Spatie Media Library 11.23.15؛ Spatie Query Builder 7.3.5؛ L5-Swagger 12.0.1؛ swagger-php 7.11.0؛ PHPUnit 12.5.45 |
+| Routeهای نام‌گذاری‌شده | 98: تعداد 12 route عمومی/سلامت و 86 route مدیریتی؛ login از گروه احراز‌شده مستثنا و 85 route دیگر زیر auth:sanctum و role:admin هستند |
+| عملیات OpenAPI | 145 جفت method/path در JSON ایستا، با احتساب HEAD؛ تطبیق ایستا با routeها گزارش شده، نه اجرای HTTP |
+| Migrationها | 18 فایل PHP در database/migrations در درخت Commit مبنا |
+| Modelها | 14 فایل PHP در app/Models |
+| Form Requestها | 28 فایل PHP در app/Http/Requests بر اساس درخت Git Commit مبنا؛ متن ممیزی عدد 29 را گزارش کرده است. این اختلاف حل‌نشده حفظ می‌شود و شمارش سورس 28 است |
+| API Resourceها | 27 فایل PHP در app/Http/Resources |
+| تست‌های تعریف‌شده | 75 متد آزمون: 74 Feature در 14 فایل و یک Unit نمونه؛ همچنین 19 فایل PHP در tests. تعریف تست معادل اجرای موفق نیست |
+| صفحات مستقل مستندات API | 98 فایل route در docs/routes، یکی برای هر route نام‌گذاری‌شده |
+| Swagger / OpenAPI | L5-Swagger و Attributeهای OpenAPI 3.1 در سورس/lock وجود دارند؛ JSON، UI و Feature Test در محیط ممیزی اجرا نشدند |
+| اجرای PHP در محیط ممیزی | اجرا نشد؛ PHP و Composer در PATH آن محیط نبودند. PHP هدف 8.3 در runtime واقعی تأیید نشد |
+| اجرای MySQL و schema | هیچ اتصال یا query دیتابیس انجام نشد؛ وضعیت اتصال و migrationهای اعمال‌شده UNKNOWN |
+| اجرای PHPUnit در محیط ممیزی | تستی اجرا نشد؛ Passed/Failed/Skipped/Assertions این ممیزی UNKNOWN |
+| روش شمارش | درخت GitHub در Commit مبنا شامل 408 blob و 57 ورودی directory بود؛ شمارش فایل‌ها از blobها و شمارش‌های عملیاتی از CURRENT-PROJECT-AUDIT.md است |
+
+### بسته‌های مهم و تفکیک نسخه‌ها
+
+نسخه‌های بالا نسخه‌های قفل‌شده در composer.lock هستند، نه ادعای نصب یا اجرا در محیط مالک. نسخه هدف PHP در composer.json برابر ^8.3 و config.platform.php برابر 8.3.0 گزارش شده است. ممیزی ایستا سازگاری constraintهای lock را با PHP 8.3 بررسی کرد، اما runtime PHP 8.3، composer install/check-platform-reqs، Artisan، HTTP و اجرای برنامه را در محیط ممیزی تأیید نکرد.
+
+### تعریف وضعیت‌ها
+
+**Current Implementation Status** بر کد موجود در Commit مبنا دلالت دارد:
+
+- IMPLEMENTED: مسیر اصلی قابلیت در سورس وجود دارد؛ این برچسب کیفیت نهایی یا اجرای موفق را ثابت نمی‌کند.
+- PARTIAL: بخشی از قابلیت کدنویسی شده ولی مسیر یا الزام مهمی ناقص است.
+- NOT_IMPLEMENTED: قابلیت اجرایی در سورس وجود ندارد.
+- DOCUMENTED_ONLY: کد اجرایی پیدا نشده و قابلیت فقط به‌صورت نیاز/برنامه در مستندات آمده است.
+- UNKNOWN: شواهد سورس برای تعیین وضعیت کافی نیست.
+
+**Target Requirements Compliance** نسبت به تصمیمات APPROVED در HOTEL-API-MASTER-SPEC.md و DECISIONS.md است:
+
+- COMPLETE: شواهد ایستای کد، محدودهٔ مصوب را پوشش می‌دهد.
+- PARTIAL: بخشی از نیاز مصوب پوشش داده شده است.
+- NOT_MET: نیاز اصلی غایب یا با تصمیم مصوب متعارض است.
+- UNKNOWN: نیاز یا شواهد کافی برای نتیجه وجود ندارد.
+
+**Runtime Verification** فقط نتیجه اجرای واقعی را نشان می‌دهد:
+
+- VERIFIED: رفتار در محیط متناسب اجرا و تأیید شده است.
+- PARTIALLY_VERIFIED: اجرای بخشی از مسیرها انجام شده ولی دامنه کامل یا محیط هدف پوشش ندارد.
+- NOT_RUN: در ممیزی مبنا قابلیت اجرا نشده است.
+- UNKNOWN: وضعیت runtime/دیتابیس/production قابل تعیین نبوده است.
+
+در ماتریس، استناد به فایل و وجود تست «شاهد سورس» است. هیچ‌یک به‌تنهایی VERIFIED نیست. خروجی runtime تاریخی در آرشیو انتهای سند است و به این Snapshot تعمیم داده نمی‌شود.
+
+## ماتریس وضعیت ماژول‌ها
+
+| Module | Current Implementation Status | Target Requirements Compliance | Existing Code Evidence | Missing Requirements | Test Coverage | Runtime Verification | Planned Phase |
+|---|---|---|---|---|---|---|---|
+| Core API Architecture | PARTIAL | PARTIAL | routes/api/v1.php؛ ApiBaseController؛ 28 Request فایل‌شماری‌شده؛ 27 Resource؛ Controllerهای V1 | Controllerهای فعلی عمدتاً Eloquent مستقیم‌اند؛ Service دامنه‌ای فقط برای نشست‌ها دیده شده؛ Service برای منطق پیچیدهٔ جدید هدف است، نه مجوز بازنویسی CRUD سالم | ApiExceptionResponseTest و تست‌های Feature؛ تعریف شده، اجرا نشده | NOT_RUN | نگهداری در همه فازها؛ بازبینی نهایی Phase 19 |
+| Authentication and Admin Sessions | PARTIAL | PARTIAL | app/Http/Controllers/Api/V1/Admin/AuthController.php؛ app/Services/UserSessionService.php؛ config/sanctum.php؛ personal_access_tokens migration؛ 6 route احراز/نشست | expiration سراسری null است؛ عمر ۳۰روزه، تغییر رمز با رمز فعلی و ابطال همه توکن‌ها در سورس نیست | AdminAuthenticationTest و AdminUserSessionManagementTest | NOT_RUN | Phase 06.2 |
+| User Management | IMPLEMENTED | COMPLETE | app/Http/Controllers/Api/V1/Admin/UserController.php؛ app/Http/Requests/AdminUserRequest.php؛ app/Http/Resources/AdminUserResource.php؛ 4 route مدیریتی | محدودهٔ مصوب موجود: حساب عادی فقط از مدیریت، بدون role assignment؛ حذف/غیرفعال‌سازی خارج از تصمیم مصوب این ماژول است | AdminUserSessionManagementTest | NOT_RUN | حفظ وضعیت؛ الزامات امنیتی مرتبط Phase 06.2 |
+| Admin Bootstrap and Seeder | PARTIAL | NOT_MET | app/Console/Commands/CreateAdminCommand.php؛ database/seeders/AdminUserSeeder.php؛ DatabaseSeeder.php | مسیر تعاملی admin:create هست؛ AdminUserSeeder دارای credential ثابت است و نباید در محیط عملیاتی با آن seed شود | تست اختصاصی فرمان در audit یافت نشد | NOT_RUN | Phase 06.2 |
+| Role and Permission | IMPLEMENTED | PARTIAL | app/Models/User.php؛ alias نقش در app/Http/Kernel.php؛ migrationهای Spatie | API مدیریت عمدتاً role را بررسی می‌کند و permission ریزدانه ندارد؛ تعداد حساب admin در DB زنده UNKNOWN؛ نقش جدید خارج از محدوده است | تست احراز؛ تست اختصاصی Role/Permission یافت نشد | UNKNOWN | Phase 06.2 فقط برای hardening مجاز؛ حفظ ساختار |
+| Cities, Provinces and Streets | IMPLEMENTED | PARTIAL | app/Models/Province.php، app/Models/City.php، app/Models/Street.php؛ migrations 2026_12_02_000001 تا 000002 و جغرافیای قبلی؛ Public/Admin Controllers و Requests | کد Phase 06 وجود دارد؛ نگاشت رکوردهای قدیمی به استان و اعمال migration روی MySQL معلوم نیست؛ اشکال street_id در ماژول هتل ثبت شده | GeographyApiTest؛ GeographyHotelMasterDataApiTest | NOT_RUN | Phase 06 کد موجود؛ بررسی نگاشت/محیط در 06.2 |
+| Hotel Types | IMPLEMENTED | PARTIAL | app/Models/HotelType.php؛ app/Http/Controllers/Api/V1/HotelTypeController.php و Admin/HotelTypeController.php؛ app/Http/Requests/HotelTypeRequest.php؛ migration 2026_12_02_000003 | داده اولیه نام/slug انواع را مالک تعیین می‌کند؛ migration واقعی و مقدارهای جاری DB UNKNOWN | GeographyHotelMasterDataApiTest | NOT_RUN | Phase 06 کد موجود؛ داده‌گذاری/راستی‌آزمایی طبق مالک |
+| Hotel Management | IMPLEMENTED | PARTIAL | app/Models/Hotel.php؛ app/Http/Controllers/Api/V1/Admin/HotelController.php؛ app/Http/Requests/HotelRequest.php؛ app/Http/Resources/HotelResource.php و AdminHotelResource.php؛ migrations hotels و 2026_12_02_000004 | فیلتر ستاره در route فعلی نیست؛ فیلتر قیمت و نرخ تقویمی غایب؛ street_id هنگام تغییر شهر ممکن است null صریح را نادرست رد کند؛ برخی عملیات چندمرحله‌ای transaction ندارند | HotelApiTest؛ GeographyHotelMasterDataApiTest | NOT_RUN | Phase 06 کد موجود؛ قیمت/تقویم Phase 08؛ integrity/security 06.2 |
+| Hotel Media | IMPLEMENTED | PARTIAL | app/Http/Controllers/Api/V1/Admin/PresentationMediaController.php؛ app/Rules/ValidMediaUpload.php؛ Media Library؛ featured_image و intro_video در Modelها/routeها | اعتبارسنجی محتوای واقعی و ساختار انجام می‌شود اما decode کامل/codec video اثبات نشده؛ limits ثابت گالری hotel حفظ؛ رفتار production/storage نامعلوم | HotelGalleryUploadSecurityTest تعریف شده؛ audit تاریخی skippedها را جدا ثبت می‌کند | NOT_RUN | Phase 06.2 و Phase 19 برای بررسی ایزوله |
+| Hotel Amenities | IMPLEMENTED | COMPLETE | app/Models/Amenity.php؛ app/Models/AmenityCategory.php؛ amenity_hotel؛ app/Http/Controllers/Api/V1/Admin/HotelAmenityController.php؛ routeها/Resourceها | امکانات هتل باید از امکانات اتاق مستقل بماند؛ داده DB اعمال‌شده UNKNOWN | AmenityApiTest | NOT_RUN | نگهداری؛ بدون فاز توسعه مستقل مصوب |
+| Legacy Room Amenities | IMPLEMENTED | NOT_MET | database/migrations/2026_11_29_000005_create_amenity_pivot_tables.php؛ app/Http/Controllers/Api/V1/Admin/HotelAmenityController.php؛ app/Http/Requests/RoomRequest.php | نیاز نهایی امکانات اختصاصی اتاق را حذف کرده؛ pivot و endpointهای موجود با هدف تعارض دارند؛ پیش از حذف باید داده و دامنهٔ اصلاح مجاز بررسی شود | AmenityApiTest | NOT_RUN | Phase 07؛ بررسی داده/تغییر schema فقط با مجوز همان فاز |
+| Gallery Management | IMPLEMENTED | PARTIAL | app/Models/GalleryCategory.php؛ app/Models/GalleryMedia.php؛ app/Http/Controllers/Api/V1/Admin/HotelGalleryController.php؛ migration 2026_11_29_000006 | ساختار موجود باید حفظ شود؛ دسته‌بندی در schema سراسری است ولی مسیر hotel-scoped به نظر می‌رسد و ستون hotel_id ندارد؛ مالکیت باید روشن/سازگار شود | HotelGalleryUploadSecurityTest؛ تست reorder/category coverage محدود | NOT_RUN | Phase 06.2 برای ریسک امنیتی؛ ادامه فقط با بررسی مالکیت دسته |
+| Hotel Policies | IMPLEMENTED | COMPLETE | app/Models/HotelPolicy.php؛ app/Http/Controllers/Api/V1/Admin/HotelPolicyController.php؛ app/Http/Requests/HotelPolicyRequest.php؛ migration 2026_11_29_000007 | در محدودهٔ مصوب نقص عملکردی عمده‌ای در ممیزی ایستا گزارش نشده؛ اجرای DB/HTTP نامعلوم | HotelPolicyApiTest تعریف شده | NOT_RUN | حفظ؛ regression در Phase 19 |
+| Rooms | IMPLEMENTED | PARTIAL | app/Models/Room.php؛ app/Http/Controllers/Api/V1/Admin/HotelRoomController.php؛ app/Http/Requests/RoomRequest.php؛ app/Http/Resources/RoomResource.php؛ migration 2026_11_29_000004 | bed_count اختیاری و وضعیت/ترتیب لازم اضافه نشده؛ جزئیات عمومی مستقل با ID، عدم hard delete بعد از قیمت؛ امکانات اتاق باید حذف شوند؛ ظرفیت فقط مشخصه نمایشی است | HotelRoomApiTest؛ تست‌های دیگر به scope اتاق اشاره دارند | NOT_RUN | Phase 07؛ وابسته به Phase 06.2 و بررسی داده |
+| Meal Plans | IMPLEMENTED | PARTIAL | app/Models/RoomMealPlan.php؛ app/Http/Controllers/Api/V1/Admin/RoomMealPlanController.php؛ app/Http/Requests/RoomMealPlanRequest.php؛ migration 2026_11_29_000004؛ فیلتر meal_plan | مقدار فعلی name/description متنی است، نه PHP backed enum؛ description اختصاصی حذف هدف است؛ تعداد نوع/ترتیب/وضعیت و منع تکرار نوع بر اساس Enum باید پیاده شود؛ قیمت هر ترکیب نیست | HotelRoomApiTest | NOT_RUN | Phase 07؛ وابسته به room و enum/mapping مصوب |
+| Base Display Price | DOCUMENTED_ONLY | NOT_MET | RoomMealPlan در سورس مبنا ستون/قیمت پایه ندارد | قیمت پایهٔ اختیاری مستقل هر پلن صرفاً نمایشی است و نباید نرخ روزانه را جایگزین کند | تست اختصاصی ندارد | NOT_RUN | Phase 08 پس از Phase 07 |
+| Daily Pricing and Calendar | DOCUMENTED_ONLY | NOT_MET | در migrations/modelهای baseline جدول نرخ روزانه نیست؛ درخواست/route قیمت دیده نشد | نرخ روزانهٔ اتاق+پلن، تاریخ میلادی، تومان صحیح، تقویم عمومی، تخفیف، quote بازه و قواعد نبود نرخ باید ساخته شود | تست اختصاصی ندارد | NOT_RUN | Phase 08؛ وابسته به Phase 07 و mapping داده |
+| Child Age Ranges | DOCUMENTED_ONLY | NOT_MET | Model/table/route مربوط در baseline نیست | بازه‌های سنی در سطح هتل، سن کامل، مرزهای inclusive و عدم هم‌پوشانی | تست اختصاصی ندارد | NOT_RUN | Phase 08 |
+| Child and Extra Person Prices | DOCUMENTED_ONLY | NOT_MET | ستون، Model، API و محاسبهٔ این قیمت‌ها در baseline نیست | ثبت و نمایش به ازای نفر/شب؛ هرگز در total اقامت دخالت نکند؛ جزئیات snapshot تاریخی هنوز فنی است | تست اختصاصی ندارد | NOT_RUN | Phase 08 پس از تأیید طرح فاز |
+| Hotel Reviews | PARTIAL | PARTIAL | app/Models/HotelReview.php؛ app/Http/Controllers/Api/V1/HotelReviewController.php و Admin/HotelReviewController.php؛ app/Http/Requests/StoreHotelReviewRequest.php؛ migration 2026_11_29_000007 | فقط boolean is_approved؛ public POST به route وصل نیست؛ فیلد موبایل/ایمیل و status سه‌گانه نیست؛ موبایل/ایمیل نباید عمومی شود؛ مدیریت moderation لازم است | HotelReviewApiTest؛ ثبت عمومی پوشش ندارد | NOT_RUN | Phase 09؛ وابسته به 06.2 |
+| Article Reviews | DOCUMENTED_ONLY | NOT_MET | هیچ ArticleReview model/table/route در baseline tree وجود ندارد | ثبت مهمان بدون عضویت، همان سه وضعیت و قواعد مشترک نظرات، PII فقط مدیریت، پاسخ مدیر | تستی یافت نشد | NOT_RUN | Phase 12؛ وابسته به Phase 09، 10 و 11 |
+| FAQ Infrastructure | DOCUMENTED_ONLY | NOT_MET | FAQ model/table/route در baseline tree وجود ندارد | شش حوزهٔ هتل، مقاله، لندینگ، شهر، استان و عمومی؛ مادر ثابت و سؤال اختصاصی؛ بدون HTML/template؛ اتاق و جاذبه خارج‌اند | تستی یافت نشد | NOT_RUN | Phase 10 |
+| Landing Pages | DOCUMENTED_ONLY | NOT_MET | Landing Model/Controller/Resource/Migration در baseline tree نیست | دسته‌بندی مستقل، انتشار، SEO/FAQ، انتخاب دستی هتل، ارتباط با مقاله و home | تستی یافت نشد | NOT_RUN | Phase 11؛ وابسته به FAQ Phase 10 |
+| Landing Categories | DOCUMENTED_ONLY | NOT_MET | Category domain/migration/API لندینگ در baseline نیست | دسته‌بندی مستقل از article/attraction و مدیریت slug/ترتیب طبق نیازهای مصوب | تستی یافت نشد | NOT_RUN | Phase 11 |
+| Articles | DOCUMENTED_ONLY | NOT_MET | Article Model/Controller/Resource/Migration در baseline tree نیست | محتوای HTML امن، تصویر/GIF معتبر، نویسنده، انتشار، FAQ/SEO، روابط دستی hotel/landing، جستجو | تستی یافت نشد | NOT_RUN | Phase 12؛ وابسته به Phase 09، 10 و 11 |
+| Article Categories | DOCUMENTED_ONLY | NOT_MET | ArticleCategory domain/table/route در baseline نیست | دسته‌بندی مستقل؛ مقاله یک category دارد و Tag ندارد | تستی یافت نشد | NOT_RUN | Phase 12 |
+| Tourist Attractions | DOCUMENTED_ONLY | NOT_MET | Attraction Model/Controller/Resource/Migration در baseline نیست | شهر و دسته مستقل، انتشار، محتوا/رسانه، رابطهٔ دستی به هتل با فاصله روی رابطه؛ بدون FAQ/نظر | تستی یافت نشد | NOT_RUN | Phase 13 |
+| Attraction Categories | DOCUMENTED_ONLY | NOT_MET | Category domain/migration/API جاذبه در baseline نیست | دسته‌بندی مستقل از article و landing | تستی یافت نشد | NOT_RUN | Phase 13 |
+| SEO Metadata | DOCUMENTED_ONLY | NOT_MET | Model/table/Resource/API مستقل SEO در baseline نیست | SEO برای هتل، article، landing، attraction، شهر، استان و صفحات ثابت؛ fallback، OG و noindex/follow طبق تصمیم مصوب | تستی یافت نشد | NOT_RUN | Phase 14؛ وابسته به محتوا Phase 11–13 |
+| Slug and URL Redirects | PARTIAL | PARTIAL | slugهای unique و route binding بر slug در Hotel/City/Province؛ migrations و public routes موجود | نگهداری slug قدیمی و 301 مستقیم، منع chain/loop و مقصد نهایی وجود ندارد؛ HTTP 301 را Frontend اجرا می‌کند | HotelApiTest و Geography tests تعریف شده | NOT_RUN | Phase 14؛ وابسته به SEO |
+| Banners | DOCUMENTED_ONLY | NOT_MET | Model/table/route/media collection بنر در baseline وجود ندارد | بنر تصویری با placement، بازهٔ نمایش، ترتیب، وضعیت، لینک داخلی/HTTP(S) | تستی یافت نشد | NOT_RUN | Phase 15 |
+| Story Groups and Items | DOCUMENTED_ONLY | NOT_MET | Story Model/table/route در baseline وجود ندارد؛ ویدیوی معرفی هتل قابلیت جداست | گروه/کاور و آیتم تصویر یا ویدیو برای homepage، زمان‌بندی و لینک؛ مدت و سقف رسانه نیاز به تصمیم فنی | تستی یافت نشد | NOT_RUN | Phase 15؛ وابسته به زیرساخت رسانه |
+| Contact Messages | DOCUMENTED_ONLY | NOT_MET | Message model/table/admin/public route در baseline وجود ندارد | فرم نام/موبایل/موضوع/متن، ایمیل اختیاری؛ مدیریت خوانده‌شده/نشده و حذف؛ بدون نمایش عمومی/ارسال پاسخ | تستی یافت نشد | NOT_RUN | Phase 16 |
+| Site Settings | DOCUMENTED_ONLY | NOT_MET | site settings domain/API/model در baseline وجود ندارد؛ config/ زیرساخت است و جایگزین site settings نیست | تنظیم محتوایی سایت از جمله لوگو/اطلاعات تماس/فوتر؛ secret سرور در API ممنوع؛ cache invalidation | تستی یافت نشد | NOT_RUN | Phase 16 |
+| Article Daily Views | DOCUMENTED_ONLY | NOT_MET | جدول/route/job/event آمار article در baseline نیست | فقط بازدید روزانه مقاله، آمار تجمیعی مدیریتی؛ بدون unique visitor، IP خام یا tracking | تستی یافت نشد | NOT_RUN | Phase 16؛ وابسته به Articles Phase 12 |
+| Homepage API | PARTIAL | PARTIAL | featured city fields، is_hunt hotel و list/detail API در City/Hotel | endpoint تجمیعی banners/stories/cities/hotels/articles/landings/FAQ/SEO و انتخاب دستی article/landing ندارد | GeographyHotelMasterDataApiTest؛ HotelApiTest برای اجزای فعلی | NOT_RUN | Phase 17؛ وابسته به 08 و 10–16 |
+| Search and Autocomplete | PARTIAL | PARTIAL | PublicHotelIndexRequest؛ PublicCityIndexRequest؛ q روی فهرست‌ها؛ searchهای محلی | Autocomplete محدود به نام هتل و شهر و API ترکیبی ندارد؛ search global هم در scope نیست | HotelApiTest؛ GeographyApiTest | NOT_RUN | Phase 17؛ وابسته به ماژول‌های موجود |
+| Sitemap and Robots | PARTIAL | PARTIAL | public/robots.txt scaffold ایستا | Sitemap خودکار و lastmod/حذف noindex یا unpublished ندارد؛ robots باید دامنه و sitemap تولیدی را معرفی کند | تست مرتبط یافت نشد | NOT_RUN | Phase 18؛ وابسته به 14، 16 و 17 |
+| Swagger and OpenAPI | IMPLEMENTED | PARTIAL | app/OpenApi/؛ config/l5-swagger.php؛ Attributeهای route؛ 98 صفحه route docs؛ 145 operation ایستا | 26 صفحهٔ route نمونه JSON دارند؛ generation و serializer/runtime و تمام نمونه‌ها تأیید نشده؛ دسترسی Production نیاز به کنترل دارد | SwaggerDocumentationTest تعریف شده؛ در baseline audit اجرا نشد | NOT_RUN | Phase 06.2 برای دسترسی/ابزار؛ Phase 19 برای validation نهایی |
+| Test Infrastructure | IMPLEMENTED | PARTIAL | phpunit.xml؛ tests/TestCase.php؛ CreatesProjectTestSchema.php؛ 19 test PHP files | 75 متد تعریف‌شده پوشش کامل نیازهای جدید/MySQL را ندارند؛ schema دستی SQLite از Migrationهای MySQL فاصله می‌گیرد؛ هیچ تستی در audit اجرا نشد | 74 Feature + 1 Unit تعریف شده؛ Passed/Failed/Skipped/Assertions در audit UNKNOWN | NOT_RUN | Phase 06.2 برای بررسی ایزولاسیون؛ Phase 19 برای اجرای مجاز |
+| Production Security and Queue | PARTIAL | PARTIAL | config/queue.php default sync و database connection؛ failed_jobs migration؛ config/sanctum.php؛ route middleware | جدول jobs در 18 Migration نیست؛ Queue runtime database فعال نیست؛ Token 30روزه، password change/revoke، Production hardening ناقص | تست Auth/Exception/Swagger/Upload تعریف شده؛ بدون اجرای baseline | UNKNOWN | Phase 06.2؛ Phase 19 readiness |
+| CORS and Deployment Configuration | PARTIAL | PARTIAL | config/cors.php؛ config/l5-swagger.php؛ config/app.php | سورس CORS برای api/* به همه origin/method/header اجازه می‌دهد؛ whitelist Production، TLS، proxy، env مؤثر UNKNOWN؛ Swagger opt-in production به‌تنهایی الزام admin ندارد | تست config/runtime deployment یافت نشد | UNKNOWN | Phase 06.2 |
+| API Error Handling and Pagination | IMPLEMENTED | COMPLETE | app/Exceptions/Handler.php؛ app/Http/Middleware/Authenticate.php؛ app/Http/Controllers/Api/V1/ApiBaseController.php؛ tests/Feature/ApiExceptionResponseTest.php | تست‌ها در baseline اجرا نشده‌اند؛ به جز تطبیق ایستای گزارش‌شده، runtime نتیجه UNKNOWN | ApiExceptionResponseTest تعریف شده | NOT_RUN | regression در Phase 19 |
+| Health Endpoint | IMPLEMENTED | COMPLETE | routes/api/v1.php GET /health؛ پاسخ status ساده | readiness دیتابیس را نمی‌سنجد؛ نیاز فعلی Health ساده است | ApiExceptionResponseTest شامل endpoint/خطا؛ تست اختصاصی سلامت ندارد | NOT_RUN | Phase 19 فقط در صورت نیاز نهایی |
+| Media Library and Upload Security | IMPLEMENTED | PARTIAL | media migration؛ Media Library؛ ValidMediaUpload.php؛ AdminGalleryUploadRequest.php | آزمون و decode کامل ویدیو و آزمون روی storage/HTTP واقعی انجام نشد؛ هیچ محدودیت تصویر/ویدیو گالری مصوب تغییر نمی‌کند | HotelGalleryUploadSecurityTest تعریف شده | NOT_RUN | Phase 06.2 و Phase 19 |
+
+## تفسیر ماتریس و وابستگی فازها
+
+- Phase 06 و Phase 06.1 بخشی از کد جغرافیا، نوع هتل، داده پایه هتل و Swagger را در Commit مبنا دارند؛ این موارد NOT_IMPLEMENTED نیستند. UNKNOWN بودن اعمال Migration یا اجرای runtime فقط وضعیت عملیاتی است.
+- Phase 07 اتاق/Meal Plan را به نیاز نهایی نزدیک می‌کند و به بررسی داده‌های قبلی و زیرساخت Phase 06.2 وابسته است. حذف امکانات اتاق بدون بررسی داده/مجوز schema انجام نمی‌شود.
+- Phase 08 به ساختار اتاق و Meal Plan Phase 07 وابسته است. قیمت پایه، نرخ روزانه، تقویم، child age و extra/child display price همه کد جدیدند.
+- Phase 09 نظر هتل را تکمیل می‌کند؛ Phase 12 نظر مقاله را با همان قواعد مشترک اضافه می‌کند.
+- Phase 10 پیش از اتصال FAQ به هتل/مقاله/لندینگ/شهر/استان انجام می‌شود؛ Phase 11 landingها، Phase 12 articleها و Phase 13 attractions.
+- Phase 14 بعد از ایجاد انواع محتوایی Phase 11–13، SEO و redirects را می‌سازد. Phase 15 بنر/استوری، Phase 16 تنظیمات/تماس/آمار، Phase 17 homepage/autocomplete، Phase 18 sitemap/robots است.
+- Phase 19 تست نهایی و production readiness پس از پیاده‌سازی همه فازهاست. ترتیب roadmap به معنی شروع آن‌ها در این مرحله نیست.
+
+## یافته‌های قطعی و ریسک‌های ثبت‌شده
+
+| نوع | مورد | شواهد مبنا و اثر |
+|---|---|---|
+| قطعی امنیتی | Seeder مدیر دارای credential ثابت است | database/seeders/AdminUserSeeder.php:24؛ مقدار محرمانه در این سند تکرار نمی‌شود؛ اجرای Seeder و اثر عملی در محیط واقعی UNKNOWN |
+| قطعی امنیتی | Token مدیریتی expiry سراسری ندارد | config/sanctum.php مقدار expiration=null و AuthController توکن عادی صادر می‌کند؛ هدف مالک ۳۰ روز است |
+| قطعی نقص اعتبارسنجی | street_id هنگام تغییر شهر | app/Http/Requests/HotelRequest.php با ورودی street_id=null ممکن است پاک‌کردن صریح خیابان را رد کند |
+| احتمالی، یکپارچگی | عملیات چندمرحله‌ای Hotel | app/Http/Controllers/Api/V1/Admin/HotelController.php؛ ذخیره Hotel و همگام‌سازی amenities چند عملیات‌اند و در شکست می‌توانند partial state بگذارند؛ اجرای شکست بررسی نشده |
+| قطعی ناسازگاری محدوده | امکانات اتاق در سورس وجود دارد | amenity_room، routeهای attach/detach و sync در RoomRequest موجودند ولی تصمیم هدف حذف امکانات اتاق است |
+| قطعی طراحی/مالکیت | دسته گالری global در route hotel-scoped | GalleryCategory migration ستون hotel_id ندارد؛ controller روی GalleryCategory::query() کار می‌کند؛ عملیات یک هتل می‌تواند روی دسته مشترک اثر بگذارد |
+| قطعی زیرساخت | Queue پیش‌فرض sync است و jobs migration نیست | config/queue.php و فهرست ۱۸ Migration؛ اجرای database queue مستند نشده |
+| قطعی محدودیت آزمون | تست‌های SQLite schema دستی دارند | phpunit.xml و Tests/Concerns/CreatesProjectTestSchema.php؛ اعتبار Migration/DDL واقعی MySQL اثبات نمی‌شود |
+| احتمالی رسانه | بررسی ساختار ویدیو جای decode کامل codec نیست | app/Rules/ValidMediaUpload.php؛ تست runtime و فایل واقعی در ممیزی baseline اجرا نشد |
+| معماری | Controllerها عموماً مستقیم Eloquent دارند | REFERENCE-STYLE.md همین الگوی موجود را ثبت می‌کند؛ Repository پایه در مسیر اصلی استفاده نشده و Service دامنه‌ای جز UserSessionService گزارش نشده است |
+
+## اختلاف شمارش و منبع عددها
+
+- درخت Commit مبنا دقیقاً 408 فایل blob دارد. از آن 18 migration، 14 Model، 28 فایل Request، 27 Resource، 19 فایل PHP تست و 98 route documentation page شمرده شد.
+- CURRENT-PROJECT-AUDIT.md تعداد Form Requestها را 29 نوشته است. فهرست فایل‌های درخت Commit مبنا 28 مورد را نشان می‌دهد؛ در این گزارش هر دو مقدار و منبع اختلاف حفظ شده‌اند.
+- شمار تست از نام‌گذاری متدهای test در سورس و تفکیک گزارش ممیزی 74 Feature + یک Unit است. گزارش IMPLEMENTATION-STATUS قبلی نتیجه اجرای 63 تست را نقل می‌کند؛ آن نتیجه متعلق به اجرای تاریخی دیگری است و جایگزین 75 تست تعریف‌شده یا نتیجه اجرای این ممیزی نیست.
+- 98 نام route با 145 جفت method/path در OpenAPI یکی نیستند؛ HEAD و چند verb برای یک route دلیل مقایسه متفاوت است. هیچ‌کدام تعداد تست یا نتیجه runtime نیستند.
+
+## Historical Reports and Historical Phase Notes
+
+**آرشیو نسخهٔ پیشین IMPLEMENTATION-STATUS.md:** متن کامل زیر برای حفظ تاریخچه بدون حذف نگهداری شده است. تمام برچسب‌ها، آمار اجرا (از جمله PHP 8.4.22 و 63 تست)، وضعیت‌های PARTIAL/COMPLETE، اقدامات roadmap و ادعاهای runtime در این بخش فقط گزارش‌های تاریخی همان مرحله‌اند. اگر با Snapshot مبنا، نیازمندی‌های نهایی یا جدول بالا تعارض دارند، Snapshot و ماتریس جاری مبنا هستند؛ نتایج قدیمی به این Commit تعمیم داده نمی‌شوند.
+
 # وضعیت پیاده‌سازی فعلی
 
 ## Phase 06.1 — Swagger & OpenAPI
