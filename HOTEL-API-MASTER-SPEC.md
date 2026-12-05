@@ -99,7 +99,7 @@ GET تجمیعی homepage: banners,stories,featured_cities,featured_hotels,lates
 
 ## N. امنیت و زیرساخت
 
-یک مدیر با نقش admin موجود؛ Sanctum token 30 روز قابل تنظیم؛ تغییر رمز خود با رمز فعلی و ابطال تمام توکن‌ها، حداقل 12 نویسه مطابق سیاست موجود. حفظ مدیریت نشست فعلی و عدم ساخت جدول موازی. عدم عضویت عمومی؛ عدم افزودن نقش‌های نویسنده و مدیر محتوا. بدون پشتیبان‌گیری (خودکار یا ماژول)، بدون Audit Log. CORS production فقط دامنه‌های مجاز، HTTPS، APP_DEBUG=false، Swagger محدود، rate limit، کنترل مالکیت رابطه والد، validation، عدم افشای stack/SQL/token/PII، Composer audit، worker و scheduler در سرور. فایل‌ها با بررسی بایت واقعی/نوع/ساختار/decode، پسوند سازگار، نام امن تصادفی؛ سقف و فرمت مصوب رسانه هتل از سورس حفظ شود. GIF مقاله و ویدیو استوری اعتبارسنجی مستقل؛ سقف دقیق در مرحله رسانه تعیین شود. HTML با sanitizer معتبر allowlist، حذف script/event handler/URL خطرناک؛ اگر پکیج لازم است اجازه بگیرید.
+یک مدیر با نقش admin موجود؛ Sanctum token با اعتبار پیش‌فرض ۳۰ روز و قابل تنظیم؛ حفظ مدیریت نشست فعلی و عدم ساخت جدول موازی. روش جاری ایجاد مدیر و AdminUserSeeder خارج از محدودهٔ تغییر این فاز است. API تغییر گذرواژهٔ مدیر، Password Reset، Forgot Password، OTP، Refresh Token و ابطال Token به‌علت تغییر گذرواژه موردنیاز نیستند و ایجاد نمی‌شوند. عدم عضویت عمومی؛ عدم افزودن نقش‌های نویسنده و مدیر محتوا. بدون پشتیبان‌گیری (خودکار یا ماژول)، بدون Audit Log. CORS production فقط دامنه‌های مجاز، HTTPS، APP_DEBUG=false، Swagger محدود، rate limit، کنترل مالکیت رابطه والد، validation، عدم افشای stack/SQL/token/PII، Composer audit، worker و scheduler در سرور. فایل‌ها با بررسی بایت واقعی/نوع/ساختار/decode، پسوند سازگار، نام امن تصادفی؛ سقف و فرمت مصوب رسانه هتل از سورس حفظ شود. GIF مقاله و ویدیو استوری اعتبارسنجی مستقل؛ سقف دقیق در مرحله رسانه تعیین شود. HTML با sanitizer معتبر allowlist، حذف script/event handler/URL خطرناک؛ اگر پکیج لازم است اجازه بگیرید.
 
 ## ۴. طرح فنی نهایی پیشنهادی دیتابیس
 
@@ -155,7 +155,7 @@ GET تجمیعی homepage: banners,stories,featured_cities,featured_hotels,lates
 | تماس/تنظیمات | GET /site-settings، POST /contact-messages | GET/PATCH /site-settings، media؛ GET /contact-messages و GET/PATCH/DELETE /contact-messages/{id} |
 | بازدید | POST /articles/{slug}/views | GET /articles/{id}/views?from&to&group_by=day/month/year |
 | خانه/جستجو | GET /homepage، GET /autocomplete?q=... | PATCH featured fields در منابع موجود/جدید، ترتیب دستی با عملیات update یا reorder مصوب |
-| امنیت | POST /admin/auth/login موجود | POST /auth/change-password، مسیرهای logout/me/sessions/logout-all و user موجود |
+| امنیت | POST /admin/auth/login موجود | مسیرهای logout/me/sessions/logout-all و مدیریت user موجود؛ endpoint تغییر گذرواژه در محدوده نیست |
 | خزش | sitemap.xml و robots.txt در دامنه frontend؛ API می‌تواند XML/متن لازم را ارائه کند | بازسازی خودکار، نه UI مستقل |
 
 مسیرهای تداخل‌پذیر مانند prices/bulk پیش از پارامتر date ثبت شوند. اگر DELETE با body در client مشکل دارد، endpoint action معادل با مستندات و تأیید قرارداد انتخاب شود. مسیر media مطابق الگوی PresentationMediaController/Media Library موجود و multipart. برای هر list فیلترهای allowlist، pagination و sort پایدار؛ هیچ query خام ورودی. فیلتر مقاله/لندینگ/جاذبه بر نام/عنوان و دسته و شهر در جاذبه. مدیریت می‌تواند همه وضعیت‌ها را ببیند.
@@ -182,7 +182,7 @@ GET تجمیعی homepage: banners,stories,featured_cities,featured_hotels,lates
 | بنر/استوری | بازه شروع/پایان، ترتیب، placement، گروه بدون آیتم قابل نمایش نباشد، لینک ناامن رد، تصویر/ویدیو معتبر و جعلی، کش زمان‌دار |
 | تماس/آمار | پیام عمومی بدون PII خروجی، مدیریت read/delete، تنظیمات cache invalidation، شمارش اتمیک فقط مقاله، گزارش تجمیعی، عدم raw visitor data |
 | خانه/جستجو | فقط شهر/هتل autocomplete، فارسی/عربی، محتوای منتشرشده، ترتیب منتخب، query count و cache invalidation |
-| امنیت | 401/403/404/422/429، JSON بدون Accept، token expiry، رمز فعلی غلط، ابطال همه نشست‌ها، CORS، عدم mass assignment، upload واقعی MP4/WebM و OGG صوتی رد، بدون افشای secrets |
+| امنیت | 401/403/404/422/429، JSON بدون Accept، انقضای Token، logout/logout-all، CORS، عدم mass assignment، upload واقعی MP4/WebM و OGG صوتی رد، بدون افشای secrets |
 
 SQLite حافظه‌ای برای suite موجود؛ تست SQL خاص MySQL و migration/backfill روی DB آزمایشی مستقل با مجوز. هیچ تستی با داده اصلی اجرا نشود. تست skipped به عنوان pass گزارش نشود. در هر فاز acceptance شامل مستندات واقعی و عدم regression است.
 
@@ -203,7 +203,7 @@ SQLite حافظه‌ای برای suite موجود؛ تست SQL خاص MySQL و 
 | 16 | تماس/تنظیمات و آمار بلاگ | 12؛ دامنه برای SEO |
 | 17 | homepage و autocomplete | 08,10–16 |
 | 18 | Sitemap/robots و قرارداد frontend | 14,16,17 |
-| 19 | سخت‌سازی امنیت، token/password، queue و production readiness | همه؛ امنیت پایه از ابتدا رعایت شود |
+| 19 | سخت‌سازی امنیت، Token، Queue و آمادگی Production | همه؛ امنیت پایه از ابتدا رعایت شود |
 
 هر فاز مستقل و محدود؛ پیش از تغییر DB طرح همان فاز تأیید شود. یک پرامپت اجرایی کامل پس از تأیید، نه مجموعه پرامپت‌های ریز. در پایان فاز گزارش تغییرات و تست‌ها و توقف برای بررسی مالک. هیچ commit/push خودکار.
 
