@@ -190,4 +190,37 @@ class HotelApiTest extends DomainApiTestCase
         $this->assertDatabaseHas('hotels', ['id' => $hotel->getKey(), 'name' => $hotel->name]);
         $this->assertDatabaseMissing('amenity_hotel', ['hotel_id' => $hotel->getKey(), 'amenity_id' => $amenity->getKey()]);
     }
+    public function test_street_update_preserves_omitted_value_and_validates_city_scoped_values(): void
+    {
+        $this->signInAsAdmin();
+        $oldCity = $this->createCity(['name' => 'Semnan', 'slug' => 'semnan']);
+        $newCity = $this->createCity(['name' => 'Arak', 'slug' => 'arak']);
+        $oldStreet = $this->createStreet($oldCity, ['name' => 'Old Street']);
+        $newStreet = $this->createStreet($newCity, ['name' => 'New Street']);
+        $hotel = $this->createHotel($oldCity, ['street_id' => $oldStreet->getKey()]);
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), ['name' => 'Still in Old City'])
+            ->assertOk()
+            ->assertJsonPath('data.street.id', $oldStreet->getKey());
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'city_id' => $newCity->getKey(),
+            'street_id' => $newStreet->getKey(),
+        ])->assertOk()->assertJsonPath('data.street.id', $newStreet->getKey());
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'city_id' => $oldCity->getKey(),
+            'street_id' => $newStreet->getKey(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('street_id');
+
+        $streetlessHotel = $this->createHotel($oldCity, [
+            'name' => 'Streetless Hotel',
+            'slug' => 'streetless-hotel',
+        ]);
+
+        $this->patchJson('/api/v1/admin/hotels/'.$streetlessHotel->getKey(), [
+            'city_id' => $newCity->getKey(),
+        ])->assertOk()->assertJsonPath('data.street', null);
+    }
+
 }

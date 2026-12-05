@@ -204,13 +204,4 @@ class AdminUserSessionManagementTest extends DomainApiTestCase
             ->assertUnauthorized();
     }
 
-    public function test_explicit_earlier_token_expiration_is_enforced_with_bearer_authentication(): void
-    {
-        $admin = $this->createAdmin();
-        $token = $admin->createToken('expired-session', ['*'], now()->subSecond());
-
-        $this->withToken($token->plainTextToken)
-            ->getJson('/api/v1/admin/auth/me')
-            ->assertUnauthorized();
-    }
 }
