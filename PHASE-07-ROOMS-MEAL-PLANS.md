@@ -14,6 +14,12 @@ Enum شامل `room_only`, `breakfast`, `half_board`, `full_board`, `all_inclusi
 
 `first_priced_at` در این فاز مقداردهی نمی‌شود؛ Phase 08 هنگام ثبت نخستین قیمت باید آن را مقدار دهد و هیچ‌گاه پاک نکند. API حذف اتاق در صورت وجود marker رد می‌شود. قیمت‌گذاری یا قیمت پایه ساخته نشده است.
 
+### بازبینی نهایی ایمنی MySQL
+
+Migration برای DDL غیراتمیک MySQL بازبینی شد. preflight برخورد نام اتاق، نوع وعده تکراری، مقدار ناشناخته و مقدار Enum نامعتبر را پیش از اولین DDL بررسی می‌کند. DDL داخل تراکنش قرار نگرفته؛ تراکنش فقط عملیات backfill داده را دربر می‌گیرد. backfill نوع وعده فقط ردیف‌های NULL را پر می‌کند و مقدار موجود را بازنویسی نمی‌کند. ستون‌های ترتیب موجود هرگز بازنویسی نمی‌شوند؛ مقداردهی اولیه فقط هنگام ایجاد ستون انجام می‌شود. این رفتار در retry، داده/ترتیب منتقل‌شده را حفظ می‌کند؛ اگر DDL ستون ترتیب ایجاد شده باشد ولی backfill آن اجرا نشده باشد، مقدار پیش‌فرض صفر حفظ می‌شود و ترتیب نمایشی با ID به‌عنوان tie-breaker پایدار می‌ماند. وضعیت واقعی Index و Foreign Key از Schema introspection خوانده می‌شود تا retry پس از شکست بین عملیات DDL، عملیات ایجاد/حذف را تکرار نکند. Rollback نیز حذف Index و تنظیم FK را به‌صورت idempotent انجام می‌دهد و ستون‌های داده‌دار را نگه می‌دارد.
+
+این بازبینی ایستا است؛ اجرای Migration، rollback، و retry روی MySQL انجام نشده و سازگاری runtime تأییدشده نیست.
+
 ## API
 
 - عمومی: `GET /api/v1/rooms/{room}` فقط اتاق فعال در هتل فعال/منتشرشده با پلن فعال را برمی‌گرداند.
@@ -30,7 +36,7 @@ Enum شامل `room_only`, `breakfast`, `half_board`, `full_board`, `all_inclusi
 
 | وضعیت | نتیجه |
 |---|---|
-| PASSED | بازبینی ایستای کد و مستندات انجام شد؛ `git diff --check` با کد خروجی صفر و بدون خطا گذشت. |
+| PASSED | بازبینی ایستای کد و مستندات انجام شد؛ `git diff --check` پس از اصلاح نهایی با کد خروجی صفر و بدون خطا گذشت. |
 | NOT_RUN | هیچ PHPUnit، Artisan، Migration، تولید Swagger، تست MySQL یا تست Storage واقعی اجرا نشد؛ PHP و Composer در محیط در دسترس نبودند. |
 | BLOCKED | اجرای PHP/Composer و اعتبارسنجی خودکار OpenAPI؛ runtime در محیط موجود نیست. |
 
@@ -43,7 +49,7 @@ Enum شامل `room_only`, `breakfast`, `half_board`, `full_board`, `all_inclusi
 ## ریسک‌ها و محدودیت‌ها
 
 - داده واقعی legacy و schema واقعی MySQL بررسی نشده‌اند؛ Migration پیش از تغییر schema مقادیر ناشناخته/برخوردهای یکتایی را fail-fast می‌کند.
-- تست PHPUnit، تولید Swagger و اجرای Migration/rollback روی MySQL انجام نشده‌اند.
+- تست PHPUnit، تولید Swagger و اجرای Migration/rollback/retry روی MySQL انجام نشده‌اند؛ بازبینی تغییرات ایمنی Migration صرفاً ایستا است.
 - `storage/api-docs/api-docs.json` قدیمی است تا پس از دسترسی به PHP بازتولید شود.
 - تست رسانه از Storage موقت پروژه استفاده می‌کند؛ Storage واقعی بررسی نشده است.
 - Phase 06.2 ادغام شده، اما نتیجه تست‌های آن runtime تأییدنشده و Queue همچنان sync است.
