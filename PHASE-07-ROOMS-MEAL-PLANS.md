@@ -55,4 +55,4 @@ Migration برای DDL غیراتمیک MySQL بازبینی شد. preflight ب�
 - Phase 06.2 ادغام شده، اما نتیجه تست‌های آن runtime تأییدنشده و Queue همچنان sync است.
 - Phase 08 شروع نشده؛ منطق نرخ و ثبت `first_priced_at` در آن فاز است.
 
-وضعیت Phase 07 پس از Commit/Push برای بازبینی مالک خواهد بود؛ Merge انجام نمی‌شود.
+پس از تکمیل بازبینی ایستا و ثبت سیاست دائمی مالک در `AGENTS.md` و `DECISIONS.md`، PR شمارهٔ ۳ به `master` ادغام می‌شود. تست‌ها، Migration، MySQL و تولید Swagger به‌دلیل نبود ابزار runtime اجرا نشده‌اند و `NOT_RUN` محسوب می‌شوند.
