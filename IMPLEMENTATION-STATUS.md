@@ -1,5 +1,26 @@
 # وضعیت پیاده‌سازی — Snapshot مبنا
 
+## وضعیت پس از پیاده‌سازی Phase 07 (2026-12-06)
+
+این بخش وضعیت شاخهٔ `phase/07-rooms-meal-plans` را از Snapshot مبنا جدا می‌کند. Migration نوشته شده اما اجرا نشده است. PHP و Composer در محیط جاری در دسترس نیستند؛ بنابراین PHPUnit، Artisan، Swagger runtime و MySQL اجرا/تأیید نشده‌اند.
+
+| ماژول | پیاده‌سازی فعلی شاخه | انطباق هدف | شواهد و موارد باقی‌مانده | Runtime |
+|---|---|---|---|---|
+| Rooms | IMPLEMENTED | PARTIAL | `Room` دارای `bed_count`, `is_active`, `sort_order`, `first_priced_at` و Media Library تصویر شاخص است؛ ایجاد اتاق با حداقل یک پلن تراکنشی؛ حذف پس از سابقه قیمت مسدود. Migration MySQL اجرا نشده است. | NOT_RUN |
+| Meal Plans | IMPLEMENTED | PARTIAL | PHP String Backed Enum با پنج مقدار مصوب، یکتایی نوع در اتاق، وضعیت/ترتیب و قواعد حداقل پلن/حداقل پلن فعال. نام/توضیح legacy در schema حفظ می‌شود. | NOT_RUN |
+| Room amenities | PARTIAL | COMPLETE (API هدف) | رابطه‌ها و endpointهای مدیریتی اتاق حذف شده‌اند؛ امکانات هتل مستقل باقی است؛ جدول و داده pivot قدیمی عمداً حفظ شده‌اند. | NOT_RUN |
+| Public room presentation | IMPLEMENTED | PARTIAL | `GET /api/v1/rooms/{room}` و گزینه‌های ترکیبی اتاق/پلن در HotelResource؛ انتشار فقط اتاق/هتل/پلن فعال. قیمت Phase 08 هنوز وجود ندارد. | NOT_RUN |
+| Room featured image | IMPLEMENTED | PARTIAL | collection تک‌تصویری `featured_image` و Routeهای آپلود/جایگزینی/حذف با scope هتل و اعتبارسنجی فایل موجود. Storage واقعی تست نشده است. | NOT_RUN |
+
+**Migration و داده:** Migration جدید افزایشی است و پیش از DDL مقادیر ناشناخته و برخوردهای یکتایی را بررسی می‌کند. مقدارهای شناخته‌شده انگلیسی/فارسی نگاشت می‌شوند؛ مقدار ناشناخته یا نوع تکراری Migration را متوقف می‌کند. هیچ row یا pivot برای مهاجرت حذف نمی‌شود. `first_priced_at` نشانگر حفاظتی است و نوشتن قیمت در این فاز وجود ندارد. اجرای واقعی و rollback روی MySQL بررسی نشده‌اند.
+
+**آزمون‌ها:** تست‌های Feature برای ساخت nested، validation/یکتایی، scope، قواعد پلن فعال، انتشار عمومی، Enum، حفاظت سابقه قیمت، rollback با SQLite Trigger و چرخه تصویر شاخص تعریف/به‌روزرسانی شده‌اند. هیچ تستی اجرا نشده؛ شمار Passed/Failed قابل گزارش نیست. Trigger و schema تست SQLite با اجرای PHPUnit تأیید نشده‌اند.
+
+**Phase 06.2 و Phase 08:** Phase 06.2 با ادغام PR #2 تکمیل شده، اما تست runtime آن همچنان راستی‌آزمایی‌نشده و Database Queue همچنان با پیش‌فرض `sync` است. Phase 08 شروع نشده است.
+
+---
+
+
 این سند سه وضعیت مستقل را گزارش می‌کند: وجود قابلیت در سورس، انطباق ایستای سورس با نیازمندی هدف، و راستی‌آزمایی runtime. وجود کلاس یا route به‌تنهایی اثبات رفتار اجراشده نیست. CURRENT-PROJECT-AUDIT.md snapshot تاریخی Commit مبناست؛ نتیجه‌های گزارش‌های قدیمی‌تر نیز در انتهای این فایل آرشیو شده‌اند و وضعیت جاری محسوب نمی‌شوند.
 
 ## وضعیت پس از اجرای Phase 06.2 (2026-12-05)

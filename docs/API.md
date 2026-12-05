@@ -58,10 +58,10 @@ php artisan migrate
 | `cities` | شهر؛ province_id برای داده‌های قدیمی nullable است، ولی ایجاد شهر جدید استان می‌خواهد. شهر چند خیابان و هتل دارد و پرچم/ترتیب مستقل صفحهٔ اصلی و مقاله دارد. |
 | `streets` | خیابان متعلق به یک شهر؛ هتل می‌تواند خیابان نداشته باشد. کلید خارجی مرکب مانع اتصال هتل به خیابانی از شهر دیگر می‌شود. |
 | `amenity_categories` | دسته‌بندی امکانات با ترتیب نمایش. |
-| `amenities` | امکان متعلق به یک دسته؛ امکان می‌تواند به چند هتل و اتاق وصل شود. |
+| `amenities` | امکان متعلق به یک دسته؛ اتصال عمومی/مدیریتی آن در این پروژه برای هتل است. |
 | `hotel_types` | نوع قابل مدیریت هتل؛ غیرفعال‌سازی نوع وابسته مجاز است، حذف نوع متصل به هتل با `409` رد می‌شود. |
 | `hotels` | هتل متعلق به شهر، با نوع اختیاری برای نگاشت داده‌های قدیمی و خیابان اختیاری. `is_hunt` همان گزینهٔ هتل ویژه است. `is_active` و `is_published` باید هر دو true باشند تا عمومی شود. |
-| `rooms` | اتاق متعلق به هتل، با `base_capacity` و `extra_capacity`. تعداد و نوع تخت در schema فعلی نیست و باید در مرحلهٔ تکمیل اتاق اضافه شود؛ فیلتر هتل بر تعداد تخت لازم نیست. |
+| `rooms` | اتاق متعلق به هتل، دارای ظرفیت نمایشی، تعداد تخت اختیاری، وضعیت/ترتیب و تصویر شاخص؛ جزئیات قرارداد پس از Phase 07 آمده است. |
 | `room_meal_plans` | پلن وعدهٔ غذایی متعلق به اتاق؛ نرخ روزانه/تقویمی هنوز مدل نشده است. |
 | `gallery_categories` | دسته‌بندی مشترک رسانه‌های گالری. |
 | `media` | جدول polymorphic موجود Spatie؛ دسته‌بندی گالری حفظ شده است. مجموعه‌های `featured_image` (استان/شهر/هتل) و `intro_video` (فقط هتل) تک‌فایلی و جدا از گالری هستند. |
@@ -180,16 +180,16 @@ Content-Type: application/json
 
 | بخش | routeهای آماده | ورودی اصلی |
 |---|---|---|
-| اتاق | `GET/POST /rooms`، `GET/PUT/PATCH/DELETE /rooms/{room}` | `name`, `description`, `base_capacity`, `extra_capacity`, اختیاری `amenity_ids` |
-| پلن وعدهٔ اتاق | `GET/POST /rooms/{room}/meal-plans`، `GET/PUT/PATCH/DELETE /rooms/{room}/meal-plans/{mealPlan}` | `name`, `description` |
+| اتاق | `GET/POST /rooms`، `GET/PUT/PATCH/DELETE /rooms/{room}` | ایجاد: `name`, `description`, `base_capacity`, `extra_capacity`, اختیاری `bed_count`, `is_active`, `sort_order` و حداقل یک `meal_plans[]` |
+| پلن وعدهٔ اتاق | `GET/POST /rooms/{room}/meal-plans`، `GET/PUT/PATCH/DELETE /rooms/{room}/meal-plans/{mealPlan}` | `meal_plan_type` از Enum ثابت، `is_active`, `sort_order`؛ نام/توضیح آزاد ندارد |
+| انواع پلن وعده | `GET /api/v1/admin/meal-plan-types` | مقادیر ثابت PHP Enum و بدون CRUD |
+| جزئیات عمومی اتاق | `GET /api/v1/rooms/{room}` | اتاق فعال در هتل منتشرشده با پلن فعال؛ در غیر این صورت 404 |
+| تصویر شاخص اتاق | `POST/DELETE /hotels/{hotel}/rooms/{room}/featured-image` | آپلود `multipart/form-data` با `file`؛ JPG/PNG/WebP حداکثر ۴ MiB |
 | امکانات هتل | `POST/DELETE /amenities/{amenity}` | شناسهٔ امکان در مسیر |
-| امکانات اتاق | `POST/DELETE /rooms/{room}/amenities/{amenity}` | شناسهٔ امکان در مسیر |
 | قوانین | `GET/POST /policies`، `GET/PUT/PATCH/DELETE /policies/{policy}` | `title`, `body`, `sort_order` |
 | دسته‌بندی گالری | `GET/POST /gallery/categories`، `GET/PUT/PATCH/DELETE /gallery/categories/{category}` | `name`, `slug`, `sort_order` |
-| رسانهٔ هتل | `GET/POST /gallery/media`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | بارگذاری چندبخشی: `file`, `gallery_category_id`; ترتیب: آرایهٔ `media` با `id` و `sort_order` |
+| رسانهٔ هتل | `GET/POST /gallery/media`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | `file`, `gallery_category_id`; ترتیب با `id`, `sort_order` |
 | نظرهای هتل | `GET /reviews`, `PATCH /reviews/{review}` | فهرست اختیاری `is_approved`; ویرایش `is_approved`, `manager_reply` |
-
-اتاق‌ها اکنون ظرفیت پایه و ظرفیت نفر اضافه دارند؛ تعداد و نوع تخت هنوز به schema و Resource افزوده نشده است. قیمت‌های پایه، کودک و نفر اضافه نیز در سورس نیستند. تصمیم محصول این است که قیمت کودک/نفر اضافه مدیریت و نمایش داده شود، اما در محاسبهٔ نرخ براساس تعداد نفرات دخالت نکند؛ قیمت پایه فقط برای نمایش است و جای نرخ روزانه را نمی‌گیرد. امکانات از دسته‌بندی‌ها و امکانات موجود استفاده می‌کنند. `POST` اتصال و `DELETE` جداسازی امکان از pivot را انجام می‌دهند.
 
 ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. فهرست نظر مدیریت همهٔ نظرها را شامل می‌شود؛ فیلتر `is_approved=true/false` در دسترس است. schema فعلی فقط وضعیت تأیید دودویی دارد. پاسخ مدیر با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز می‌شود. API عمومی فقط نظرهای تأییدشده را ارائه می‌کند. ثبت عمومی نظر بدون عضویت لازم است اما route آن هنوز پیاده نشده است.
 
@@ -263,8 +263,9 @@ Content-Type: multipart/form-data
     "description": null,
     "base_capacity": 2,
     "extra_capacity": 1,
-    "amenities": [],
-    "meal_plans": []
+    "meal_plans": [
+      {"id": 9, "meal_plan_type": "breakfast", "meal_plan_label": "صبحانه", "is_active": true, "sort_order": 0}
+    ]
   },
   "message": "Room updated successfully."
 }
@@ -318,9 +319,9 @@ Content-Type: multipart/form-data
 
 ## فیلترهای هتل
 
-- پشتیبانی می‌شوند: جست‌وجوی `q` در نام و توضیح هتل، `city_id`، `is_hunt` و تطبیق دقیق نام `meal_plan` در پلن‌های اتاق.
+- پشتیبانی می‌شوند: جست‌وجوی `q` در نام و توضیح هتل، `city_id`، `is_hunt` و فیلتر Enum `meal_plan` در پلن‌های فعال اتاق.
 - فیلتر نوع (`hotel_type_id`) پشتیبانی می‌شود. فیلتر ستاره فعلاً پیاده‌سازی نشده و در مرحلهٔ تکمیل جست‌وجو/فیلتر اضافه می‌شود. نوع غیرفعال در فهرست عمومی نیست و برای فیلتر نیز پذیرفته نمی‌شود.
-- فیلتر خیابان، محدوده/منطقه و تعداد تخت نیاز نیست و نباید اضافه شود. تعداد و نوع تخت مشخصهٔ نمایشی اتاق است و هنوز در schema موجود نیست.
+- فیلتر خیابان، محدوده/منطقه و تعداد تخت نیاز نیست و نباید اضافه شود. تعداد تخت مشخصهٔ نمایشی اختیاری اتاق است و در API فیلتر نمی‌شود.
 - هنوز پشتیبانی نمی‌شود: بازهٔ قیمت؛ جدول قیمت روزانه/تقویمی هنوز ساخته نشده است و این فیلتر به مرحلهٔ قیمت‌گذاری وابسته است.
 
 ## تکمیل Phase 06: جغرافیا و دادهٔ پایهٔ هتل
@@ -388,12 +389,14 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/amenities/{amenity}` | جزئیات، ویرایش و حذف امکان |
 | `GET/POST` | `/api/v1/admin/hotels` | فهرست مدیریت و ایجاد هتل |
 | `GET/PUT/PATCH` | `/api/v1/admin/hotels/{hotel}` | جزئیات و ویرایش هتل |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms` | فهرست صفحه‌بندی‌شده و ایجاد اتاق |
+| `GET` | `/api/v1/rooms/{room}` | جزئیات عمومی اتاق فعال و پلن‌های فعال |
+| `GET` | `/api/v1/admin/meal-plan-types` | مقادیر Enum ثابت وعده |
+| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | آپلود، جایگزینی و حذف تصویر شاخص اتاق |
+| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms` | فهرست صفحه‌بندی‌شده و ایجاد اتاق همراه حداقل یک پلن غذایی |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | جزئیات، ویرایش و حذف اتاق |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | فهرست و ایجاد پلن وعده |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}` | جزئیات، ویرایش و حذف پلن |
 | `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/amenities/{amenity}` | اتصال و جداسازی امکان هتل |
-| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | اتصال و جداسازی امکان اتاق |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/policies` | فهرست صفحه‌بندی‌شده و ایجاد قانون |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | جزئیات، ویرایش و حذف قانون |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/categories` | فهرست دسته‌های مشترک و ایجاد دسته |

@@ -44,8 +44,8 @@ class HotelController extends ApiBaseController
         }
 
         if (isset($filters['meal_plan'])) {
-            $query->whereHas('rooms.mealPlans', function ($query) use ($filters) {
-                $query->where('name', $filters['meal_plan']);
+            $query->whereHas('rooms', function ($rooms) use ($filters): void {
+                $rooms->where('is_active', true)->whereHas('mealPlans', fn ($plans) => $plans->where('is_active', true)->where('meal_plan_type', $filters['meal_plan']));
             });
         }
 
@@ -66,8 +66,10 @@ class HotelController extends ApiBaseController
             'introVideoMedia',
             'street',
             'amenities.category',
-            'rooms.amenities.category',
-            'rooms.mealPlans',
+            'rooms' => fn ($rooms) => $rooms->where('is_active', true)
+                ->whereHas('mealPlans', fn ($plans) => $plans->where('is_active', true))
+                ->with(['featuredImageMedia', 'mealPlans' => fn ($plans) => $plans->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
+                ->orderBy('sort_order')->orderBy('id'),
             'galleryMedia.galleryCategory',
             'policies' => fn ($query) => $query->orderBy('sort_order'),
         ])->loadAvg('approvedReviews', 'rating');

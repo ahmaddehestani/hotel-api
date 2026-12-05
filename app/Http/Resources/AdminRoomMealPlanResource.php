@@ -9,6 +9,6 @@ class AdminRoomMealPlanResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return ['id' => $this->id, 'name' => $this->name, 'description' => $this->description];
+        return ['id' => $this->id, 'meal_plan_type' => $this->meal_plan_type->value, 'meal_plan_label' => $this->meal_plan_type->label(), 'is_active' => $this->is_active, 'sort_order' => $this->sort_order];
     }
 }

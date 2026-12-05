@@ -115,12 +115,12 @@ abstract class DomainApiTestCase extends TestCase
 
     protected function createRoom(Hotel $hotel, array $attributes = []): Room
     {
-        return Room::query()->create(array_merge([
-            'hotel_id' => $hotel->getKey(),
-            'name' => 'Test Room',
-            'base_capacity' => 2,
-            'extra_capacity' => 0,
+        $room = Room::query()->create(array_merge([
+            'hotel_id' => $hotel->getKey(), 'name' => 'Test Room', 'base_capacity' => 2, 'extra_capacity' => 0,
+            'is_active' => true, 'sort_order' => 0,
         ], $attributes));
+        $room->mealPlans()->create(['name' => 'room_only', 'meal_plan_type' => 'room_only', 'is_active' => true, 'sort_order' => 0]);
+        return $room;
     }
 
     protected function createMealPlan(Room $room, array $attributes = []): RoomMealPlan
@@ -130,7 +130,7 @@ abstract class DomainApiTestCase extends TestCase
 
         return RoomMealPlan::query()->create(array_merge([
             'room_id' => $room->getKey(),
-            'name' => 'Test Plan '.$sequence,
+            'name' => 'breakfast', 'meal_plan_type' => 'breakfast', 'is_active' => true, 'sort_order' => $sequence,
         ], $attributes));
     }
 

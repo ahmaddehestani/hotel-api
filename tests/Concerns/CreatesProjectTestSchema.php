@@ -164,13 +164,18 @@ trait CreatesProjectTestSchema
 
         Schema::create('rooms', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('hotel_id')->constrained()->restrictOnDelete();
             $table->string('name');
             $table->text('description')->nullable();
             $table->unsignedSmallInteger('base_capacity');
             $table->unsignedSmallInteger('extra_capacity')->default(0);
+            $table->unsignedSmallInteger('bed_count')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamp('first_priced_at')->nullable();
             $table->timestamps();
-            $table->index(['hotel_id', 'name']);
+            $table->unique(['hotel_id', 'name'], 'rooms_hotel_id_name_unique');
+            $table->index(['hotel_id', 'is_active', 'sort_order', 'id'], 'rooms_visibility_order_index');
         });
 
         Schema::create('room_meal_plans', function (Blueprint $table): void {
@@ -178,8 +183,13 @@ trait CreatesProjectTestSchema
             $table->foreignId('room_id')->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->text('description')->nullable();
+            $table->string('meal_plan_type', 32);
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
             $table->unique(['room_id', 'name']);
+            $table->unique(['room_id', 'meal_plan_type'], 'room_meal_plans_room_type_unique');
+            $table->index(['room_id', 'is_active', 'sort_order', 'id'], 'room_meal_plans_visibility_order_index');
         });
 
         Schema::create('amenity_hotel', function (Blueprint $table): void {

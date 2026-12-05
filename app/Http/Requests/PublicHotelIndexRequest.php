@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\MealPlanType;
 use Illuminate\Validation\Rule;
 
 class PublicHotelIndexRequest extends PublicIndexRequest
@@ -12,7 +13,7 @@ class PublicHotelIndexRequest extends PublicIndexRequest
             'city_id' => ['sometimes', 'integer', 'exists:cities,id'],
             'hotel_type_id' => ['sometimes', 'integer', Rule::exists('hotel_types', 'id')->where('is_active', true)],
             'is_hunt' => ['sometimes', 'boolean'],
-            'meal_plan' => ['sometimes', 'string', 'max:150'],
+            'meal_plan' => ['sometimes', 'string', Rule::enum(MealPlanType::class)],
         ]);
     }
 }

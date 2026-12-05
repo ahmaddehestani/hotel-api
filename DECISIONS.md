@@ -27,7 +27,8 @@
 - **ARCH-012 — APPROVED:** ساختار سالم گالری دسته‌بندی‌شده موجود حفظ شود؛ سامانه یا دسته‌بندی موازی برای گالری ساخته نشود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بند ۱ و بخش A؛ AGENTS.md؛ REFERENCE-STYLE.md؛ DECISIONS.md قبلی.
 - **ARCH-013 — APPROVED:** تنظیم هدف زیرساخت Cache برابر File، Storage برابر Local و Queue برابر Database است. این هدف، ادعای تنظیم یا وجود جدول فعلی نیست؛ Queue و schema لازم فقط در فاز مجاز بررسی شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بند ۱ و بخش A؛ AGENTS.md؛ REFERENCE-STYLE.md؛ DECISIONS.md قبلی.
 - **ARCH-014 — APPROVED:** اطلاعات .env، رمز، Token، کلید و secret در کد، مستندات، log یا پاسخ عمومی ثبت نشوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بند ۱ و بخش A؛ AGENTS.md؛ REFERENCE-STYLE.md؛ DECISIONS.md قبلی.
-- **ARCH-015 — APPROVED:** Postman Collection در محدوده فعلی نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بند ۱ و بخش A؛ AGENTS.md؛ REFERENCE-STYLE.md؛ DECISIONS.md قبلی.
+- **ARCH-015 — APPROVED:** Postman Collection در محدوده فعلی نیست.
+- **ARCH-016 — APPROVED:** در فازی که مالک شروع و پیاده‌سازی آن را صریحاً تأیید کرده، توسعه‌دهنده می‌تواند تصمیمات فنی متعارف همان محدوده را بدون تأییدهای میانی بگیرد و در همان مجوز Commit/Push/PR کند؛ Merge و تغییر مستقیم master مجاز نیست مگر با دستور صریح همان اقدام. نبود runtime به‌تنهایی مانع PR نیست و باید NOT_RUN ثبت شود. این اختیار تصمیم تجاری جدید، تغییر دامنه، وابستگی تازه یا حذف برگشت‌ناپذیر داده را مجاز نمی‌کند. **مرجع:** دستور مالک Phase 07 — Implementation Approval & Development Autonomy.
 
 ## ۳. احراز هویت، مدیر و امنیت
 
@@ -75,7 +76,7 @@
 - **ROOM-007 — APPROVED:** هر ترکیب اتاق و پلن وعده یک گزینه مستقل برای نمایش و قیمت است؛ مشخصات و تصویر اتاق بین پلن‌ها مشترک‌اند و رکورد اتاق برای هر پلن تکرار نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش B؛ DECISIONS.md قبلی.
 - **ROOM-008 — APPROVED:** قیمت پایه هر پلن اختیاری و صرفاً نمایشی است؛ نرخ تقویمی جایگزین آن نیست. آخرین پلن فعال اتاق بدون رعایت سیاست غیرفعال‌سازی اتاق حذف/غیرفعال نشود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش B؛ DECISIONS.md قبلی.
 - **ROOM-009 — APPROVED:** فیلتر هتل بر تعداد تخت لازم نیست؛ تعداد تخت فقط مشخصه اختیاری اتاق است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش B؛ DECISIONS.md قبلی.
-- فهرست دقیق backed enum و mapping داده موجود در OPEN-001 بررسی می‌شود؛ breakfast/full_board/room_only صرفاً مثال‌اند.
+- **ROOM-010 — APPROVED:** مقادیر PHP String Backed Enum وعده عبارت‌اند از `room_only`, `breakfast`, `half_board`, `full_board`, `all_inclusive` با label فارسی متناظر. مقدار legacy ناشناخته نباید حذف یا خودکار تبدیل شود؛ Migration باید متوقف شود و داده برای تعیین تکلیف گزارش شود. **مرجع:** HOTEL-API-MASTER-SPEC.md بخش B؛ دستور صریح مالک در Phase 07.
 
 ## ۶. تقویم و قیمت‌گذاری
 
@@ -249,7 +250,7 @@
 
 فهرست زیر فقط مواردی را نگه می‌دارد که تصمیم/داده یا بررسی محدود پیش از مرحله وابسته لازم دارند. نیازمندی‌های تجاری پاسخ‌داده‌شده دوباره باز نشده‌اند.
 
-- **OPEN-001 — OPEN:** پیش از طراحی/Migration، enum دقیق و mapping وعده‌های legacy، داده تکراری اتاق/پلن، mapping is_approved به سه وضعیت، موبایل خالی نظرهای legacy و سابقه نرخ بررسی شود؛ مقدار legacy ساختگی ساخته نشود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
+- **OPEN-001 — OPEN:** مقدارهای ناشناخته و برخوردهای داده‌ای واقعی وعده‌های legacy، mapping is_approved به سه وضعیت، موبایل خالی نظرهای legacy و سابقه نرخ بررسی شوند. Migration Phase 07 ناشناخته‌ها/تکرارها را بدون حذف داده رد می‌کند؛ مقادیر Enum دیگر باز نیستند (ROOM-010). **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-002 — OPEN:** پیشنهاد throttle نظر ۳ درخواست/ساعت/IP تأیید مالک ندارد. قاعده قطعی یک نظر برای موبایل/محتوا در ۲۴ ساعت است؛ CAPTCHA/OTP یا محدودیت روزانه IP تصویب نشده. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-003 — OPEN:** مالک داده آغازین و ترتیب بانک مادر FAQ و فهرست نام/slug انواع هتل را فراهم کند؛ ساختارها و حوزه‌های مصوب تغییر نمی‌کنند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-004 — OPEN:** اندازه/فرمت GIF مقاله و ویدیوی story و allowlist HTML/sanitizer پیش از فاز رسانه تعیین شود؛ نصب پکیج sanitizer نیازمند تأیید است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.

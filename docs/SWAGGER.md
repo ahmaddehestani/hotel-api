@@ -6,7 +6,7 @@ L5-Swagger نسخهٔ `12.0.1` و swagger-php نسخهٔ `7.11.0` در `composer
 
 ## تطبیق قراردادها
 
-- `ApiDocumentation.php` اکنون ۱۴۵ عملیات شامل methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
+- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` افزوده و operationهای قدیمی امکانات اتاق را حذف می‌کند. شمارش و خروجی JSON تازه باید پس از در دسترس بودن PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
 - خروجی‌های موفق به envelope و Laravel Resource متناظر متصل‌اند؛ خروجی‌های صفحه‌بندی‌شده، collectionهای معمولی، پاسخ خالی، سلامت و ورود مدیر schemaهای جدا دارند.
 - `HEAD` پاسخ بدنه‌دار اعلام نمی‌کند. `ApiPaginatedEnvelope` از `PaginationLinks` و `PaginationMeta` با فیلدهای Laravel paginator استفاده می‌کند.
 - برای Requestهای دارای JSON، schemaهای ایجاد و ویرایش جدا هستند؛ فیلدهای اجباری ایجاد به‌عنوان required در schema و فیلدهای ویرایش اختیاری‌اند. مقدارهای nullable با نوع `null` در OpenAPI 3.1 مشخص شده‌اند. شناسه‌هایی که از route تزریق می‌شوند در body قرار نگرفته‌اند.
@@ -44,7 +44,7 @@ L5_SWAGGER_PRODUCTION_ENABLED=true
 ## افزودن endpoint و schema
 
 1. Route را در `routes/api/v1.php` بررسی و صفحهٔ Markdown مستقل آن را در `docs/routes/` ایجاد/به‌روز کنید.
-2. برای OpenAPI، Attribute `OpenApi\Spec\Operation` متناظر را در `app/OpenApi/ApiDocumentation.php` ثبت کنید. Path، method، tag، پارامترها و مجوز باید از route واقعی گرفته شوند.
+2. برای OpenAPI، Attribute `OpenApi\Spec\Operation` متناظر را در فایلی زیر `app/OpenApi/` ثبت کنید؛ این پوشه در پیکربندی اسکن می‌شود. Path، method، tag، پارامترها و مجوز باید از route واقعی گرفته شوند.
 3. Request را با Form Request و پاسخ را با Laravel API Resource موجود تطبیق دهید؛ از schema مربوط به عملیات ایجاد یا ویرایش استفاده کنید.
 4. Schemaهای Resource و envelopeهای پاسخ در `ApiResourceSchemas.php`, `ApiRequestSchemas.php`, `ApiResponseSchemas.php` و `ApiPaginationSchemas.php` نگهداری می‌شوند؛ قرارداد باید با `ApiBaseController` هم‌خوان بماند.
 5. اگر upload است، `multipart/form-data` و فیلدهای Form Request واقعی را بنویسید.
@@ -59,7 +59,7 @@ php artisan l5-swagger:generate
 php artisan test --filter=SwaggerDocumentationTest
 ```
 
-در این مرحله این فرمان‌ها اجرا نشده‌اند. تا زمان اجرای آن‌ها، صحت تولید JSON و اجرای Feature Testها تأییدشده محسوب نمی‌شود.
+در Phase 07 PHP در محیط موجود نبود؛ این فرمان‌ها اجرا نشدند و `storage/api-docs/api-docs.json` هنوز snapshot قبلی است. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
 
 
 ## تنظیمات احراز هویت و CORS

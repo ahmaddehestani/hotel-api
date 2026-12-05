@@ -43,7 +43,7 @@ class AmenityApiTest extends DomainApiTestCase
             ->assertStatus(409);
     }
 
-    public function test_amenities_can_be_attached_and_detached_from_hotels_and_rooms(): void
+    public function test_amenities_remain_attachable_to_hotels_but_room_routes_are_removed(): void
     {
         $this->signInAsAdmin();
         $city = $this->createCity();
@@ -59,19 +59,15 @@ class AmenityApiTest extends DomainApiTestCase
         $this->postJson($hotelAmenityRoute)->assertOk();
         $this->assertDatabaseCount('amenity_hotel', 1);
 
-        $this->postJson($roomAmenityRoute)->assertOk();
-        $this->assertDatabaseHas('amenity_room', [
-            'amenity_id' => $amenity->getKey(),
-            'room_id' => $room->getKey(),
-        ]);
+        $this->postJson($roomAmenityRoute)->assertNotFound();
+        $this->deleteJson($roomAmenityRoute)->assertNotFound();
 
         $this->deleteJson($hotelAmenityRoute)->assertOk();
-        $this->deleteJson($roomAmenityRoute)->assertOk();
         $this->assertSame(0, DB::table('amenity_hotel')->count());
         $this->assertSame(0, DB::table('amenity_room')->count());
     }
 
-    public function test_room_amenity_attachment_is_scoped_to_the_hotel(): void
+    public function test_legacy_room_amenity_pivot_is_retained_without_public_api(): void
     {
         $this->signInAsAdmin();
         $city = $this->createCity();
