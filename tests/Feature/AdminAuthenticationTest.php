@@ -26,6 +26,9 @@ class AdminAuthenticationTest extends DomainApiTestCase
         $token = $login->json('data.token');
         $this->assertIsString($token);
         $this->assertSame(1, DB::table('personal_access_tokens')->count());
+        $expiresAt = DB::table('personal_access_tokens')->value('expires_at');
+        $this->assertNotNull($expiresAt);
+        $this->assertEqualsWithDelta(now()->addDays(30)->timestamp, strtotime($expiresAt), 2);
 
         $this->withToken($token)
             ->getJson('/api/v1/admin/auth/me')

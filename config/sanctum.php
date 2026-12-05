@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\SanctumTokenExpiration;
 use Laravel\Sanctum\Sanctum;
 
 return [
@@ -40,13 +41,13 @@ return [
     | Expiration Minutes
     |--------------------------------------------------------------------------
     |
-    | This value controls the number of minutes until an issued token will be
-    | considered expired. This will override any values set in the token's
-    | "expires_at" attribute, but first-party sessions are not affected.
+    | This value sets the maximum age of bearer tokens in minutes. A token's
+    | explicit expires_at may shorten its lifetime; Sanctum enforces both
+    | limits. First-party sessions are not affected.
     |
     */
 
-    'expiration' => null,
+    'expiration' => SanctumTokenExpiration::minutes(env('SANCTUM_EXPIRATION', 43200)),
 
     /*
     |--------------------------------------------------------------------------

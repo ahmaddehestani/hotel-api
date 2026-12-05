@@ -33,8 +33,8 @@
 
 - **AUTH-001 — APPROVED:** فقط یک مدیر سیستم با نقش admin وجود دارد. عضویت و حساب عمومی، نقش نویسنده یا مدیر محتوای تازه و مدیر دوم ایجاد نشود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-002 — APPROVED:** Token مدیریتی Sanctum سی روز اعتبار دارد؛ مدت در صورت نیاز قابل تنظیم است. expires_at صریح هر Token همچنان ملاک انقضای آن است؛ پاک‌سازی با فرمان موجود ممکن است اما زمان‌بندی خودکار مصوب نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
-- **AUTH-003 — APPROVED:** مدیر برای تغییر گذرواژه، گذرواژه فعلی را ارائه و اعتبار آن را اثبات می‌کند؛ گذرواژه جدید حداقل ۱۲ نویسه و مطابق سیاست موجود است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
-- **AUTH-004 — APPROVED:** پس از تغییر گذرواژه، تمام Tokenهای مدیر ابطال شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
+- **AUTH-003 — SUPERSEDED:** الزام پیشین برای endpoint تغییر گذرواژهٔ مدیر با رمز فعلی و حداقل ۱۲ نویسه، با AUTH-015 جایگزین شد. **مرجع:** DECISIONS.md پیشین و HOTEL-API-MASTER-SPEC.md پیش از اصلاح مالک در ۵ دسامبر ۲۰۲۶.
+- **AUTH-004 — SUPERSEDED:** الزام پیشین برای ابطال تمام Tokenهای مدیر در نتیجهٔ تغییر گذرواژه، با AUTH-015 جایگزین شد. **مرجع:** DECISIONS.md پیشین و HOTEL-API-MASTER-SPEC.md پیش از اصلاح مالک در ۵ دسامبر ۲۰۲۶.
 - **AUTH-005 — APPROVED:** مدیریت نشست فعلی حفظ شود: مدیر فقط نشست/Tokenهای خود را می‌بیند یا ابطال می‌کند؛ خروج از همه، Token جاری را هم باطل می‌کند؛ Token خام یا hash در Resource نمایش داده نمی‌شود و جدول نشست موازی ساخته نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-006 — APPROVED:** routeهای مدیریتی با auth:sanctum و role:admin محافظت شوند، مگر برای route مشخص تصمیم مصوب دیگری وجود داشته باشد. ساختار Role/Permission موجود بدون تأیید مالک تغییر نکند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-007 — APPROVED:** مدیریت کاربر عادی فعلی خودسرانه حذف نشود. ایجاد کاربر از API نقش/مجوز admin به او نمی‌دهد؛ endpoint یا field مدیریت نقش اضافه نشود. گذرواژه حداقل ۱۲ نویسه با تأیید ثبت می‌شود و hash cast User حفظ می‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
@@ -45,6 +45,7 @@
 - **AUTH-012 — APPROVED:** محدودیت فرمت و حجم گالری رسانه هتل که در Phase 06 تأیید شده حفظ شود: تصویر jpg/jpeg/png/webp تا ۴ MiB و ویدیو mp4/webm/ogg-video تا ۲۰ MiB. این محدودیت به GIF مقاله یا ویدیوی استوری تعمیم داده نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-013 — APPROVED:** حداقل گذرواژه ۱۲ نویسه برای ایجاد کاربر عادی و hash cast مدل User که در تصمیم Phase 05 ثبت شده، حفظ شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-014 — APPROVED:** سیاست‌های حذف کاربر، فعال/غیرفعال‌سازی حساب، ویرایش مدیران از سوی دیگران و تغییر گذرواژه کاربران توسط مدیر در API جدید ایجاد نشوند مگر تصمیم صریح مالک صادر شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
+- **AUTH-015 — APPROVED:** بنا بر دستور صریح مالک در Phase 06.2، API یا جریان self-service تغییر گذرواژهٔ مدیر، Password Reset، Forgot Password، OTP و Refresh Token در محصول ایجاد نشوند؛ Tokenها به‌علت تغییر گذرواژه ابطال نشوند. این تصمیم فقط محدودهٔ قابلیت‌های نام‌برده را تعیین می‌کند و روش جاری bootstrap مدیر را تغییر نمی‌دهد. **مرجع:** آخرین دستور مالک Phase 06.2؛ HOTEL-API-MASTER-SPEC.md، بخش N.
 
 ## ۴. هتل‌ها، شهرها، استان‌ها و انواع هتل
 
@@ -265,7 +266,7 @@
 ### تصمیمات جایگزین‌شده
 
 - **AUTH-OLD-001 — SUPERSEDED:** تصمیم قبلی مبنی بر sanctum.expiration=null و نگه‌داشتن Token بدون انقضای عمومی تا تعیین نظر مالک، با AUTH-002 جایگزین شد: Token مدیریتی ۳۰ روزه و قابل تنظیم. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیم‌های قطعی/موارد باز/تصمیمات Phase 01 و Phase 06؛ HOTEL-API-MASTER-SPEC.md، بخش‌های مرتبط.
-- **AUTH-OLD-002 — SUPERSEDED:** تصمیم Phase 05 مبنی بر باز ماندن تغییر رمز مدیر/نداشتن endpoint تا اعلام سیاست مالک، با AUTH-003 و AUTH-004 جایگزین شد. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیم‌های قطعی/موارد باز/تصمیمات Phase 01 و Phase 06؛ HOTEL-API-MASTER-SPEC.md، بخش‌های مرتبط.
+- **AUTH-OLD-002 — SUPERSEDED:** تصمیم Phase 05 مبنی بر بازماندن سیاست تغییر گذرواژهٔ مدیر تا اعلام نظر مالک، با AUTH-015 تعیین تکلیف شد: endpoint و جریان تغییر گذرواژه لازم نیستند. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیمات Phase 01 و Phase 06؛ آخرین دستور مالک Phase 06.2.
 - **ROOM-OLD-001 — SUPERSEDED:** یادداشت قبلی می‌گفت تعداد و نوع تخت برای ثبت/نمایش باشد؛ تصمیم B اکنون فقط تعداد تخت اختیاری را می‌پذیرد و نوع تخت را رد می‌کند. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیم‌های قطعی/موارد باز/تصمیمات Phase 01 و Phase 06؛ HOTEL-API-MASTER-SPEC.md، بخش‌های مرتبط.
 - **REVIEW-OLD-001 — SUPERSEDED:** نظرهای pending و boolean is_approved قدیمی دیگر مدل هدف کامل نیست؛ سه وضعیت pending/approved/rejected و تأیید پیش از انتشار طبق REVIEW-004 جاری است. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیم‌های قطعی/موارد باز/تصمیمات Phase 01 و Phase 06؛ HOTEL-API-MASTER-SPEC.md، بخش‌های مرتبط.
 - **REVIEW-OLD-002 — SUPERSEDED:** سؤال قبلی اینکه وضعیت boolean کافی است یا rejected اضافه شود، با سه وضعیت مصوب حل شده است. **مرجع:** DECISIONS.md نسخه پیشین، بخش‌های تصمیم‌های قطعی/موارد باز/تصمیمات Phase 01 و Phase 06؛ HOTEL-API-MASTER-SPEC.md، بخش‌های مرتبط.

@@ -4,7 +4,7 @@
 **نام route:** `api.v1.admin.auth.login`
 **احراز هویت:** عمومی؛ محدودیت ورود `throttle:5,1` (حداکثر ۵ درخواست در دقیقه).
 ## رفتار
-ورود مدیر؛ پاسخ شامل Bearer token فقط برای حساب دارای نقش admin است.
+ورود مدیر؛ پاسخ شامل Bearer token فقط برای حساب دارای نقش admin است. توکن جدید به‌طور پیش‌فرض ۳۰ روز اعتبار دارد و مقدار دقیقه‌ای آن از `SANCTUM_EXPIRATION` خوانده می‌شود؛ مقدار نامعتبر نیز به پیش‌فرض امن ۳۰ روز برمی‌گردد.
 ## ورودی
 **پارامتر مسیر:** ندارد.
 JSON body: `email`, `password` و اختیاری `device_name`.
@@ -18,3 +18,8 @@ HTTP 200، `data.token`, `token_type`, `user` و `message`؛ توکن نمونه
 **فایل Controller/Route:** `app/Http/Controllers/Api/V1/Admin/AuthController.php`
 **وضعیت آزمون:** اجرای Phase 03: AdminAuthenticationTest: login, rate limit, invalid credentials. جزئیات suite در `../../PHASE-03-TESTING-ENVIRONMENT.md`.
 مستند مشترک API: [docs/API.md](../API.md).
+
+
+## انقضای Token
+
+توکن جدید همراه `expires_at` ذخیره می‌شود. محدودیت سراسری Sanctum توکن‌های قدیمی را نیز پس از پایان سقف اعتبار رد می‌کند؛ انقضای صریح زودتر همچنان رعایت می‌شود. تمدید خودکار و Refresh Token وجود ندارد.

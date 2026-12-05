@@ -8,6 +8,7 @@ use App\Http\Requests\HotelRequest;
 use App\Http\Resources\AdminHotelResource;
 use App\Models\Hotel;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class HotelController extends ApiBaseController
 {
@@ -40,11 +41,15 @@ class HotelController extends ApiBaseController
         $amenityIds = $data['amenity_ids'] ?? null;
         unset($data['amenity_ids']);
 
-        $hotel = Hotel::query()->create($data);
+        $hotel = DB::transaction(function () use ($data, $amenityIds): Hotel {
+            $hotel = Hotel::query()->create($data);
 
-        if ($amenityIds !== null) {
-            $hotel->amenities()->sync($amenityIds);
-        }
+            if ($amenityIds !== null) {
+                $hotel->amenities()->sync($amenityIds);
+            }
+
+            return $hotel;
+        });
 
         $hotel->load(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'street', 'featuredImageMedia', 'introVideoMedia'])->loadAvg('approvedReviews', 'rating');
 
@@ -64,11 +69,13 @@ class HotelController extends ApiBaseController
         $amenityIds = $data['amenity_ids'] ?? null;
         unset($data['amenity_ids']);
 
-        $hotel->update($data);
+        DB::transaction(function () use ($hotel, $data, $amenityIds): void {
+            $hotel->update($data);
 
-        if ($amenityIds !== null) {
-            $hotel->amenities()->sync($amenityIds);
-        }
+            if ($amenityIds !== null) {
+                $hotel->amenities()->sync($amenityIds);
+            }
+        });
 
         $hotel->refresh()->load(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'street', 'featuredImageMedia', 'introVideoMedia'])->loadAvg('approvedReviews', 'rating');
 
