@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Tests\Support\DomainApiTestCase;
 use App\Models\HotelType;
+use Illuminate\Support\Facades\DB;
 
 class HotelApiTest extends DomainApiTestCase
 {
