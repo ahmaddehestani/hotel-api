@@ -131,4 +131,62 @@ class HotelApiTest extends DomainApiTestCase
             ->assertJsonPath('data.0.name', 'Alpha Hotel')
             ->assertJsonPath('data.1.name', 'Zulu Hotel');
     }
+
+    public function test_changing_city_allows_explicitly_clearing_street_but_rejects_omitted_invalid_street(): void
+    {
+        $this->signInAsAdmin();
+        $oldCity = $this->createCity(['name' => 'Shiraz', 'slug' => 'shiraz']);
+        $newCity = $this->createCity(['name' => 'Yazd', 'slug' => 'yazd']);
+        $street = $this->createStreet($oldCity, ['name' => 'Old Street']);
+        $hotel = $this->createHotel($oldCity, ['street_id' => $street->getKey()]);
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'city_id' => $newCity->getKey(),
+            'name' => $hotel->name,
+            'slug' => $hotel->slug,
+        ])->assertUnprocessable()->assertJsonValidationErrors('street_id');
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'city_id' => $newCity->getKey(),
+            'street_id' => null,
+            'name' => $hotel->name,
+            'slug' => $hotel->slug,
+        ])->assertOk()->assertJsonPath('data.street', null);
+    }
+
+    public function test_hotel_creation_rolls_back_when_amenity_sync_fails(): void
+    {
+        $this->signInAsAdmin();
+        $city = $this->createCity(['name' => 'Tabriz', 'slug' => 'tabriz']);
+        $category = $this->createAmenityCategory();
+        $amenity = $this->createAmenity($category);
+        DB::statement("CREATE TRIGGER fail_amenity_hotel BEFORE INSERT ON amenity_hotel BEGIN SELECT RAISE(ABORT, 'forced failure'); END");
+
+        $this->postJson('/api/v1/admin/hotels', [
+            'city_id' => $city->getKey(),
+            'name' => 'Transactional Hotel',
+            'slug' => 'transactional-hotel',
+            'amenity_ids' => [$amenity->getKey()],
+        ])->assertInternalServerError();
+
+        $this->assertDatabaseMissing('hotels', ['slug' => 'transactional-hotel']);
+    }
+
+    public function test_hotel_update_rolls_back_when_amenity_sync_fails(): void
+    {
+        $this->signInAsAdmin();
+        $city = $this->createCity(['name' => 'Karaj', 'slug' => 'karaj']);
+        $hotel = $this->createHotel($city);
+        $category = $this->createAmenityCategory();
+        $amenity = $this->createAmenity($category);
+        DB::statement("CREATE TRIGGER fail_amenity_hotel BEFORE INSERT ON amenity_hotel BEGIN SELECT RAISE(ABORT, 'forced failure'); END");
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'name' => 'Should Roll Back',
+            'amenity_ids' => [$amenity->getKey()],
+        ])->assertInternalServerError();
+
+        $this->assertDatabaseHas('hotels', ['id' => $hotel->getKey(), 'name' => $hotel->name]);
+        $this->assertDatabaseMissing('amenity_hotel', ['hotel_id' => $hotel->getKey(), 'amenity_id' => $amenity->getKey()]);
+    }
 }

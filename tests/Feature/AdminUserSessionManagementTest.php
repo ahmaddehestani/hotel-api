@@ -191,4 +191,26 @@ class AdminUserSessionManagementTest extends DomainApiTestCase
             ->getJson('/api/v1/admin/auth/me')
             ->assertUnauthorized();
     }
+
+    public function test_token_older_than_global_expiration_is_rejected_with_bearer_authentication(): void
+    {
+        $admin = $this->createAdmin();
+        $token = $admin->createToken('old-session');
+        DB::table('personal_access_tokens')->where('id', $token->accessToken->id)
+            ->update(['created_at' => now()->subDays(31)]);
+
+        $this->withToken($token->plainTextToken)
+            ->getJson('/api/v1/admin/auth/me')
+            ->assertUnauthorized();
+    }
+
+    public function test_explicit_earlier_token_expiration_is_enforced_with_bearer_authentication(): void
+    {
+        $admin = $this->createAdmin();
+        $token = $admin->createToken('expired-session', ['*'], now()->subSecond());
+
+        $this->withToken($token->plainTextToken)
+            ->getJson('/api/v1/admin/auth/me')
+            ->assertUnauthorized();
+    }
 }

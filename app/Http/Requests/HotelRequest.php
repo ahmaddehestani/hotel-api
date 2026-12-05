@@ -66,9 +66,10 @@ class HotelRequest extends ApiFormRequest
                 $validator->errors()->add('year_renovated', 'سال بازسازی نمی‌تواند پیش از سال ساخت باشد.');
             }
 
+            $hasStreetId = array_key_exists('street_id', $this->all());
             $streetId = $this->input('street_id');
             $cityId = $this->input('city_id') ?? $hotel?->city_id;
-            if ($hotel && $streetId === null && $cityId !== null && (int) $cityId !== (int) $hotel->city_id
+            if ($hotel && ! $hasStreetId && $streetId === null && $cityId !== null && (int) $cityId !== (int) $hotel->city_id
                 && $hotel->street_id !== null && ! $this->existsStreet($hotel->street_id, $cityId)) {
                 $validator->errors()->add('street_id', 'برای تغییر شهر باید خیابان فعلی را حذف یا با خیابان شهر جدید جایگزین کنید.');
             }
