@@ -2,6 +2,28 @@
 
 این سند سه وضعیت مستقل را گزارش می‌کند: وجود قابلیت در سورس، انطباق ایستای سورس با نیازمندی هدف، و راستی‌آزمایی runtime. وجود کلاس یا route به‌تنهایی اثبات رفتار اجراشده نیست. CURRENT-PROJECT-AUDIT.md snapshot تاریخی Commit مبناست؛ نتیجه‌های گزارش‌های قدیمی‌تر نیز در انتهای این فایل آرشیو شده‌اند و وضعیت جاری محسوب نمی‌شوند.
 
+## وضعیت پس از اجرای Phase 06.2 (2026-12-05)
+
+این بخش وضعیت سورس روی شاخهٔ `phase/06.2-security-infrastructure` را از Snapshot مبنا جدا می‌کند. این به‌روزرسانی، آزمون runtime یا تأیید محیط مالک نیست.
+
+| ماژول | پیاده‌سازی فعلی پس از تغییر | انطباق هدف | شواهد و موارد باقی‌مانده | تست‌های تعریف‌شده | Runtime |
+|---|---|---|---|---|---|
+| Sanctum Token Expiration | IMPLEMENTED | PARTIAL | سقف پیش‌فرض ۴۳۲۰۰ دقیقه، تنظیم `SANCTUM_EXPIRATION` و expires_at صریح اضافه شده؛ مقدار نامعتبر به ۳۰ روز برمی‌گردد. | تست صدور، سقف قدیمی و انقضای صریح تعریف شده | NOT_RUN |
+| CORS | IMPLEMENTED | PARTIAL | allowlist از `CORS_ALLOWED_ORIGINS`; در Production بدون مبدأ معتبر fail-closed؛ غیر Production بدون تنظیم wildcard توسعه دارد. تأیید دامنه‌های واقعی مالک باقی است. | تست‌های واحد سیاست origin تعریف شده | NOT_RUN |
+| اعتبارسنجی خیابان هتل | IMPLEMENTED | COMPLETE (رفتار اصلاح‌شده) | فیلد حذف‌شده از null صریح جدا شده؛ تغییر شهر با street_id حذف‌شدهٔ نامعتبر خطا می‌دهد و null صریح مجاز است. | تست Feature تعریف شده | NOT_RUN |
+| اتمیک‌بودن ایجاد/ویرایش هتل | IMPLEMENTED | PARTIAL | ایجاد/ویرایش و sync امکانات در DB transaction قرار گرفت؛ شکست DB rollback می‌شود. عملیات فایل رسانه‌ای خارج از این Controller/transaction است. | تست‌های شکست pivot برای create/update تعریف شده | NOT_RUN |
+| Database Queue | PARTIAL | PARTIAL | پیش‌فرض همچنان `sync` است؛ `after_commit=true` تنظیم شد. Migration جدول `jobs` اضافه نشده و فعال‌سازی database driver نیازمند مجوز تغییر schema است. | تست runtime اجرا نشده | UNKNOWN |
+| Credential مدیر و روش bootstrap | OUT_OF_SCOPE | OUT_OF_SCOPE | عمداً دست‌نخورده؛ ریسک تاریخی credential ثابت حل‌شده تلقی نمی‌شود. | تست/اصلاحی در این محدوده نیست | NOT_RUN |
+| تغییر رمز / بازیابی / Refresh Token | OUT_OF_SCOPE | OUT_OF_SCOPE | طبق آخرین دستور مالک، هیچ endpoint یا flow اضافه نشده است؛ AUTH-003/004 با AUTH-015 superseded هستند. | آزمونی برای قابلیت خارج از محدوده تعریف نشده | NOT_RUN |
+
+### شمارش‌های پس از تغییر
+
+- Routeهای نام‌گذاری‌شده: 98؛ route یا قرارداد endpoint جدیدی اضافه یا تغییر داده نشد.
+- Migrationها: 18؛ schema و Migration تغییر نکردند.
+- Modelها: 14؛ تعداد بدون تغییر.
+- تست‌های تعریف‌شده: 88 متد آزمون بر مبنای شمارش Snapshot (75) به‌علاوه 13 متد جدید؛ هیچ‌کدام در این محیط اجرا نشدند. شمارش دقیق به اجرای PHPUnit در checkout کامل نیاز دارد.
+- Runtime محلی: PHP و Composer در محیط حاضر نبودند؛ Artisan، PHPUnit و MySQL اجرا نشدند.
+
 ## Baseline Implementation Snapshot
 
 | شاخص | مقدار مبنا و شاهد |

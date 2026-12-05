@@ -61,11 +61,11 @@
 ### Phase 06.2 — Essential Security and Infrastructure
 
 - **هدف:** تکمیل بخش‌های مجاز امنیت و زیرساخت پیش از توسعهٔ ماژول‌های جدید.
-- **محدوده و Deliverables:** اعتبار پیش‌فرض ۳۰روزهٔ Tokenهای Sanctum و مدیریت نشست موجود؛ حفظ تک‌مدیری و Role/Permission؛ بررسی Database Queue، رفتار پس از Transaction، failed_jobs و نیاز jobs/job_batches؛ بررسی سازگاری PHP 8.3 و Composer؛ CORS قابل تنظیم و fail-closed در Production؛ اصلاح street_id؛ Transaction برای ذخیرهٔ هتل و امکانات؛ تست ایزوله و به‌روزرسانی مستندات API/Swagger.
-- **وضعیت فعلی سورس:** Login و مدیریت نشست موجودند؛ expiration سراسری null است؛ Queue پیش‌فرض sync و Migrationهای مبنا فاقد jobs هستند؛ CORS برای همهٔ Originها باز است؛ street_id در تغییر شهر میان omitted و null تمایز نمی‌گذارد و Store/Update با sync امکانات Transaction ندارند.
+- **محدوده و Deliverables:** اعتبار پیش‌فرض ۳۰روزهٔ Tokenهای Sanctum و مدیریت نشست موجود؛ حفظ تک‌مدیری و Role/Permission؛ بررسی Database Queue، رفتار پس از Transaction، failed_jobs و نیاز jobs/job_batches؛ بررسی سازگاری PHP 8.3 و Composer؛ CORS قابل تنظیم و fail-closed در Production؛ اصلاح street_id؛ Transaction برای ذخیرهٔ هتل و امکانات؛ تعریف تست ایزوله و به‌روزرسانی مستندات API/Swagger؛ اجرای تست‌ها در محیط مناسب هنوز لازم است.
+- **وضعیت فعلی سورس:** Login و مدیریت نشست حفظ شده‌اند؛ سقف عمر ۳۰روزهٔ Sanctum و expires_at صریح پیاده‌سازی شده؛ Queue پیش‌فرض sync باقی مانده و after_commit فعال است؛ Migration jobs وجود ندارد؛ CORS در Production به allowlist وابسته است و بدون Origin fail-closed می‌شود؛ اصلاح street_id و Transaction برای ذخیره/ویرایش هتل و sync امکانات انجام شده‌اند.
 - **وابستگی‌ها:** Phase 00.2 ادغام شده است. دسترسی به PHP/Composer و دیتابیس MySQL آزمایشی ایزوله برای آزمون‌ها لازم است. Database Queue فقط پس از ایجاد/تأیید schema لازم قابل فعال‌سازی است.
 - **معیارهای پذیرش:** Token جدید expires_at سی‌روزه داشته باشد و Sanctum توکن‌های قدیمی را با سقف عمر کلی رد کند؛ قرارداد Session حفظ شود؛ CORS در Production فقط Originهای معتبر فهرست‌شده را مجاز کند و در نبود فهرست fail-closed باشد؛ رفتار street_id و عملیات اتمیک هتل با تست پوشش داده شوند؛ مستندات با پیاده‌سازی تطبیق داشته باشند. تغییر schema، Migration واقعی و فعال‌سازی Database Queue بدون مجوز جداگانه مجاز نیست.
-- **وضعیت اجرایی:** IN_PROGRESS.
+- **وضعیت اجرایی:** READY_FOR_REVIEW — پیاده‌سازی و مستندات آمادهٔ بازبینی؛ اجرای PHP/PHPUnit/MySQL در محیط حاضر ممکن نبود و فعال‌سازی Database Queue به مجوز schema نیاز دارد.
 - **ریسک‌ها و موارد نیازمند مجوز:** credential ثابت AdminUserSeeder و روش فعلی bootstrap مدیر دست‌نخورده و خارج از محدوده‌اند؛ ریسک تاریخی credential برطرف‌شده تلقی نمی‌شود. API/flow تغییر گذرواژه، password reset و ابطال Token به‌علت تغییر گذرواژه خارج از محدوده‌اند. جدول jobs در Migrationها وجود ندارد؛ ساخت و فعال‌سازی آن نیازمند مجوز schema است. دامنهٔ Frontend مجاز CORS، MySQL آزمایشی و اجرای PHP 8.3 باید در محیط مناسب فراهم شوند. backup و Audit Log خارج از محدوده‌اند.
 
 ### Phase 07 — Rooms and Meal Plans
