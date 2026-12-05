@@ -55,7 +55,7 @@
 - **وضعیت فعلی سورس:** اسناد اصلی روی شاخهٔ مستنداتی ثبت شده‌اند؛ این مرحله فایل Roadmap را تکمیل می‌کند. کد مبنا تغییر نمی‌کند.
 - **وابستگی‌ها:** Phase 00 و تأیید baseline در Phase 00.1.
 - **معیارهای پذیرش:** اسناد سازگار باشند؛ نیاز هدف از پیاده‌سازی/runtime جدا شود؛ تاریخچه محفوظ بماند؛ کد، تنظیم، dependency و DB تغییر نکند.
-- **وضعیت اجرایی:** IN_PROGRESS — مستندات مرحله‌ای در حال تکمیل‌اند.
+- **وضعیت اجرایی:** READY_FOR_REVIEW — Documentation completed; awaiting owner review and merge.
 - **ریسک‌ها و موارد نیازمند مجوز:** آمار اصلاح‌شدهٔ ماتریس این Roadmap خلاصهٔ مالک است؛ IMPLEMENTATION-STATUS.md در این فاز اصلاح نمی‌شود. مجوز Commit فقط برای ROADMAP.md است؛ PR و Merge مجاز نیست.
 
 ### Phase 06.2 — Essential Security and Infrastructure
