@@ -18,8 +18,8 @@ class FormRequestUpdateValidationTest extends DomainApiTestCase
         $this->postJson('/api/v1/admin/amenity-categories', [])->assertUnprocessable()->assertJsonValidationErrors(['name', 'slug']);
         $this->postJson('/api/v1/admin/amenities', [])->assertUnprocessable()->assertJsonValidationErrors(['amenity_category_id', 'name', 'slug']);
         $this->postJson('/api/v1/admin/hotels', [])->assertUnprocessable()->assertJsonValidationErrors(['city_id', 'name', 'slug']);
-        $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms', [])->assertUnprocessable()->assertJsonValidationErrors(['name', 'base_capacity']);
-        $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans', [])->assertUnprocessable()->assertJsonValidationErrors('name');
+        $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms', [])->assertUnprocessable()->assertJsonValidationErrors(['name', 'base_capacity', 'meal_plans']);
+        $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans', [])->assertUnprocessable()->assertJsonValidationErrors('meal_plan_type');
         $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/policies', [])->assertUnprocessable()->assertJsonValidationErrors(['title', 'body']);
         $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/gallery/categories', [])->assertUnprocessable()->assertJsonValidationErrors(['name', 'slug']);
     }
@@ -93,11 +93,10 @@ class FormRequestUpdateValidationTest extends DomainApiTestCase
         $this->putJson('/api/v1/admin/hotels/'.$hotel->getKey().'/policies/'.$policy->getKey(), ['title' => 'Updated Policy'])
             ->assertOk()->assertJsonPath('data.title', 'Updated Policy')->assertJsonPath('data.body', 'Test policy details')->assertJsonPath('data.sort_order', 7);
 
-        $mealPlan = $this->createMealPlan($room, ['name' => 'Original Plan', 'description' => 'Meal details']);
-        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans/'.$mealPlan->getKey(), ['description' => null])
-            ->assertOk()->assertJsonPath('data.name', 'Original Plan')->assertJsonPath('data.description', null);
-        $this->putJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans/'.$mealPlan->getKey(), ['name' => 'Replaced Plan'])
-            ->assertOk()->assertJsonPath('data.name', 'Replaced Plan')->assertJsonPath('data.description', null);
+        $mealPlan = $this->createMealPlan($room);
+        $basePlanUrl = '/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans/'.$mealPlan->getKey();
+        $this->patchJson($basePlanUrl, ['is_active' => false])->assertOk()->assertJsonPath('data.is_active', false);
+        $this->putJson($basePlanUrl, ['meal_plan_type' => 'half_board', 'sort_order' => 5])->assertOk()->assertJsonPath('data.meal_plan_type', 'half_board')->assertJsonPath('data.sort_order', 5);
 
         $galleryCategory = $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/gallery/categories', [
             'name' => 'Room Views',
@@ -127,8 +126,8 @@ class FormRequestUpdateValidationTest extends DomainApiTestCase
         $policy = $this->createPolicy($hotel);
         $mealPlan = $this->createMealPlan($room);
 
-        $this->patchJson('/api/v1/admin/cities/'.$city->getKey(), ['name' => null])
-            ->assertUnprocessable()->assertJsonValidationErrors('name');
+        $this->patchJson('/api/v1/admin/cities/'.$city->getKey(), ['meal_plan_type' => 'unknown'])
+            ->assertUnprocessable()->assertJsonValidationErrors('meal_plan_type');
         $this->patchJson('/api/v1/admin/cities/'.$city->getKey(), ['slug' => 'other-city'])
             ->assertUnprocessable()->assertJsonValidationErrors('slug');
         $this->patchJson('/api/v1/admin/cities/'.$city->getKey(), ['slug' => 'unique-city'])
@@ -147,8 +146,8 @@ class FormRequestUpdateValidationTest extends DomainApiTestCase
             ->assertUnprocessable()->assertJsonValidationErrors('amenity_category_id');
         $this->putJson('/api/v1/admin/hotels/'.$hotel->getKey().'/policies/'.$policy->getKey(), ['title' => null])
             ->assertUnprocessable()->assertJsonValidationErrors('title');
-        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans/'.$mealPlan->getKey(), ['name' => null])
-            ->assertUnprocessable()->assertJsonValidationErrors('name');
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans/'.$mealPlan->getKey(), ['meal_plan_type' => 'unknown'])
+            ->assertUnprocessable()->assertJsonValidationErrors('meal_plan_type');
         $this->assertNotSame($duplicateCategory->getKey(), $category->getKey());
     }
 }

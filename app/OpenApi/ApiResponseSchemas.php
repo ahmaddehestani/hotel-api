@@ -49,6 +49,7 @@ use OpenApi\Spec as OA;
 #[OA\Schema(component: 'ApiSuccessAdminHotelPolicyResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(ref: '#/components/schemas/AdminHotelPolicyResource'))])])]
 #[OA\Schema(component: 'ApiSuccessAdminHotelResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(ref: '#/components/schemas/AdminHotelResource'))])])]
 #[OA\Schema(component: 'ApiPaginatedGalleryMediaResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiPaginatedEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(type: 'array', items: new OA\Schema(ref: '#/components/schemas/GalleryMediaResource')))])])]
+#[OA\Schema(component: 'ApiSuccessMealPlanTypeOptions', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(type: 'array', items: new OA\Schema(type: 'object', required: ['value', 'label'], properties: [new OA\Property(property: 'value', schema: new OA\Schema(type: 'string', enum: ['room_only', 'breakfast', 'half_board', 'full_board', 'all_inclusive'])), new OA\Property(property: 'label', schema: new OA\Schema(type: 'string'))])))])])]
 final class ApiResponseSchemas
 {
 }

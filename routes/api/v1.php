@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\HotelController;
 use App\Http\Controllers\Api\V1\HotelReviewController;
 use App\Http\Controllers\Api\V1\ProvinceController;
 use App\Http\Controllers\Api\V1\HotelTypeController;
+use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\Admin\AmenityCategoryController as AdminAmenityCategoryController;
 use App\Http\Controllers\Api\V1\Admin\AmenityController as AdminAmenityController;
 use App\Http\Controllers\Api\V1\Admin\AuthController as AdminAuthController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Api\V1\Admin\RoomMealPlanController;
 use App\Http\Controllers\Api\V1\Admin\ProvinceController as AdminProvinceController;
 use App\Http\Controllers\Api\V1\Admin\HotelTypeController as AdminHotelTypeController;
 use App\Http\Controllers\Api\V1\Admin\PresentationMediaController;
+use App\Http\Controllers\Api\V1\Admin\MealPlanTypeController;
 
 Route::get('/health', static function (): JsonResponse {
     return response()->json([
@@ -45,6 +47,7 @@ Route::get('/amenity-categories', [AmenityCategoryController::class, 'index'])->
 Route::get('/amenities', [AmenityController::class, 'index'])->name('api.v1.amenities.index');
 Route::get('/hotels', [HotelController::class, 'index'])->name('api.v1.hotels.index');
 Route::get('/hotels/{hotel:slug}', [HotelController::class, 'show'])->name('api.v1.hotels.show');
+Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('api.v1.rooms.show');
 Route::get('/hotels/{hotel:slug}/reviews', [HotelReviewController::class, 'index'])->name('api.v1.hotels.reviews.index');
 
 Route::post('/admin/auth/login', [AdminAuthController::class, 'login'])
@@ -73,6 +76,7 @@ Route::prefix('admin')
         Route::apiResource('amenity-categories', AdminAmenityCategoryController::class);
         Route::apiResource('amenities', AdminAmenityController::class);
         Route::apiResource('hotels', AdminHotelController::class)->only(['index', 'show', 'store', 'update']);
+        Route::get('/meal-plan-types', [MealPlanTypeController::class, 'index'])->name('meal-plan-types.index');
 
         Route::post('/provinces/{province}/featured-image', [PresentationMediaController::class, 'provinceImage'])->name('provinces.featured-image.store');
         Route::delete('/provinces/{province}/featured-image', [PresentationMediaController::class, 'deleteProvinceImage'])->name('provinces.featured-image.destroy');
@@ -81,6 +85,8 @@ Route::prefix('admin')
         Route::post('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'hotelImage'])->name('hotels.featured-image.store');
         Route::delete('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'deleteHotelImage'])->name('hotels.featured-image.destroy');
         Route::post('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'hotelVideo'])->name('hotels.intro-video.store');
+        Route::post('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'roomImage'])->name('hotels.rooms.featured-image.store');
+        Route::delete('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'deleteRoomImage'])->name('hotels.rooms.featured-image.destroy');
         Route::delete('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'deleteHotelVideo'])->name('hotels.intro-video.destroy');
 
         Route::get('/hotels/{hotel}/rooms', [HotelRoomController::class, 'index'])->name('hotels.rooms.index');
@@ -99,8 +105,6 @@ Route::prefix('admin')
 
         Route::post('/hotels/{hotel}/amenities/{amenity}', [HotelAmenityController::class, 'attachHotel'])->name('hotels.amenities.attach');
         Route::delete('/hotels/{hotel}/amenities/{amenity}', [HotelAmenityController::class, 'detachHotel'])->name('hotels.amenities.detach');
-        Route::post('/hotels/{hotel}/rooms/{room}/amenities/{amenity}', [HotelAmenityController::class, 'attachRoom'])->name('hotels.rooms.amenities.attach');
-        Route::delete('/hotels/{hotel}/rooms/{room}/amenities/{amenity}', [HotelAmenityController::class, 'detachRoom'])->name('hotels.rooms.amenities.detach');
 
         Route::get('/hotels/{hotel}/policies', [HotelPolicyController::class, 'index'])->name('hotels.policies.index');
         Route::post('/hotels/{hotel}/policies', [HotelPolicyController::class, 'store'])->name('hotels.policies.store');

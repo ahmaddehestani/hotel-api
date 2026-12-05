@@ -8,6 +8,7 @@ use App\Http\Resources\MediaResource;
 use App\Models\City;
 use App\Models\Hotel;
 use App\Models\Province;
+use App\Models\Room;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
@@ -34,10 +35,20 @@ class PresentationMediaController extends ApiBaseController
         return $this->store($request, $hotel, 'intro_video');
     }
 
+    public function roomImage(AdminPresentationMediaRequest $request, Hotel $hotel, Room $room): JsonResponse
+    {
+        return $this->store($request, $hotel->rooms()->whereKey($room->getKey())->firstOrFail(), 'featured_image');
+    }
+
     public function deleteProvinceImage(Province $province): JsonResponse { return $this->delete($province, 'featured_image'); }
     public function deleteCityImage(City $city): JsonResponse { return $this->delete($city, 'featured_image'); }
     public function deleteHotelImage(Hotel $hotel): JsonResponse { return $this->delete($hotel, 'featured_image'); }
     public function deleteHotelVideo(Hotel $hotel): JsonResponse { return $this->delete($hotel, 'intro_video'); }
+
+    public function deleteRoomImage(Hotel $hotel, Room $room): JsonResponse
+    {
+        return $this->delete($hotel->rooms()->whereKey($room->getKey())->firstOrFail(), 'featured_image');
+    }
 
     private function store(AdminPresentationMediaRequest $request, HasMedia $model, string $collection): JsonResponse
     {

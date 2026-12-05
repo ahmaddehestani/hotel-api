@@ -57,14 +57,16 @@
 | `api.v1.admin.hotels.policies.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | [api-v1-admin-hotels-policies-destroy.md](api-v1-admin-hotels-policies-destroy.md) |
 | `api.v1.admin.hotels.reviews.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/reviews` | [api-v1-admin-hotels-reviews-index.md](api-v1-admin-hotels-reviews-index.md) |
 | `api.v1.admin.hotels.reviews.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | [api-v1-admin-hotels-reviews-update.md](api-v1-admin-hotels-reviews-update.md) |
+| `api.v1.rooms.show` | `GET / HEAD` | `/api/v1/rooms/{room}` | [api-v1-rooms-show.md](api-v1-rooms-show.md) |
+| `api.v1.admin.meal-plan-types.index` | `GET / HEAD` | `/api/v1/admin/meal-plan-types` | [api-v1-admin-meal-plan-types-index.md](api-v1-admin-meal-plan-types-index.md) |
+| `api.v1.admin.hotels.rooms.featured-image.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | [api-v1-admin-hotels-rooms-featured-image-store.md](api-v1-admin-hotels-rooms-featured-image-store.md) |
+| `api.v1.admin.hotels.rooms.featured-image.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | [api-v1-admin-hotels-rooms-featured-image-destroy.md](api-v1-admin-hotels-rooms-featured-image-destroy.md) |
 | `api.v1.admin.hotels.rooms.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms` | [api-v1-admin-hotels-rooms-index.md](api-v1-admin-hotels-rooms-index.md) |
 | `api.v1.admin.hotels.rooms.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms` | [api-v1-admin-hotels-rooms-store.md](api-v1-admin-hotels-rooms-store.md) |
 | `api.v1.admin.hotels.rooms.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-show.md](api-v1-admin-hotels-rooms-show.md) |
 | `api.v1.admin.hotels.rooms.update` | `PUT` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-update.md](api-v1-admin-hotels-rooms-update.md) |
 | `api.v1.admin.hotels.rooms.patch` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-patch.md](api-v1-admin-hotels-rooms-patch.md) |
 | `api.v1.admin.hotels.rooms.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-destroy.md](api-v1-admin-hotels-rooms-destroy.md) |
-| `api.v1.admin.hotels.rooms.amenities.attach` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | [api-v1-admin-hotels-rooms-amenities-attach.md](api-v1-admin-hotels-rooms-amenities-attach.md) |
-| `api.v1.admin.hotels.rooms.amenities.detach` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | [api-v1-admin-hotels-rooms-amenities-detach.md](api-v1-admin-hotels-rooms-amenities-detach.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | [api-v1-admin-hotels-rooms-meal-plans-index.md](api-v1-admin-hotels-rooms-meal-plans-index.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | [api-v1-admin-hotels-rooms-meal-plans-store.md](api-v1-admin-hotels-rooms-meal-plans-store.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}` | [api-v1-admin-hotels-rooms-meal-plans-show.md](api-v1-admin-hotels-rooms-meal-plans-show.md) |

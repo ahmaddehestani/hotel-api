@@ -23,8 +23,4 @@ class Amenity extends Model
         return $this->belongsToMany(Hotel::class, 'amenity_hotel');
     }
 
-    public function rooms(): BelongsToMany
-    {
-        return $this->belongsToMany(Room::class, 'amenity_room');
-    }
 }

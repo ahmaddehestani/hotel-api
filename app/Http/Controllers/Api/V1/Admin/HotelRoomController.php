@@ -7,46 +7,36 @@ use App\Http\Requests\RoomRequest;
 use App\Http\Resources\RoomResource;
 use App\Models\Hotel;
 use App\Models\Room;
+use App\Services\RoomManagementService;
 use Illuminate\Http\JsonResponse;
 
 class HotelRoomController extends ApiBaseController
 {
     public function index(Hotel $hotel): JsonResponse
     {
-        $rooms = $hotel->rooms()->with(['amenities.category', 'mealPlans'])->orderBy('id')->paginate(20);
+        $rooms = $hotel->rooms()->with(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])->orderBy('sort_order')->orderBy('id')->paginate(20);
         return $this->paginatedResponse(RoomResource::collection($rooms), 'Rooms retrieved successfully.');
     }
 
-    public function store(RoomRequest $request, Hotel $hotel): JsonResponse
+    public function store(RoomRequest $request, Hotel $hotel, RoomManagementService $service): JsonResponse
     {
-        $data = $request->validated();
-        $amenityIds = $data['amenity_ids'] ?? [];
-        unset($data['hotel_id'], $data['amenity_ids']);
-        $room = $hotel->rooms()->create($data);
-        $room->amenities()->sync($amenityIds);
-        return $this->successResponse(RoomResource::make($room->load(['amenities.category', 'mealPlans'])), 'Room created successfully.', 201);
+        return $this->successResponse(RoomResource::make($service->createRoom($hotel, $request->validated())), 'Room created successfully.', 201);
     }
 
     public function show(Hotel $hotel, Room $room): JsonResponse
     {
-        $room = $hotel->rooms()->whereKey($room->getKey())->with(['amenities.category', 'mealPlans'])->firstOrFail();
+        $room = $hotel->rooms()->whereKey($room->getKey())->with(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])->firstOrFail();
         return $this->successResponse(RoomResource::make($room), 'Room retrieved successfully.');
     }
 
-    public function update(RoomRequest $request, Hotel $hotel, Room $room): JsonResponse
+    public function update(RoomRequest $request, Hotel $hotel, Room $room, RoomManagementService $service): JsonResponse
     {
-        $room = $hotel->rooms()->whereKey($room->getKey())->firstOrFail();
-        $data = $request->validated();
-        $amenityIds = $data['amenity_ids'] ?? null;
-        unset($data['hotel_id'], $data['amenity_ids']);
-        $room->update($data);
-        if ($amenityIds !== null) $room->amenities()->sync($amenityIds);
-        return $this->successResponse(RoomResource::make($room->refresh()->load(['amenities.category', 'mealPlans'])), 'Room updated successfully.');
+        return $this->successResponse(RoomResource::make($service->updateRoom($hotel, $room, $request->validated())), 'Room updated successfully.');
     }
 
-    public function destroy(Hotel $hotel, Room $room): JsonResponse
+    public function destroy(Hotel $hotel, Room $room, RoomManagementService $service): JsonResponse
     {
-        $hotel->rooms()->whereKey($room->getKey())->firstOrFail()->delete();
+        $service->deleteRoom($hotel, $room);
         return $this->successResponse([], 'Room deleted successfully.');
     }
 }
