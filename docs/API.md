@@ -525,3 +525,46 @@ FAQ مقاله از owner scope موجود `article` استفاده می‌کن�
 مدیریت سراسری در `/api/v1/admin/article-reviews` و مدیریت nested در `/api/v1/admin/articles/{article}/reviews` است. مدیر می‌تواند نام، امتیاز، متن، وضعیت سه‌گانه و پاسخ متن ساده را مدیریت یا نظر را حذف کند؛ mobile/email در ورودی تغییر مدیر وجود ندارند. ثبت مقاله از `ReviewSubmissionService` Phase 09 استفاده می‌کند؛ کلید deduplication با `reviewable_type=article` از hotel مستقل است، HMAC می‌شود و claim پس از حذف نظر تا پایان TTL باقی می‌ماند. محدودیت IP موجود مشترک است و IP خام ذخیره نمی‌شود.
 
 فهرست دقیق routeها در `docs/routes/README.md` و صفحات مستقل Article و ArticleReview قرار دارد؛ رفتار تست اجرا‌نشده در گزارش `PHASE-12-ARTICLES-REVIEWS.md` ثبت شده است.
+
+
+## جاذبه‌های گردشگری — Phase 13
+
+### انتشار عمومی
+
+- `GET /api/v1/attraction-categories`: دسته‌های فعال با ترتیب `sort_order`, `id`.
+- `GET /api/v1/attractions`: فهرست صفحه‌بندی‌شدهٔ موارد عمومی. فیلترها: `category_id`, `city_id`, `province_id`, `q`, `page`, `per_page`. جست‌وجوی `q` فقط در نام و excerpt است. ترتیب پیش‌فرض انتشار جدیدتر، سپس نام و شناسه است.
+- `GET /api/v1/attractions/{attraction:slug}`: جزئیات عمومی. موارد غیرفعال، پیش‌نویس، زمان‌بندی آینده یا با دسته غیرفعال 404 هستند.
+- استان از `city.province` استخراج می‌شود. درخواست مدیریتی `province_id` نمی‌پذیرد.
+- فهرست عمومی `AttractionListResource` را می‌دهد و محتوای کامل را بارگذاری نمی‌کند؛ جزئیات با `AttractionResource` شامل HTML پاک‌شده، دسته، شهر، استان، تصویر شاخص، گالری مرتب و `related_hotels` است.
+
+### مدیریت
+
+تمام endpointهای زیر `auth:sanctum` و `role:admin` لازم دارند:
+
+| قابلیت | مسیر |
+|---|---|
+| CRUD دسته‌ها | `/api/v1/admin/attraction-categories` و `/{attraction_category}` |
+| CRUD جاذبه | `/api/v1/admin/attractions` و `/{attraction}` |
+| تصویر شاخص | `POST/DELETE /api/v1/admin/attractions/{attraction}/featured-image` |
+| گالری | `POST /api/v1/admin/attractions/{attraction}/gallery`، `PUT .../gallery/order`، `DELETE .../gallery/{media}` |
+| جایگزینی ارتباط هتل و جاذبه | `PUT /api/v1/admin/hotels/{hotel}/attractions` |
+
+ایجاد دسته نام و slug اجباری دارد. حذف دستهٔ دارای جاذبه `409` برمی‌گرداند. ایجاد/ویرایش جاذبه فیلدهای اجباری `attraction_category_id`, `city_id`, `name`, `slug` را الزامی می‌داند و `content` اختیاری است؛ `province_id` با Rule ممنوع است. slug پیشین در `attraction_slug_histories` ذخیره می‌شود. Redirect واقعی به Phase 14 واگذار شده است.
+
+فاصلهٔ رابطه `distance_meters` یک عدد صحیح نامنفی است. درخواست جایگزینی کامل به‌شکل `{"attractions":[{"attraction_id":12,"distance_meters":850}]}` دریافت می‌شود؛ ترتیب آرایه در `sort_order` ذخیره و عملیات در تراکنش اجرا می‌شود. فاصله فقط مقدار ثبت‌شدهٔ مدیر است.
+
+### HTML و رسانه
+
+HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/ویژگی اجرایی، iframe، style و تصاویر درون محتوا حذف می‌شوند. تصاویر فقط از Media Library و فایل‌های واقعی JPEG/PNG/WebP با سقف مشترک ۴ MiB پذیرفته می‌شوند؛ نام فایل UUID است. Featured image از collection تک‌تصویری و gallery از collection چندتصویری استفاده می‌کند. حذف/مرتب‌سازی رسانه به رکوردهای collection و مدل همین جاذبه scope شده است.
+
+### گسترش جزئیات عمومی هتل
+
+`GET /api/v1/hotels/{hotel:slug}` فیلد `nearby_attractions` را با موارد منتشرشدهٔ متصل، دسته، تصویر، فاصلهٔ ثبت‌شده و ترتیب دستی برمی‌گرداند. موارد نامرتبط یا نامنتشرشده نمایش داده نمی‌شوند. جاذبه‌های مرتبط در جزئیات جاذبه نیز فقط هتل فعال و منتشرشده را نشان می‌دهند.
+
+### موارد خارج از محدوده
+
+در این فاز مختصات/نقشه/مسیریابی/محاسبهٔ خودکار فاصله، FAQ، Review، SEO و Redirect کامل، Sitemap، بازدید جاذبه و Frontend ایجاد نشده‌اند. سؤال `OPEN-010` دربارهٔ مختصات/نقشه همچنان باز است.
+
+### مستندات مستقل
+
+فهرست route docs مربوط در [docs/routes/README.md](routes/README.md) آمده است. قرارداد OpenAPI در `app/OpenApi/AttractionOpenApiOperations.php` و `AttractionOpenApiSchemas.php` ثبت شده؛ تولید زندهٔ Swagger در این فاز اجرا نشده است.

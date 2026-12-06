@@ -67,6 +67,11 @@ class Hotel extends Model implements HasMedia
         return $this->belongsTo(Street::class);
     }
 
+    public function attractions(): BelongsToMany
+    {
+        return $this->belongsToMany(Attraction::class)->withPivot(['distance_meters', 'sort_order'])->orderByPivot('sort_order')->orderBy('attractions.id');
+    }
+
     public function amenities(): BelongsToMany
     {
         return $this->belongsToMany(Amenity::class, 'amenity_hotel');

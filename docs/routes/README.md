@@ -203,3 +203,28 @@
 | `api.v1.admin.article-reviews.destroy` | `DELETE` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-destroy.md](api-v1-api-v1-admin-article-reviews-destroy.md) |
 | `api.v1.admin.articles.reviews.index` | `GET / HEAD` | `/api/v1/admin/articles/{article}/reviews` | [api-v1-api-v1-admin-articles-reviews-index.md](api-v1-api-v1-admin-articles-reviews-index.md) |
 | `api.v1.admin.articles.reviews.update` | `PATCH` | `/api/v1/admin/articles/{article}/reviews/{review}` | [api-v1-api-v1-admin-articles-reviews-update.md](api-v1-api-v1-admin-articles-reviews-update.md) |
+
+
+## جاذبه‌های گردشگری — Phase 13
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.attraction-categories.index` | `GET / HEAD` | `/api/v1/attraction-categories` | [api-v1-attraction-categories-index.md](api-v1-attraction-categories-index.md) |
+| `api.v1.attractions.index` | `GET / HEAD` | `/api/v1/attractions` | [api-v1-attractions-index.md](api-v1-attractions-index.md) |
+| `api.v1.attractions.show` | `GET / HEAD` | `/api/v1/attractions/{attraction:slug}` | [api-v1-attractions-show.md](api-v1-attractions-show.md) |
+| `api.v1.admin.attraction-categories.index` | `GET / HEAD` | `/api/v1/admin/attraction-categories` | [api-v1-admin-attraction-categories-index.md](api-v1-admin-attraction-categories-index.md) |
+| `api.v1.admin.attraction-categories.store` | `POST` | `/api/v1/admin/attraction-categories` | [api-v1-admin-attraction-categories-store.md](api-v1-admin-attraction-categories-store.md) |
+| `api.v1.admin.attraction-categories.show` | `GET / HEAD` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-show.md](api-v1-admin-attraction-categories-show.md) |
+| `api.v1.admin.attraction-categories.update` | `PUT / PATCH` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-update.md](api-v1-admin-attraction-categories-update.md) |
+| `api.v1.admin.attraction-categories.destroy` | `DELETE` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-destroy.md](api-v1-admin-attraction-categories-destroy.md) |
+| `api.v1.admin.attractions.index` | `GET / HEAD` | `/api/v1/admin/attractions` | [api-v1-admin-attractions-index.md](api-v1-admin-attractions-index.md) |
+| `api.v1.admin.attractions.store` | `POST` | `/api/v1/admin/attractions` | [api-v1-admin-attractions-store.md](api-v1-admin-attractions-store.md) |
+| `api.v1.admin.attractions.show` | `GET / HEAD` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-show.md](api-v1-admin-attractions-show.md) |
+| `api.v1.admin.attractions.update` | `PUT / PATCH` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-update.md](api-v1-admin-attractions-update.md) |
+| `api.v1.admin.attractions.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-destroy.md](api-v1-admin-attractions-destroy.md) |
+| `api.v1.admin.attractions.featured-image.store` | `POST` | `/api/v1/admin/attractions/{attraction}/featured-image` | [api-v1-admin-attractions-featured-image-store.md](api-v1-admin-attractions-featured-image-store.md) |
+| `api.v1.admin.attractions.featured-image.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}/featured-image` | [api-v1-admin-attractions-featured-image-destroy.md](api-v1-admin-attractions-featured-image-destroy.md) |
+| `api.v1.admin.attractions.gallery.store` | `POST` | `/api/v1/admin/attractions/{attraction}/gallery` | [api-v1-admin-attractions-gallery-store.md](api-v1-admin-attractions-gallery-store.md) |
+| `api.v1.admin.attractions.gallery.reorder` | `PUT` | `/api/v1/admin/attractions/{attraction}/gallery/order` | [api-v1-admin-attractions-gallery-reorder.md](api-v1-admin-attractions-gallery-reorder.md) |
+| `api.v1.admin.attractions.gallery.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}/gallery/{media}` | [api-v1-admin-attractions-gallery-destroy.md](api-v1-admin-attractions-gallery-destroy.md) |
+| `api.v1.admin.hotels.attractions.replace` | `PUT` | `/api/v1/admin/hotels/{hotel}/attractions` | [api-v1-admin-hotels-attractions-replace.md](api-v1-admin-hotels-attractions-replace.md) |

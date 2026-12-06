@@ -313,3 +313,11 @@
 - **PHASE-12-TECH-003 — ثبت اجرا:** GIF در collection رسانهٔ محتوای Article با اعتبارسنجی محتوای واقعی و سقف فنی ۴ MiB پذیرفته می‌شود؛ مقدار از سقف مشترک تصویر `ValidMediaUpload` گرفته شده است. این انتخاب فنی محدود به اجراست، تصمیم تجاری جدید نیست. **مرجع:** ARTICLE-003؛ دستور Phase 12 درباره انتخاب سقف در نبود مقدار مستقل مصوب.
 - **PHASE-12-TECH-004 — ثبت اجرا:** نظرات مقاله در جدول مستقل هستند و از `ReviewSubmissionService` مشترک Phase 09 با `reviewable_type=article` استفاده می‌کنند؛ HMAC، dedupe موبایل و rate limit IP خام ذخیره نمی‌کنند. **مرجع:** REVIEW-001 تا REVIEW-015 و دستور Phase 12.
 - **PHASE-12-TECH-005 — ثبت اجرا:** FAQ مقاله از scope و owner whitelist موجود استفاده می‌کند؛ bank و custom FAQ در زیرساخت مشترک باقی می‌مانند. API کامل Homepage، view analytics، SEO/Redirect و embed template اضافه نشدند. **مرجع:** FAQ-001 تا FAQ-006، HOTEL-API-MASTER-SPEC.md بخش‌های F/L/M و دستور Phase 12.
+
+
+## سوابق اجرایی Phase 13 — جزئیات فنی، نه تصمیم تجاری جدید
+
+- **PHASE-13-TECH-001 — ثبت اجرا:** ساختار `attraction_categories`, `attractions`, `attraction_slug_histories`, و `attraction_hotel` افزایشی تعریف شد؛ `city_id` مرجع شهر و استان از رابطهٔ City استخراج می‌شود. کلیدهای خارجی شهر/دسته restrict و pivotهای مالک cascade هستند. **وضعیت:** جزئیات اجرایی Phase 13؛ migration اجرا نشده است.
+- **PHASE-13-TECH-002 — ثبت اجرا:** از Purify allowlist موجود استفاده شد؛ تصاویر درون HTML جاذبه حذف می‌شوند، زیرا جاذبه collection محتوای درون‌متنی ندارد. featured image و gallery از collectionهای مجزای Spatie استفاده می‌کنند و upload به JPEG/PNG/WebP، محتوای واقعی فایل و سقف مشترک `ValidMediaUpload` محدود است.
+- **PHASE-13-TECH-003 — ثبت اجرا:** مسیر جایگزینی روابط از `PUT /api/v1/admin/hotels/{hotel}/attractions` انتخاب شد؛ payload کامل شامل `attraction_id` و `distance_meters` است. فاصله از مدیر دریافت می‌شود، به متر صحیح نامنفی نگهداری و همراه sort_order در transaction جایگزین می‌شود. محاسبه/نقشه وجود ندارد.
+- **PHASE-13-TECH-004 — ثبت اجرا:** public list از `AttractionListResource` و جزئیات از `AttractionResource` استفاده می‌کنند؛ Hotel detail فقط جاذبه‌های عمومی را در `nearby_attractions` می‌دهد. `OPEN-010` همچنان باز و بدون تغییر است.

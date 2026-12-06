@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(177, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(196, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -135,6 +135,8 @@ class SwaggerDocumentationTest extends TestCase
             'ApiPaginatedArticleCategoryResource', 'ApiSuccessArticleCategoryResource', 'ApiPaginatedArticleListResource',
             'ApiPaginatedAdminArticleResource', 'ApiSuccessArticleResource', 'ApiSuccessAdminArticleResource',
             'ApiPaginatedArticleReviewResource', 'ApiPaginatedAdminArticleReviewResource', 'ApiSuccessArticleReviewResource',
+            'AttractionCategoryResource', 'AdminAttractionCategoryResource', 'AttractionHotelResource', 'HotelAttractionResource', 'AttractionListResource', 'AttractionResource', 'AdminAttractionResource', 'AttractionWriteRequest', 'AttractionUpdateRequest', 'AttractionCategoryWriteRequest', 'AttractionCategoryUpdateRequest', 'AttractionHotelReplaceRequest', 'ApiSuccessAttractionResource', 'ApiSuccessAdminAttractionResource', 'ApiPaginatedAttractionResource', 'ApiPaginatedAdminAttractionResource', 'ApiArrayAttractionCategoryResource', 'ApiSuccessAdminAttractionCategoryResource', 'ApiPaginatedAdminAttractionCategoryResource',
+            'ApiSuccessEmptyResource', 'ApiSuccessMediaResource', 'ApiSuccessArrayMediaResource', 'ApiSuccessArrayAttractionHotelResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
         }
@@ -152,6 +154,7 @@ class SwaggerDocumentationTest extends TestCase
                     'api_v1_admin_streets_destroy_delete',
                     'api_v1_admin_amenity_categories_destroy_delete',
                     'api_v1_admin_article_categories_destroy_delete',
+                    'api_v1_admin_attraction_categories_destroy_delete',
                 ], true)) {
                     $this->assertArrayHasKey('409', $operation['responses']);
                 }
@@ -237,6 +240,9 @@ class SwaggerDocumentationTest extends TestCase
             '#/components/schemas/ApiSuccessLandingResource',
             $spec['paths']['/api/v1/landings/{landing}']['get']['responses']['200']['content']['application/json']['schema']['$ref']
         );
+        $this->assertSame('#/components/schemas/ApiPaginatedAttractionResource', $spec['paths']['/api/v1/attractions']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
+        $this->assertSame('#/components/schemas/ApiSuccessAttractionResource', $spec['paths']['/api/v1/attractions/{attraction}']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
+        $this->assertArrayHasKey('nearby_attractions', $schemas['HotelResource']['allOf'][1]['properties']);
     }
 
     public function test_success_responses_use_route_specific_resource_envelopes(): void

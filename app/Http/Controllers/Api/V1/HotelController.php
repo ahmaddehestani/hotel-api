@@ -114,6 +114,7 @@ class HotelController extends ApiBaseController
                 ->with(['featuredImageMedia', 'mealPlans' => fn ($plans) => $plans->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
                 ->orderBy('sort_order')->orderBy('id'),
             'galleryMedia.galleryCategory',
+            'attractions' => fn ($query) => $query->publiclyAvailable()->with(['category', 'featuredImageMedia']),
             'policies' => fn ($query) => $query->orderBy('sort_order'),
         ])->loadAvg('approvedReviews', 'rating');
         $hotel->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Hotel, (int) $hotel->getKey()));

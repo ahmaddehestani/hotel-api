@@ -387,6 +387,24 @@ trait CreatesProjectTestSchema
             $table->index(['rating', 'created_at', 'id'], 'article_reviews_rating_index');
         });
 
+        Schema::create('attraction_categories', function (Blueprint $table): void {
+            $table->id(); $table->string('name', 150); $table->string('slug', 180)->unique();
+            $table->boolean('is_active')->default(true); $table->unsignedInteger('sort_order')->default(0); $table->timestamps();
+        });
+        Schema::create('attractions', function (Blueprint $table): void {
+            $table->id(); $table->foreignId('attraction_category_id')->constrained()->restrictOnDelete();
+            $table->foreignId('city_id')->constrained()->restrictOnDelete(); $table->string('name', 200); $table->string('slug', 200)->unique();
+            $table->string('excerpt', 1000)->nullable(); $table->longText('content'); $table->text('address')->nullable();
+            $table->boolean('is_active')->default(true); $table->timestamp('published_at')->nullable(); $table->timestamps();
+        });
+        Schema::create('attraction_slug_histories', function (Blueprint $table): void {
+            $table->id(); $table->foreignId('attraction_id')->constrained()->cascadeOnDelete(); $table->string('slug', 200)->unique(); $table->timestamps();
+        });
+        Schema::create('attraction_hotel', function (Blueprint $table): void {
+            $table->foreignId('attraction_id')->constrained()->cascadeOnDelete(); $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('distance_meters'); $table->unsignedInteger('sort_order')->default(0); $table->primary(['attraction_id', 'hotel_id']);
+        });
+
         Schema::create('faq_assignments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('faq_bank_item_id')->constrained('faq_bank_items')->cascadeOnDelete();
