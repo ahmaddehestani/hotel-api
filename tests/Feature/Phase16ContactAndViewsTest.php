@@ -11,6 +11,7 @@ class Phase16ContactAndViewsTest extends DomainApiTestCase
     {
         parent::setUp();
         (require database_path('migrations/2026_12_06_000011_create_contact_messages_and_article_daily_views.php'))->up();
+        (require database_path('migrations/2026_12_06_000012_create_site_settings_table.php'))->up();
     }
 
     public function test_contact_submission_hides_personal_data_and_is_validated(): void
@@ -50,5 +51,27 @@ class Phase16ContactAndViewsTest extends DomainApiTestCase
         $this->assertDatabaseHas('article_daily_views', ['article_id' => $article->id, 'views' => 2]);
         $this->signInAsAdmin();
         $this->getJson('/api/v1/admin/articles/'.$article->id.'/views?group_by=month')->assertOk()->assertJsonPath('data.total_views', 2);
+    }
+    public function test_settings_are_publicly_readable_and_sensitive_fields_cannot_be_updated(): void
+    {
+        $this->getJson('/api/v1/site-settings')->assertOk()->assertJsonPath('data.site_name', null);
+        $this->getJson('/api/v1/admin/site-settings')->assertUnauthorized();
+        $this->signInAsAdmin();
+        $this->patchJson('/api/v1/admin/site-settings', ['secret' => 'no'])->assertUnprocessable();
+        $this->patchJson('/api/v1/admin/site-settings', ['frontend_url' => 'javascript:alert(1)'])->assertUnprocessable();
+        $this->patchJson('/api/v1/admin/site-settings', ['site_name' => 'Hotel', 'frontend_url' => 'https://example.test'])->assertOk();
+        $this->getJson('/api/v1/site-settings')->assertOk()->assertJsonPath('data.site_name', 'Hotel');
+    }
+
+    public function test_settings_image_is_replaced_and_deleted(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $this->signInAsAdmin();
+        $url = '/api/v1/admin/site-settings/logo';
+        $this->postJson($url, ['file' => \Illuminate\Http\UploadedFile::fake()->image('logo.jpg')])->assertCreated();
+        $this->getJson('/api/v1/site-settings')->assertOk()->assertJsonPath('data.site_name', null);
+        $this->postJson($url, ['file' => \Illuminate\Http\UploadedFile::fake()->createWithContent('fake.png', 'invalid')])->assertUnprocessable();
+        $this->deleteJson($url)->assertOk();
+        $this->getJson('/api/v1/site-settings')->assertOk()->assertJsonPath('data.logo', null);
     }
 }
