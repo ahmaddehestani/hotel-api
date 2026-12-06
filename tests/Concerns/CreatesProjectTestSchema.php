@@ -253,13 +253,37 @@ trait CreatesProjectTestSchema
             $table->id();
             $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
             $table->string('author_name');
+            $table->string('mobile', 16)->nullable();
+            $table->string('email')->nullable();
             $table->unsignedTinyInteger('rating');
             $table->text('body');
             $table->boolean('is_approved')->default(false);
+            $table->string('status', 16)->default('pending');
             $table->text('manager_reply')->nullable();
             $table->timestamp('manager_replied_at')->nullable();
             $table->timestamps();
             $table->index(['hotel_id', 'is_approved']);
+            $table->index(['hotel_id', 'status', 'created_at', 'id']);
+        });
+
+        Schema::create('review_submission_claims', function (Blueprint $table): void {
+            $table->id();
+            $table->string('reviewable_type', 32);
+            $table->unsignedBigInteger('reviewable_id');
+            $table->char('mobile_hash', 64);
+            $table->timestamp('expires_at');
+            $table->timestamps();
+            $table->unique(['reviewable_type', 'reviewable_id', 'mobile_hash']);
+            $table->index('expires_at');
+        });
+
+        Schema::create('review_submission_rate_limits', function (Blueprint $table): void {
+            $table->id();
+            $table->char('key_hash', 64)->unique();
+            $table->unsignedSmallInteger('hits')->default(0);
+            $table->timestamp('expires_at');
+            $table->timestamps();
+            $table->index('expires_at');
         });
 
         Schema::create('gallery_categories', function (Blueprint $table): void {

@@ -69,11 +69,13 @@ php artisan migrate
 | `gallery_categories` | دسته‌بندی مشترک رسانه‌های گالری. |
 | `media` | جدول polymorphic موجود Spatie؛ دسته‌بندی گالری حفظ شده است. مجموعه‌های `featured_image` (استان/شهر/هتل) و `intro_video` (فقط هتل) تک‌فایلی و جدا از گالری هستند. |
 | `hotel_policies` | قانون متعلق به هتل، با ترتیب نمایش. |
-| `hotel_reviews` | نظر متعلق به هتل با امتیاز ۱ تا ۵، نام نویسنده، متن، وضعیت تأیید و پاسخ مدیر. |
+| `hotel_reviews` | نظر مهمان با نام، موبایل الزامی، ایمیل اختیاری، امتیاز ۱ تا ۵، متن، وضعیت canonical سه‌گانه و پاسخ مدیر؛ ستون قدیمی `is_approved` فقط projection سازگاری است. |
+| `review_submission_claims` | HMAC موبایل/محتوا با انقضا برای محدودیت ۲۴ساعته؛ شماره خام در این جدول ذخیره نمی‌شود و حذف نظر claim را حذف نمی‌کند. |
+| `review_submission_rate_limits` | شمارندهٔ HMAC شدهٔ IP در پنجرهٔ ساعتی؛ IP خام ذخیره نمی‌شود و دادهٔ منقضی با Scheduler پاک می‌شود. |
 
 روابط Eloquent متناظر در مدل‌ها تعریف شده‌اند. `Hotel::average_rating` فقط از نظرهای تأییدشده میانگین می‌گیرد؛ اگر نظر تأییدشده‌ای وجود نداشته باشد مقدار آن `null` است و مقدار میانگین تا دو رقم اعشار گرد می‌شود.
 
-Form Requestهای مدل‌ها داده‌های ایجاد و ویرایش را اعتبارسنجی می‌کنند. ثبت عمومی نظر در سورس route ندارد، اما نیاز قطعی بعدی است: API ثبت نظر بدون عضویت باید در مرحلهٔ نظرات اضافه شود. `UpdateHotelReviewRequest` اکنون فقط در مدیریت برای تغییر تأیید و پاسخ مدیر استفاده می‌شود.
+Form Requestها داده‌های ایجاد و ویرایش را اعتبارسنجی می‌کنند. ثبت مهمان بدون عضویت در `POST /api/v1/hotels/{hotel:slug}/reviews` در وضعیت pending ذخیره می‌شود؛ متن plain text است و newline/emoji حفظ می‌شود. هر IP حداکثر سه ارسال معتبر در ساعت دارد و برای هر هتل/موبایل claim اتمیک ۲۴ساعته ثبت می‌شود. فقط وضعیت approved عمومی است. موبایل و ایمیل فقط در Resource مدیریتی دیده می‌شوند.
 
 ## آدرس پایه و اتصال فرانت‌اند
 
@@ -192,9 +194,10 @@ Content-Type: application/json
 | قوانین | `GET/POST /policies`، `GET/PUT/PATCH/DELETE /policies/{policy}` | `title`, `body`, `sort_order` |
 | دسته‌بندی گالری | `GET/POST /gallery/categories`، `GET/PUT/PATCH/DELETE /gallery/categories/{category}` | `name`, `slug`, `sort_order` |
 | رسانهٔ هتل | `GET/POST /gallery/media`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | `file`, `gallery_category_id`; ترتیب با `id`, `sort_order` |
-| نظرهای هتل | `GET /reviews`, `PATCH /reviews/{review}` | فهرست اختیاری `is_approved`; ویرایش `is_approved`, `manager_reply` |
+| نظرهای هتل | `GET /reviews`, `POST /reviews`, `PATCH /reviews/{review}` | فهرست با `status`, `rating`, `date_from`, `date_to`, `q`, `mobile`, `page`, `per_page`; ویرایش `author_name`, `rating`, `body`, `status`, `manager_reply` |
+| مدیریت سراسری نظر | `GET /hotel-reviews`, `GET /hotel-reviews/{review}`, `PATCH /hotel-reviews/{review}`, `DELETE /hotel-reviews/{review}` | فهرست با فیلترهای هتل/وضعیت/امتیاز/تاریخ/جست‌وجو؛ تماس فقط مدیریتی؛ حذف نظر، claim ضدتکرار را نگه می‌دارد. |
 
-ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. فهرست نظر مدیریت همهٔ نظرها را شامل می‌شود؛ فیلتر `is_approved=true/false` در دسترس است. schema فعلی فقط وضعیت تأیید دودویی دارد. پاسخ مدیر با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز می‌شود. API عمومی فقط نظرهای تأییدشده را ارائه می‌کند. ثبت عمومی نظر بدون عضویت لازم است اما route آن هنوز پیاده نشده است.
+ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. وضعیت نظرها `pending`, `approved`, `rejected` است؛ `status` منبع اصلی است و flag قدیمی فقط برای سازگاری نگه داشته می‌شود. پاسخ plain text با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز یا هنگام حذف پاسخ پاک می‌شود. فهرست عمومی فقط نظرهای approved را با ترتیب پایدار می‌دهد؛ فیلتر rating و sort امتیاز نیز موجود است.
 
 دسته‌بندی گالری در schema فعلی سراسری است (به هتل وابسته نیست)؛ routeهای مدیریت آن برای دسترسی از مسیر هتل قرار دارند، ولی ساخت/ویرایش دسته روی همین فهرست مشترک اعمال می‌شود. رسانه از رابطهٔ polymorphic هتل به جدول `media` وصل و به یک دستهٔ گالری تخصیص داده می‌شود. دسته‌بندی با `gallery_category_id` انجام می‌شود. حذف دسته، مطابق کلید خارجی فعلی، رسانه‌های آن را بدون دسته باقی می‌گذارد.
 
@@ -282,7 +285,8 @@ Content-Type: multipart/form-data
 |---|---|---|
 | `GET /api/v1/hotels` | `q`, `city_id`, `hotel_type_id`, `star_rating`, `is_hunt`, `meal_plan`, `min_price`, `max_price`, `check_in`, `check_out`, `sort_by`, `page`, `per_page` | قیمت پایه یا میانگین یک پلن کامل؛ فیلتر وعده/قیمت روی یک پلن واحد و null در مرتب‌سازی همیشه انتهاست. |
 | `GET /api/v1/hotels/{slug}` | — | جزئیات کامل هتل فعال و منتشرشده، شامل مشخصات ساختمان/اقامت و رسانهٔ ویژه. |
-| `GET /api/v1/hotels/{slug}/reviews` | `page`, `per_page` | فقط نظرهای تأییدشدهٔ هتل فعال و منتشرشده. |
+| `GET /api/v1/hotels/{slug}/reviews` | `page`, `per_page`, `rating`, `sort` | فقط نظرهای approved هتل فعال/منتشرشده؛ `sort` یکی از `newest`, `rating_asc`, `rating_desc` و سقف page size برابر ۵۰ است. |
+| `POST /api/v1/hotels/{slug}/reviews` | `author_name`, `mobile`, `email?`, `rating`, `body` | نظر مهمان pending؛ موبایل E.164؛ پاسخ عمومی PII یا وضعیت moderation ندارد؛ 422 برای تکرار ۲۴ساعته و 429 برای سقف IP. |
 | `GET /api/v1/cities` | `q`, `page`, `per_page` | فهرست شهرها؛ `q` در نام شهر جست‌وجو می‌کند. |
 | `GET /api/v1/cities/{city_slug}` | — | جزئیات شهر با توضیح، استان و تصویر شاخص. |
 | `GET /api/v1/provinces` | `q`, `page`, `per_page` | فهرست استان‌ها و تصویر شاخص. |
@@ -414,7 +418,8 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET` | `/api/v1/health` | بررسی دسترس‌پذیری API؛ پاسخ `200` در صورت پاسخ‌گو بودن سرویس |
 | `GET` | `/api/v1/hotels` | فهرست هتل‌های عمومی |
 | `GET` | `/api/v1/hotels/{slug}` | جزئیات هتل عمومی |
-| `GET` | `/api/v1/hotels/{slug}/reviews` | نظرهای تأییدشده |
+| `GET` | `/api/v1/hotels/{slug}/reviews` | نظرهای approved |
+| `POST` | `/api/v1/hotels/{slug}/reviews` | ثبت نظر مهمان با وضعیت اولیه pending |
 | `GET` | `/api/v1/cities` | فهرست شهرها |
 | `GET` | `/api/v1/cities/{city_slug}/streets` | خیابان‌های یک شهر |
 | `GET` | `/api/v1/amenity-categories` | دسته‌بندی امکانات |
@@ -454,14 +459,17 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/media` | فهرست صفحه‌بندی‌شده و بارگذاری رسانه |
 | `PUT` | `/api/v1/admin/hotels/{hotel}/gallery/media/order` | ترتیب‌دهی رسانه‌های همین هتل |
 | `DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/media/{media}` | حذف رسانهٔ همین هتل |
-| `GET` | `/api/v1/admin/hotels/{hotel}/reviews` | فهرست صفحه‌بندی‌شدهٔ نظرهای هتل |
-| `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | تأیید/عدم تأیید و پاسخ مدیر |
+| `GET` | `/api/v1/admin/hotels/{hotel}/reviews` | فهرست scoped با فیلتر status |
+| `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | ویرایش/moderation scoped و پاسخ مدیر |
+| `GET` | `/api/v1/admin/hotel-reviews` | فهرست سراسری با جست‌وجو و فیلترها |
+| `GET` | `/api/v1/admin/hotel-reviews/{review}` | جزئیات مدیریتی شامل موبایل/ایمیل |
+| `PATCH` | `/api/v1/admin/hotel-reviews/{review}` | ویرایش متن، امتیاز، وضعیت و پاسخ؛ تماس تغییر نمی‌کند |
+| `DELETE` | `/api/v1/admin/hotel-reviews/{review}` | حذف دائمی؛ claim ۲۴ساعته باقی می‌ماند |
 
 ## Routeهای آینده (پیاده‌سازی‌نشده)
 
 این قابلیت‌ها در roadmap هستند و route یا منبع اجرایی آن‌ها در این نسخه موجود نیست:
 
-- ثبت نظر عمومی بدون عضویت؛ تأیید مدیر برای نمایش عمومی و میانگین لازم است.
 - مدیریت استان‌ها و انواع هتل؛ تعداد و نوع تخت اتاق (برای مدیریت/نمایش، نه فیلتر هتل).
 - قیمت پایهٔ نمایشی و قیمت کودک/نفر اضافه برای مدیریت و نمایش؛ قیمت پایه جای نرخ روزانه نیست و قیمت کودک/نفر اضافه در محاسبهٔ quote دخالت نمی‌کنند.
 - نرخ‌های روزانه، تقویم، quote و فیلتر/مرتب‌سازی قیمت در Phase 08 پیاده‌سازی شده‌اند؛ Migration و اجرای runtime هنوز در محیط واقعی تأیید نشده است.

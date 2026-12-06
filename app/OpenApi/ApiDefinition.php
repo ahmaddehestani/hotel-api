@@ -30,6 +30,7 @@ use OpenApi\Spec as OA;
 #[OA\Tag(name: 'Public / Hotel Types')]
 #[OA\Tag(name: 'Public / Hotels')]
 #[OA\Tag(name: 'Public / Pricing')]
+#[OA\Tag(name: 'Public / Reviews')]
 #[OA\Tag(name: 'Public / Provinces')]
 final class ApiDefinition
 {

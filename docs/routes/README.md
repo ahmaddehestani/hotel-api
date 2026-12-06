@@ -57,6 +57,10 @@
 | `api.v1.admin.hotels.policies.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | [api-v1-admin-hotels-policies-destroy.md](api-v1-admin-hotels-policies-destroy.md) |
 | `api.v1.admin.hotels.reviews.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/reviews` | [api-v1-admin-hotels-reviews-index.md](api-v1-admin-hotels-reviews-index.md) |
 | `api.v1.admin.hotels.reviews.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | [api-v1-admin-hotels-reviews-update.md](api-v1-admin-hotels-reviews-update.md) |
+| `api.v1.admin.hotel-reviews.index` | `GET / HEAD` | `/api/v1/admin/hotel-reviews` | [api-v1-admin-hotel-reviews-index.md](api-v1-admin-hotel-reviews-index.md) |
+| `api.v1.admin.hotel-reviews.show` | `GET / HEAD` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-show.md](api-v1-admin-hotel-reviews-show.md) |
+| `api.v1.admin.hotel-reviews.update` | `PATCH` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-update.md](api-v1-admin-hotel-reviews-update.md) |
+| `api.v1.admin.hotel-reviews.destroy` | `DELETE` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-destroy.md](api-v1-admin-hotel-reviews-destroy.md) |
 | `api.v1.rooms.show` | `GET / HEAD` | `/api/v1/rooms/{room}` | [api-v1-rooms-show.md](api-v1-rooms-show.md) |
 | `api.v1.admin.meal-plan-types.index` | `GET / HEAD` | `/api/v1/admin/meal-plan-types` | [api-v1-admin-meal-plan-types-index.md](api-v1-admin-meal-plan-types-index.md) |
 | `api.v1.admin.hotels.rooms.featured-image.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | [api-v1-admin-hotels-rooms-featured-image-store.md](api-v1-admin-hotels-rooms-featured-image-store.md) |
@@ -86,6 +90,7 @@
 | `api.v1.hotels.index` | `GET / HEAD` | `/api/v1/hotels` | [api-v1-hotels-index.md](api-v1-hotels-index.md) |
 | `api.v1.hotels.show` | `GET / HEAD` | `/api/v1/hotels/{hotel:slug}` | [api-v1-hotels-show.md](api-v1-hotels-show.md) |
 | `api.v1.hotels.reviews.index` | `GET / HEAD` | `/api/v1/hotels/{hotel:slug}/reviews` | [api-v1-hotels-reviews-index.md](api-v1-hotels-reviews-index.md) |
+| `api.v1.hotels.reviews.store` | `POST` | `/api/v1/hotels/{hotel:slug}/reviews` | [api-v1-hotels-reviews-store.md](api-v1-hotels-reviews-store.md) |
 | `api.v1.cities.show` | `GET / HEAD` | `/api/v1/cities/{city:slug}` | [api-v1-cities-show.md](api-v1-cities-show.md) |
 | `api.v1.provinces.index` | `GET / HEAD` | `/api/v1/provinces` | [api-v1-provinces-index.md](api-v1-provinces-index.md) |
 | `api.v1.provinces.cities.index` | `GET / HEAD` | `/api/v1/provinces/{province:slug}/cities` | [api-v1-provinces-cities-index.md](api-v1-provinces-cities-index.md) |

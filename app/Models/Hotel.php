@@ -114,7 +114,7 @@ class Hotel extends Model implements HasMedia
 
     public function approvedReviews(): HasMany
     {
-        return $this->reviews()->where('is_approved', true);
+        return $this->reviews()->where('status', \App\Enums\ReviewStatus::Approved->value);
     }
 
     public function getAverageRatingAttribute(): ?float

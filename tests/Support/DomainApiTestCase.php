@@ -155,6 +155,7 @@ abstract class DomainApiTestCase extends TestCase
         return HotelReview::query()->create(array_merge([
             'hotel_id' => $hotel->getKey(),
             'author_name' => 'Test Reviewer '.$sequence,
+            'mobile' => '+31612345678',
             'rating' => 5,
             'body' => 'Test review',
             'is_approved' => true,

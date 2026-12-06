@@ -10,11 +10,12 @@ class HotelReviewResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'author_name' => $this->author_name,
             'rating' => $this->rating,
             'body' => $this->body,
             'manager_reply' => $this->manager_reply,
-            'created_at' => $this->created_at?->toDateString(),
+            'created_at' => $this->created_at,
         ];
     }
 }
