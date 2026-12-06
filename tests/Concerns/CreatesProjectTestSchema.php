@@ -474,5 +474,36 @@ trait CreatesProjectTestSchema
             $table->unsignedInteger('order_column')->nullable()->index();
             $table->nullableTimestamps();
         });
+        Schema::create('seo_metadata', function (Blueprint $table): void {
+            $table->id(); $table->string('owner_type', 32); $table->string('owner_key', 100);
+            $table->string('meta_title', 255)->nullable(); $table->text('meta_description')->nullable();
+            $table->text('canonical_url')->nullable(); $table->boolean('is_indexable')->nullable();
+            $table->boolean('is_followable')->nullable(); $table->string('og_title', 255)->nullable();
+            $table->text('og_description')->nullable(); $table->foreignId('og_image_id')->nullable()->constrained('media')->nullOnDelete();
+            $table->timestamps(); $table->unique(['owner_type', 'owner_key']);
+        });
+        Schema::create('seo_static_pages', function (Blueprint $table): void {
+            $table->id(); $table->string('key', 100)->unique(); $table->timestamps();
+        });
+        foreach (\App\Enums\SeoStaticPage::cases() as $page) {
+            \Illuminate\Support\Facades\DB::table('seo_static_pages')->insert(['key' => $page->value]);
+        }
+        foreach (['hotel' => 'hotels', 'article' => 'articles', 'landing' => 'landings', 'attraction' => 'attractions', 'city' => 'cities', 'province' => 'provinces'] as $type => $table) {
+            \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER seo_cleanup_{$table} AFTER DELETE ON {$table} FOR EACH ROW BEGIN DELETE FROM seo_metadata WHERE owner_type = '{$type}' AND owner_key = CAST(OLD.id AS TEXT); END");
+        }
+        foreach (['hotel' => 'hotels', 'city' => 'cities', 'province' => 'provinces'] as $owner => $parent) {
+            Schema::create($owner.'_slug_histories', function (Blueprint $table) use ($owner, $parent): void {
+                $table->id(); $table->foreignId($owner.'_id')->constrained($parent)->cascadeOnDelete();
+                $table->string('slug', 200)->unique(); $table->timestamps();
+            });
+        }
+        Schema::create('slug_namespace_locks', function (Blueprint $table): void { $table->string('scope', 32)->primary(); });
+        Schema::create('slug_reservations', function (Blueprint $table): void {
+            $table->id(); $table->string('scope', 32); $table->string('slug', 200); $table->unsignedBigInteger('owner_id');
+            $table->unique(['scope', 'slug']); $table->index(['scope', 'owner_id']);
+        });
+        foreach (['hotel', 'city', 'province', 'article', 'landing', 'attraction'] as $scope) {
+            \Illuminate\Support\Facades\DB::table('slug_namespace_locks')->insert(['scope' => $scope]);
+        }
     }
 }

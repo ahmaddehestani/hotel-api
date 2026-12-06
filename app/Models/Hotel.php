@@ -17,6 +17,13 @@ class Hotel extends Model implements HasMedia
 {
     use HasFactory, HasFaqs, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'hotel';
+    }
+
     protected $fillable = [
         'city_id',
         'hotel_type_id',

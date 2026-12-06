@@ -19,7 +19,6 @@ class ArticleRequest extends ApiFormRequest
                 ...$this->requiredForCreate(), 'string', 'max:200',
                 'regex:/^[\pL\pN]+(?:-[\pL\pN]+)*$/u',
                 Rule::unique('articles', 'slug')->ignore($id),
-                Rule::unique('article_slug_histories', 'slug'),
             ],
             'excerpt' => ['sometimes', 'nullable', 'string', 'max:1000'],
             'content' => [...$this->requiredForCreate(), 'string', 'min:1', 'max:200000'],

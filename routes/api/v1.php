@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\SeoMetadataController;
+use App\Http\Controllers\Api\V1\RedirectResolveController;
+use App\Http\Controllers\Api\V1\PublicSeoController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AmenityCategoryController;
@@ -49,6 +52,9 @@ use App\Http\Controllers\Api\V1\Admin\ArticleCategoryController as AdminArticleC
 use App\Http\Controllers\Api\V1\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Api\V1\Admin\ArticleReviewController as AdminArticleReviewController;
 
+Route::get('/seo/static-pages/{key}', [PublicSeoController::class, 'staticPage'])->name('api.v1.seo.static-pages.show');
+Route::get('/seo/resolve', [RedirectResolveController::class, 'show'])->name('api.v1.seo.resolve');
+
 Route::get('/health', static function (): JsonResponse {
     return response()->json([
         'data' => [
@@ -95,6 +101,11 @@ Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->name('api.v1.admin.')
     ->group(function () {
+        Route::post('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'uploadStaticImage'])->name('seo.static-image.store');
+        Route::delete('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'deleteStaticImage'])->name('seo.static-image.destroy');
+        Route::get('/seo/{type}/{key}', [SeoMetadataController::class, 'show'])->name('seo.show');
+        Route::put('/seo/{type}/{key}', [SeoMetadataController::class, 'update'])->name('seo.update');
+        Route::delete('/seo/{type}/{key}', [SeoMetadataController::class, 'destroy'])->name('seo.destroy');
         Route::post('/auth/logout', [AdminAuthController::class, 'logout'])->name('auth.logout');
         Route::get('/auth/me', [AdminAuthController::class, 'me'])->name('auth.me');
         Route::get('/auth/sessions', [AdminAuthController::class, 'sessions'])->name('auth.sessions.index');

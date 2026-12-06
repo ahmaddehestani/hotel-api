@@ -568,3 +568,11 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 ### مستندات مستقل
 
 فهرست route docs مربوط در [docs/routes/README.md](routes/README.md) آمده است. قرارداد OpenAPI در `app/OpenApi/AttractionOpenApiOperations.php` و `AttractionOpenApiSchemas.php` ثبت شده؛ تولید زندهٔ Swagger در این فاز اجرا نشده است.
+
+## SEO عمومی — Phase 14.3 در شاخه توسعه
+
+جزئیات عمومی هتل، مقاله، لندینگ، جاذبه، شهر و استان حاوی `seo` است؛ `canonical_path` مستقل از دامنه و `canonical_url` فقط از override معتبر یا `FRONTEND_URL` معتبر ساخته می‌شود. صفحات ثابت از `GET /api/v1/seo/static-pages/{key}` خوانده می‌شوند. داده ساخت‌یافته هتل، مقاله و جاذبه از فیلدهای واقعی تولید می‌شود و AggregateRating فقط با نظر تأییدشده وجود دارد. اجرا و تست runtime هنوز NOT_RUN است.
+
+### قرارداد Breadcrumb
+
+فیلد `breadcrumbs` در جزئیات هتل و جاذبه از `structured_data` مستقل است. در صورت وجود دامنه معتبر Frontend و شهر معتبر، یک `BreadcrumbList` شامل نام و مسیرهای جغرافیایی واقعی و صفحه مقصد ارائه می‌شود؛ در غیر این صورت null است. Frontend مسئول درج JSON-LD در HTML است.

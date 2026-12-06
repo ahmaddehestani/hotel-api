@@ -10,23 +10,12 @@ class LandingService
 {
     public function create(array $data): Landing
     {
-        return Landing::query()->create($this->normalizePublicationTime($data));
+        return app(SlugReservationService::class)->create('landing', Landing::class, $this->normalizePublicationTime($data));
     }
 
     public function update(Landing $landing, array $data): Landing
     {
-        return DB::transaction(function () use ($landing, $data): Landing {
-            $landing = Landing::query()->lockForUpdate()->findOrFail($landing->getKey());
-            $data = $this->normalizePublicationTime($data);
-
-            if (isset($data['slug']) && $data['slug'] !== $landing->slug) {
-                $landing->slugHistory()->firstOrCreate(['slug' => $landing->slug]);
-            }
-
-            $landing->update($data);
-
-            return $landing->refresh();
-        });
+        return app(SlugReservationService::class)->update('landing', $landing, $this->normalizePublicationTime($data));
     }
 
     public function replaceHotels(Landing $landing, array $hotelIds): Landing

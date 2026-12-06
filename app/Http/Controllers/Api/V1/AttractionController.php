@@ -26,6 +26,7 @@ class AttractionController extends ApiBaseController
     {
         abort_unless(Attraction::query()->publiclyAvailable()->whereKey($attraction->getKey())->exists(), 404);
         $attraction->load([
+            'seoMetadata.ogImage',
             'category', 'city.province.featuredImageMedia', 'city.featuredImageMedia', 'featuredImageMedia', 'galleryMedia',
             'hotels' => fn ($hotels) => $hotels->where('hotels.is_active', true)->where('hotels.is_published', true)
                 ->with(['city.province.featuredImageMedia', 'city.featuredImageMedia', 'featuredImageMedia'])->withAvg('approvedReviews', 'rating'),

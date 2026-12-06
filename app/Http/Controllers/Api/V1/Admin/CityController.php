@@ -27,7 +27,7 @@ class CityController extends ApiBaseController
 
     public function store(CityRequest $request): JsonResponse
     {
-        $city = City::query()->create($request->validated());
+        $city = app(\App\Services\SlugReservationService::class)->create('city', City::class, $request->validated());
         $city->load('province.featuredImageMedia', 'featuredImageMedia');
 
         return $this->successResponse(AdminCityResource::make($city), 'City created successfully.', 201);
@@ -44,7 +44,7 @@ class CityController extends ApiBaseController
         if (isset($data['province_id']) && (int) $data['province_id'] !== (int) $city->province_id && $city->hotels()->exists()) {
             return $this->errorResponse('A city with hotels cannot be moved to another province.', 409);
         }
-        $city->update($data);
+        app(\App\Services\GeoHotelSlugService::class)->update($city, $data, 'city');
 
         return $this->successResponse(AdminCityResource::make($city->refresh()->load('province.featuredImageMedia', 'featuredImageMedia')), 'City updated successfully.');
     }
