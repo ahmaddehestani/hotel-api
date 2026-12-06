@@ -2,7 +2,7 @@
 
 ## وضعیت
 
-Phase 15 روی شاخه `phase/15-banners-stories` از master با SHA `9aad91898f8badd80a64512e3ca353270dc34618` در حال توسعه است؛ PR یا Merge ایجاد نشده است. وضعیت Phase 14 در مستندات شاخه با PR #13 هماهنگ شده است.
+Phase 15 روی شاخه `phase/15-banners-stories` از master با SHA `9aad91898f8badd80a64512e3ca353270dc34618` توسعه یافت و PR #14 با squash در SHA `9da4b459a5f2609e89add5e4013eabbb515ef1be` ادغام شد. وضعیت Phase 14 در مستندات شاخه با PR #13 هماهنگ شده است.
 
 ## تغییرات کد
 
@@ -22,7 +22,7 @@ Phase 15 روی شاخه `phase/15-banners-stories` از master با SHA `9aad91
 
 ## وضعیت تست
 
-PHP و vendor در محیط فعلی در دسترس نبودند؛ PHPUnit، Migration، MySQL و Swagger برابر NOT_RUN هستند. ffprobe و ffmpeg روی یک نمونه ویدیویی مستقل از API بررسی شدند. هیچ Migration روی Production اجرا نشده است. پیاده‌سازی شاخه آماده بررسی PR است؛ آمادگی runtime یا بهره‌برداری تأیید نشده است.
+PHP و vendor در محیط فعلی در دسترس نبودند؛ PHPUnit، Migration، MySQL و Swagger برابر NOT_RUN هستند. ffprobe و ffmpeg روی یک نمونه ویدیویی مستقل از API بررسی شدند. هیچ Migration روی Production اجرا نشده است. کد در master ادغام شده است؛ آمادگی runtime یا بهره‌برداری تأیید نشده است.
 
 ### سازگاری اندازه رسانه
 
