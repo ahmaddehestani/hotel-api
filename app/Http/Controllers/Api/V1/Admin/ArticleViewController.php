@@ -25,13 +25,21 @@ class ArticleViewController extends ApiBaseController
         if (isset($filters['to'])) $query->whereDate('date', '<=', $filters['to']);
         $period = $filters['group_by'] ?? 'day';
         $format = ['day' => 'Y-m-d', 'month' => 'Y-m', 'year' => 'Y'][$period];
-        $rows = $query->orderBy('date')->get(['date', 'views']);
-        $groups = $rows->groupBy(fn ($row) => $row->date->format($format))
-            ->map(fn ($items, $date) => ['date' => (string) $date, 'views' => $items->sum('views')])->values();
+        $groups = [];
+        $periodViews = 0;
+        foreach ($query->orderBy('date')->cursor(['date', 'views']) as $row) {
+            $key = $row->date->format($format);
+            $groups[$key] = ($groups[$key] ?? 0) + $row->views;
+            $periodViews += $row->views;
+        }
+        $aggregated = [];
+        foreach ($groups as $date => $views) {
+            $aggregated[] = ['date' => (string) $date, 'views' => $views];
+        }
         return $this->successResponse([
             'total_views' => (int) ArticleDailyView::query()->where('article_id', $article->id)->sum('views'),
-            'period_views' => (int) $rows->sum('views'),
-            'aggregated_views' => $groups, 'period' => $period,
+            'period_views' => $periodViews,
+            'aggregated_views' => $aggregated, 'period' => $period,
             'date_range' => ['from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null],
         ], 'Article views retrieved.');
     }
