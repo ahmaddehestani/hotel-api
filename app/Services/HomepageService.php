@@ -54,4 +54,43 @@ class HomepageService
 
         return \App\Http\Resources\HotelListResource::collection($hotels);
     }
+    public function stories(int $limit = 20): AnonymousResourceCollection
+    {
+        $valid = static function ($query): void {
+            $query->where(function ($conditions): void {
+                $conditions->where(function ($q): void {
+                    $q->where('media_type', 'image')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']));
+                })->orWhere(function ($q): void {
+                    $q->where('media_type', 'video')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['video/mp4', 'application/mp4', 'video/webm']));
+                });
+            });
+        };
+        $groups = \App\Models\StoryGroup::query()->withinDisplayWindow()
+            ->whereHas('coverMedia', fn ($q) => $q->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']))
+            ->whereHas('items', $valid)->with(['coverMedia', 'items' => $valid, 'items.storyMedia'])
+            ->orderBy('sort_order')->orderBy('id')->limit(max(1, min($limit, 100)))->get();
+        return \App\Http\Resources\PublicStoryGroupResource::collection($groups);
+    }
+
+    public function featuredLandings(int $limit = 10): AnonymousResourceCollection
+    {
+        $landings = \App\Models\Landing::query()->featuredForHomepage()->with('featuredImageMedia')
+            ->limit(max(1, min($limit, 100)))->get();
+        return \App\Http\Resources\ArticleLandingResource::collection($landings);
+    }
+
+    public function response(HotelPriceQuery $prices, FaqService $faqs, PublicSeoService $seo): array
+    {
+        return [
+            'banners' => $this->banners(),
+            'stories' => $this->stories(),
+            'featured_cities' => $this->featuredCities(),
+            'featured_hotels' => $this->featuredHotels($prices),
+            'latest_articles' => $this->articles(),
+            'featured_articles' => $this->articles(true),
+            'featured_landings' => $this->featuredLandings(),
+            'faqs' => $faqs->publicSiteItems(),
+            'seo' => $seo->staticPage('homepage'),
+        ];
+    }
 }
