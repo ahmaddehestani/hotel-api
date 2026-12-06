@@ -15,6 +15,13 @@ class City extends Model implements HasMedia
 {
     use HasFactory, HasFaqs, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'city';
+    }
+
     protected $fillable = ['province_id', 'name', 'slug', 'description', 'short_description', 'is_featured_homepage', 'is_featured_blog', 'homepage_sort_order', 'blog_sort_order'];
 
     protected $casts = ['is_featured_homepage' => 'boolean', 'is_featured_blog' => 'boolean', 'homepage_sort_order' => 'integer', 'blog_sort_order' => 'integer'];

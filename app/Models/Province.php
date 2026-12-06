@@ -14,6 +14,13 @@ class Province extends Model implements HasMedia
 {
     use HasFactory, HasFaqs, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'province';
+    }
+
     protected $fillable = ['name', 'slug', 'description', 'sort_order'];
 
     protected $casts = ['sort_order' => 'integer'];

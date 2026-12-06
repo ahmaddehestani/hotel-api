@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\SeoMetadataController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AmenityCategoryController;
@@ -95,6 +96,9 @@ Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->name('api.v1.admin.')
     ->group(function () {
+        Route::get('/seo/{type}/{key}', [SeoMetadataController::class, 'show'])->name('seo.show');
+        Route::put('/seo/{type}/{key}', [SeoMetadataController::class, 'update'])->name('seo.update');
+        Route::delete('/seo/{type}/{key}', [SeoMetadataController::class, 'destroy'])->name('seo.destroy');
         Route::post('/auth/logout', [AdminAuthController::class, 'logout'])->name('auth.logout');
         Route::get('/auth/me', [AdminAuthController::class, 'me'])->name('auth.me');
         Route::get('/auth/sessions', [AdminAuthController::class, 'sessions'])->name('auth.sessions.index');

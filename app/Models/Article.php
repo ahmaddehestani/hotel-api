@@ -21,6 +21,13 @@ class Article extends Model implements HasMedia
 {
     use HasFactory, HasFaqs, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'article';
+    }
+
     protected $fillable = [
         'article_category_id', 'author_id', 'title', 'slug', 'excerpt', 'content',
         'is_active', 'published_at', 'is_featured_homepage', 'homepage_sort_order',

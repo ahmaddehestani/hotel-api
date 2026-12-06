@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(196, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(199, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 

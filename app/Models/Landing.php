@@ -18,6 +18,13 @@ class Landing extends Model implements HasMedia
 {
     use HasFactory, HasFaqs, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'landing';
+    }
+
     protected $fillable = [
         'landing_category_id',
         'title',

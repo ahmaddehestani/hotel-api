@@ -18,6 +18,13 @@ class Attraction extends Model implements HasMedia
 {
     use HasFactory, InteractsWithMedia;
 
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'attraction';
+    }
+
     protected $fillable = ['attraction_category_id', 'city_id', 'name', 'slug', 'excerpt', 'content', 'address', 'is_active', 'published_at'];
     protected $casts = ['is_active' => 'boolean', 'published_at' => 'immutable_datetime'];
 
