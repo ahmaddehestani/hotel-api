@@ -256,3 +256,5 @@
 - [api-v1-stories-index.md](api-v1-stories-index.md)
 
 - [GET /api/v1/homepage](api-v1-homepage-show.md)
+
+- [GET /api/v1/autocomplete](api-v1-autocomplete-index.md)

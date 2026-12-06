@@ -31,7 +31,9 @@ class AutocompleteService
         $column = $query->getModel()->getTable().'.name';
         // Keep SQL expression nesting shallow for SQLite. Normalise the most
         // common whitespace variants; uncommon Unicode whitespace is a known limitation.
-        $normalized = "REPLACE(REPLACE(REPLACE(REPLACE($column, 'ي', 'ی'), 'ك', 'ک'), '\t', ' '), '\u{00A0}', ' ')";
+        $tab = "\t";
+        $nbsp = "\u{00A0}";
+        $normalized = "REPLACE(REPLACE(REPLACE(REPLACE($column, 'ي', 'ی'), 'ك', 'ک'), '{$tab}', ' '), '{$nbsp}', ' ')";
         $normalized = "TRIM(REPLACE(REPLACE($normalized, '  ', ' '), '  ', ' '))";
         return $query->whereRaw("$normalized LIKE ? ESCAPE '!'", ['%'.$escaped.'%'])
             ->orderByRaw("CASE WHEN $normalized = ? THEN 0 WHEN $normalized LIKE ? ESCAPE '!' THEN 1 ELSE 2 END", [$term, $escaped.'%'])
