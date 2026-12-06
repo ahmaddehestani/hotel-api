@@ -14,6 +14,7 @@ class AttractionResource extends JsonResource
         return [
             'seo' => $this->when($seo !== null, $seo),
             'structured_data' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->schema($this->resource, $seo)),
+            'breadcrumbs' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->breadcrumbs($this->resource, $seo)),
             'id' => $this->id, 'name' => $this->name, 'slug' => $this->slug, 'excerpt' => $this->excerpt,
             'content' => app(\App\Services\AttractionContentSanitizer::class)->sanitize((string) $this->content), 'address' => $this->address,
             'category' => AttractionCategoryResource::make($this->whenLoaded('category')),

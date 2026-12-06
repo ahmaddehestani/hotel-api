@@ -16,6 +16,7 @@ class HotelResource extends JsonResource
         return [
             'seo' => $this->when($seo !== null, $seo),
             'structured_data' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->schema($this->resource, $seo)),
+            'breadcrumbs' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->breadcrumbs($this->resource, $seo)),
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,

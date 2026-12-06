@@ -35,10 +35,31 @@ class PublicSeoService
         if ($seo['meta_description']) $data['description'] = $seo['meta_description'];
         if ($seo['og_image']) $data['image'] = $seo['og_image'];
         if ($type === 'article' && $owner->published_at) $data['datePublished'] = $owner->published_at->toIso8601String();
+        if ($type === 'article' && $owner->relationLoaded('author') && $owner->author && $owner->author->name) {
+            $data['author'] = ['@type' => 'Person', 'name' => $owner->author->name];
+        }
         if (in_array($type, ['hotel', 'article'], true) && (int) ($owner->approved_reviews_count ?? 0) > 0 && $owner->approved_reviews_avg_rating !== null) {
             $data['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => round((float) $owner->approved_reviews_avg_rating, 2), 'reviewCount' => (int) $owner->approved_reviews_count];
         }
         return $data;
+    }
+
+    public function breadcrumbs(Model $owner, array $seo): ?array
+    {
+        $base = config('seo.frontend_url');
+        if (! $this->safeUrl($base, true) || ! $owner->relationLoaded('city') || ! $owner->city) return null;
+        $city = $owner->city;
+        if (! $city->name || ! $city->slug || ! $owner->slug) return null;
+        $items = [];
+        if ($city->relationLoaded('province') && $city->province && $city->province->name && $city->province->slug) {
+            $items[] = ['name' => $city->province->name, 'item' => rtrim($base, '/').'/provinces/'.rawurlencode((string) $city->province->slug)];
+        }
+        $items[] = ['name' => $city->name, 'item' => rtrim($base, '/').'/cities/'.rawurlencode((string) $city->slug)];
+        $items[] = ['name' => $owner->name ?? $owner->title, 'item' => rtrim($base, '/').$seo['canonical_path']];
+        return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array_map(
+            static fn ($index, $item) => ['@type' => 'ListItem', 'position' => $index + 1, 'name' => $item['name'], 'item' => $item['item']],
+            array_keys($items), $items
+        )];
     }
 
     private function canonical(array $seo, string $path): array
