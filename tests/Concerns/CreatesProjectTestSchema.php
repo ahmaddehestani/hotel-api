@@ -277,6 +277,48 @@ trait CreatesProjectTestSchema
             $table->index(['scope', 'is_active', 'sort_order', 'id']);
         });
 
+        Schema::create('landing_categories', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name', 150);
+            $table->string('slug', 180)->unique();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+            $table->index(['is_active', 'sort_order', 'id']);
+        });
+
+        Schema::create('landings', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('landing_category_id')->constrained('landing_categories')->restrictOnDelete();
+            $table->string('title', 200);
+            $table->string('slug', 200)->unique();
+            $table->string('excerpt', 1000)->nullable();
+            $table->longText('content');
+            $table->boolean('is_active')->default(true);
+            $table->timestamp('published_at')->nullable();
+            $table->boolean('is_featured_homepage')->default(false);
+            $table->unsignedInteger('homepage_sort_order')->default(0);
+            $table->timestamps();
+            $table->index(['landing_category_id', 'is_active', 'published_at', 'id']);
+            $table->index(['is_featured_homepage', 'homepage_sort_order', 'published_at', 'id']);
+        });
+
+        Schema::create('landing_hotel', function (Blueprint $table): void {
+            $table->foreignId('landing_id')->constrained('landings')->cascadeOnDelete();
+            $table->foreignId('hotel_id')->constrained('hotels')->cascadeOnDelete();
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->primary(['landing_id', 'hotel_id']);
+            $table->index(['landing_id', 'sort_order', 'hotel_id']);
+        });
+
+        Schema::create('landing_slug_histories', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('landing_id')->constrained('landings')->cascadeOnDelete();
+            $table->string('slug', 200)->unique();
+            $table->timestamps();
+            $table->index(['landing_id', 'id']);
+        });
+
         Schema::create('faq_assignments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('faq_bank_item_id')->constrained('faq_bank_items')->cascadeOnDelete();

@@ -1,6 +1,27 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
-## Current Implementation Status پس از Phase 10
+## Current Implementation Snapshot پس از Phase 11 (شاخه کاری؛ هنوز Merge نشده)
+
+- **Branch/Base:** `phase/11-landing-pages` از master با مبنای `7decafab59c51a4d16a7752ae15141ef14582a92`.
+- **Current Implementation:** Landing Pages و Landing Categories در سورس این شاخه IMPLEMENTED هستند: migration، مدل‌ها، Requests، Resources، سرویس پاک‌سازی HTML، Controllers، routeها، انتخاب هتل، تصویر شاخص و اتصال FAQ.
+- **Target Requirements Compliance:** PARTIAL تا اجرای PHP/MySQL و بررسی runtime؛ پوشش ایستا با بخش Phase 11 و کدهای موجود هماهنگ شده است. SEO redirect مشترک، اتصال Article و Homepage API عمداً به فازهای 14، 12 و 17 واگذار شده‌اند.
+- **تعریف و آمار:** تست Feature اختصاصی و تست Swagger توسعه یافته‌اند؛ شمار تستِ اجراشده وجود ندارد. PHP، Composer و `vendor/` موجود نیستند؛ PHPUnit، Artisan، Swagger generation و Migration MySQL برابر NOT_RUN هستند.
+- **Migration/DB:** Migration چهار جدول landing_categories, landings, landing_hotel و landing_slug_histories را تعریف می‌کند؛ روی هیچ دیتابیس واقعی یا Production اجرا نشده است.
+- **وابستگی:** `stevebauman/purify` به composer.json/lock افزوده شده؛ حل وابستگی با اجرای Composer و سازگاری runtime تأیید نشده است.
+
+### وضعیت ماژول‌های Phase 11
+
+| ماژول | Current Implementation Status | Target Compliance | شواهد | تست تعریف‌شده | Runtime |
+|---|---|---|---|---|---|
+| Landing Categories | IMPLEMENTED | PARTIAL | مدل، Migration، CRUD مدیریتی، فهرست عمومی فعال و محدودیت حذف امن | `LandingApiTest`, `SwaggerDocumentationTest` | NOT_RUN |
+| Landing Pages | IMPLEMENTED | PARTIAL | draft/publish، slug یکتا و تاریخچه، جستجو، pagination، featured homepage، Resource عمومی/مدیریتی | `LandingApiTest`, `SwaggerDocumentationTest` | NOT_RUN |
+| Landing HTML Security | IMPLEMENTED | PARTIAL | Purify با allowlist و ذخیرهٔ sanitized؛ وابستگی اجرا نشده | تست sanitization در `LandingApiTest` | NOT_RUN |
+| Landing Media | IMPLEMENTED | PARTIAL | Spatie collection تک‌فایلی و upload/replace/delete با ValidMediaUpload | تست تصویر در `LandingApiTest` | NOT_RUN |
+| Landing–Hotel Selection | IMPLEMENTED | PARTIAL | pivot مرتب، sync تراکنشی، نگه‌داشت انتخاب‌های غیرفعال برای مدیریت و پنهان‌سازی عمومی | تست relation/rollback در `LandingApiTest` | NOT_RUN |
+| Landing FAQ | IMPLEMENTED | PARTIAL | FaqScope/owner whitelist و FAQ عمومی/مدیریتی، حذف مالک‌محور | `LandingApiTest`, `FaqApiTest` | NOT_RUN |
+
+
+## Historical Implementation Snapshot پس از Phase 10
 
 - **شاخه/مبنا:** `phase/10-faq-infrastructure`, از master در `7677d4bbfd13668f02e930e78cb2528b720b1619`.
 - **وضعیت فعلی:** Phase 06.2 ادغام شده؛ اتاق و وعده Phase 07، قیمت‌گذاری Phase 08 و نظر هتل Phase 09 در سورس پیاده‌سازی شده‌اند. Phase 10 بانک FAQ شش حوزه، API مادرها و مالک‌ها، اتصال به Hotel/City/Province/site و نمایش عمومی FAQ هتل/شهر/استان را اضافه می‌کند. اتصال Article/Landing به ایجاد مدل‌های آن فازها وابسته است.

@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(134, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(150, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -124,6 +124,10 @@ class SwaggerDocumentationTest extends TestCase
             'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
             'FaqScope', 'FaqBankItemResource', 'CustomFaqResource', 'PublicFaqResource', 'FaqContentRequest', 'FaqContentPatchRequest', 'FaqBankItemWriteRequest', 'FaqAssignmentReplaceRequest', 'ApiSuccessFaqBankItem', 'ApiSuccessFaqOwner', 'ApiArrayPublicFaqResource', 'ApiSuccessCustomFaqResource', 'ProvinceDetailResource', 'ApiSuccessProvinceDetailResource', 'ApiPaginatedFaqBankItemResource',
             'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
+            'LandingCategoryResource', 'LandingHotelResource', 'AdminLandingHotelResource', 'LandingResource', 'AdminLandingResource',
+            'LandingCategoryWriteRequest', 'LandingCategoryUpdateRequest', 'LandingWriteRequest', 'LandingUpdateRequest', 'LandingHotelsReplaceRequest',
+            'ApiArrayLandingCategoryResource', 'ApiPaginatedLandingCategoryResource', 'ApiSuccessLandingCategoryResource',
+            'ApiPaginatedLandingResource', 'ApiPaginatedAdminLandingResource', 'ApiSuccessLandingResource', 'ApiSuccessAdminLandingResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
         }
@@ -216,6 +220,14 @@ class SwaggerDocumentationTest extends TestCase
         $this->assertSame(
             '#/components/schemas/ApiArrayPublicFaqResource',
             $spec['paths']['/api/v1/faqs']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiPaginatedLandingResource',
+            $spec['paths']['/api/v1/landings']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiSuccessLandingResource',
+            $spec['paths']['/api/v1/landings/{landing}']['get']['responses']['200']['content']['application/json']['schema']['$ref']
         );
     }
 

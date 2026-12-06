@@ -1,10 +1,10 @@
 # فهرست مستند مستقل Routeهای API
 
-برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 10، سورس و آزمون Swagger انتظار ۱۳۴ نام route و ۱۹۷ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
+برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 11، سورس و آزمون Swagger انتظار ۱۵۰ نام route و ۲۲۲ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
 
 هر route ثبت‌شده یک صفحهٔ Markdown مستقل دارد. مسیرها از `php artisan route:list --path=api` استخراج شده‌اند. صفحهٔ هر endpoint روش، URI، احراز هویت، ورودی، handler و قالب خروجی را ثبت می‌کند. شرح envelope مشترک و نمونهٔ دقیق Resourceها در [`../API-CONVENTIONS.md`](../API-CONVENTIONS.md) است؛ فهرست کلی نیز در `../API.md` آمده است.
 
-در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده route نام‌گذاری‌شدهٔ دیگر افزوده است. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
+در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده، Phase 10 پنج و Phase 11 شانزده route نام‌گذاری‌شده افزوده‌اند. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
 
 | Route name | روش | URI | مستند مستقل |
 |---|---|---|---|
@@ -149,3 +149,25 @@
 | `api.v1.admin.faqs.site.custom.store` | `POST` | `/api/v1/admin/faqs/site/custom` | [api-v1-admin-faqs-site-custom-store.md](api-v1-admin-faqs-site-custom-store.md) |
 | `api.v1.admin.faqs.site.custom.update` | `PATCH` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-update.md](api-v1-admin-faqs-site-custom-update.md) |
 | `api.v1.admin.faqs.site.custom.destroy` | `DELETE` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-destroy.md](api-v1-admin-faqs-site-custom-destroy.md) |
+
+
+## Routeهای Phase 11 — Landing Pages
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.landing-categories.index` | `GET / HEAD` | `/api/v1/landing-categories` | [api-v1-landing-categories-index.md](api-v1-landing-categories-index.md) |
+| `api.v1.landings.index` | `GET / HEAD` | `/api/v1/landings` | [api-v1-landings-index.md](api-v1-landings-index.md) |
+| `api.v1.landings.show` | `GET / HEAD` | `/api/v1/landings/{slug}` | [api-v1-landings-show.md](api-v1-landings-show.md) |
+| `api.v1.admin.landing-categories.index` | `GET / HEAD` | `/api/v1/admin/landing-categories` | [api-v1-admin-landing-categories-index.md](api-v1-admin-landing-categories-index.md) |
+| `api.v1.admin.landing-categories.store` | `POST` | `/api/v1/admin/landing-categories` | [api-v1-admin-landing-categories-store.md](api-v1-admin-landing-categories-store.md) |
+| `api.v1.admin.landing-categories.show` | `GET / HEAD` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-show.md](api-v1-admin-landing-categories-show.md) |
+| `api.v1.admin.landing-categories.update` | `PUT / PATCH` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-update.md](api-v1-admin-landing-categories-update.md) |
+| `api.v1.admin.landing-categories.destroy` | `DELETE` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-destroy.md](api-v1-admin-landing-categories-destroy.md) |
+| `api.v1.admin.landings.index` | `GET / HEAD` | `/api/v1/admin/landings` | [api-v1-admin-landings-index.md](api-v1-admin-landings-index.md) |
+| `api.v1.admin.landings.store` | `POST` | `/api/v1/admin/landings` | [api-v1-admin-landings-store.md](api-v1-admin-landings-store.md) |
+| `api.v1.admin.landings.show` | `GET / HEAD` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-show.md](api-v1-admin-landings-show.md) |
+| `api.v1.admin.landings.update` | `PUT / PATCH` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-update.md](api-v1-admin-landings-update.md) |
+| `api.v1.admin.landings.destroy` | `DELETE` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-destroy.md](api-v1-admin-landings-destroy.md) |
+| `api.v1.admin.landings.hotels.replace` | `PUT` | `/api/v1/admin/landings/{landing}/hotels` | [api-v1-admin-landings-hotels-replace.md](api-v1-admin-landings-hotels-replace.md) |
+| `api.v1.admin.landings.featured-image.store` | `POST` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-store.md](api-v1-admin-landings-featured-image-store.md) |
+| `api.v1.admin.landings.featured-image.destroy` | `DELETE` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-destroy.md](api-v1-admin-landings-featured-image-destroy.md) |

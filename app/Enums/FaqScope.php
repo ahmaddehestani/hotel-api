@@ -4,6 +4,7 @@ namespace App\Enums;
 
 use App\Models\City;
 use App\Models\Hotel;
+use App\Models\Landing;
 use App\Models\Province;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,9 +21,10 @@ enum FaqScope: string
     {
         return match ($this) {
             self::Hotel => Hotel::class,
+            self::Landing => Landing::class,
             self::City => City::class,
             self::Province => Province::class,
-            self::Article, self::Landing, self::Site => null,
+            self::Article, self::Site => null,
         };
     }
 
@@ -32,6 +34,7 @@ enum FaqScope: string
 
         return match ($class) {
             Hotel::class => self::Hotel,
+            Landing::class => self::Landing,
             City::class => self::City,
             Province::class => self::Province,
             default => throw new \InvalidArgumentException('Unsupported FAQ owner model.'),

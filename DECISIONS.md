@@ -249,7 +249,7 @@
 - **PROP-013 — PROPOSED:** رتبه‌بندی autocomplete، حداقل query، سقف نتیجه، normalize، search pattern، cache و invalidation. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
 - **PROP-014 — PROPOSED:** API quote/calendar، نمایش total/average/daily_prices و ترتیب null-last؛ نمونه‌ها قرارداد پیشنهادی‌اند تا مطابق Resource واقعی فاز تأیید شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
 - **PROP-015 — PROPOSED:** CRUD endpointهای FAQ، SEO، contact، homepage و سایر ماژول‌ها در جدول پیشنهادی API. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
-- **PROP-016 — PROPOSED:** sanitizer مشخص یا package جدید، فقط پس از تطبیق allowlist و تأیید وابستگی. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
+- **PROP-016 — PROPOSED:** انتخاب Sanitizer و allowlist برای ماژول‌های آینده با توجه به نیاز هر فاز؛ در Phase 11، استفاده از Purify به‌طور مشخص برای Landing با مجوز فنی همان فاز انجام شد و این مورد تصمیم دائمی سراسری برای محتوای دیگر نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
 - **PROP-017 — PROPOSED:** قیمت BIGINT UNSIGNED، تاریخ DATE، sort_order unsigned، Cache، طرح jobs و FK cascade/restrict مصداق‌های پیشنهادی در بخش schema هستند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
 - **PROP-018 — PROPOSED:** URL پایه سایت، query design، TTL و برنامه deployment، در حدی که فقط به‌صورت گزینه معماری در سند آمده‌اند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های ۴ تا ۸ و پیشنهادهای فنی A تا N.
 
@@ -260,7 +260,7 @@
 - **OPEN-001 — OPEN:** دادهٔ واقعی MySQL و migrationهای اعمال‌شده در محیط مالک مستقلاً بررسی نشده‌اند؛ پیش از اجرای Migrationهای جدید، schema واقعی و هر دادهٔ خارج از Snapshot مبنا باید read-only مقایسه شود. هیچ نرخ legacy در schema مبنا تعریف نشده است؛ Migration Phase 08 backfill یا حذف داده انجام نمی‌دهد. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-002 — SUPERSEDED:** وضعیت تصمیم throttle در REVIEW-013 روشن شد؛ سقف سه درخواست در ساعت برای IP طبق دستور صریح Phase 09 مصوب است. CAPTCHA/OTP و محدودیت روزانه IP همچنان خارج از محدوده‌اند. **مرجع:** دستور صریح مالک Phase 09.
 - **OPEN-003 — OPEN:** مالک داده آغازین و ترتیب بانک مادر FAQ و فهرست نام/slug انواع هتل را فراهم کند؛ ساختارها و حوزه‌های مصوب تغییر نمی‌کنند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
-- **OPEN-004 — OPEN:** اندازه/فرمت GIF مقاله و ویدیوی story و allowlist HTML/sanitizer پیش از فاز رسانه تعیین شود؛ نصب پکیج sanitizer نیازمند تأیید است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
+- **OPEN-004 — OPEN:** اندازه/فرمت GIF مقاله و ویدیوی story پیش از فاز رسانه تعیین شود. برای Landing، allowlist و Purify در Phase 11 به‌عنوان انتخاب اجرایی ثبت شده و نیازمند تصمیم تجاری جدید نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-005 — OPEN:** مواردی که A تا N درباره فیلدهای جزئی، قرارداد Frontend یا سیاست نگهداری پیام مشخص نکرده‌اند، قبل از طراحی همان ماژول با سورس و نیاز مصرف‌کننده تطبیق داده شوند؛ schema/API پیشنهادی بخش‌های ۴ و ۵ خودبه‌خود مصوب نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-007 — OPEN:** دامنه Frontend و whitelist Production برای CORS و محل میزبانی sitemap/robots پس از انتخاب دامنه ثبت شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-008 — OPEN:** اگر لازم باشد، رویداد دقیق «بازدید واقعی» و throttle ثبت بازدید مشخص شود؛ رهگیری هویت یا IP خام همچنان خارج محدوده است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
@@ -297,3 +297,10 @@
 - الزامات دقیق Phase 06 درباره province/city/type/hotel، نام و توضیح، star_rating، تاریخ شمسی، رسانه featured_image/intro_video و اندازه‌های آن حفظ شده‌اند؛ Migration روی دیتابیس از آن مستفاد نمی‌شود.
 - سابقه Phase 01: مجوز آن مرحله فقط امنیت آپلود رسانه، تست مربوط و مستندسازی بود؛ Migration، schema، پکیج، Composer، Laravel، نسخه PHP، Role/Permission و دیتابیس اصلی خارج محدوده آن مجوز بودند. این مجوز موقت است و به این فاز یا فازهای بعدی تسری ندارد.
 - سند جامع هم گزارش مالک از اجرای Migration فاز 06 و موفقیت Swagger/تست‌های Local را دارد و هم یادداشت Phase 06 مبنی بر اجرا نشدن Migration روی دیتابیس؛ این دو گزاره تاریخی متعارض‌اند و هیچ‌کدام وضعیت امروز را ثابت نمی‌کنند. وضعیت محیط و اجرا در CURRENT-PROJECT-AUDIT.md نیز snapshot تاریخی است، نه نتیجه امروز.
+
+
+## سوابق اجرایی Phase 11 (تصمیم فنی مختص فاز، نه تصمیم تجاری جدید)
+
+- **PHASE-11-TECH-001 — ثبت اجرا:** Landing و LandingCategory با دسته‌بندی مستقل، انتشار با `is_active`/`published_at`، انتخاب دستی هتل و collection رسانه مطابق نیازهای مصوب ساخته شدند. **وضعیت:** اجرای فاز؛ هیچ نیازمندی تجاری تازه‌ای تصویب نمی‌کند. **مرجع:** HOTEL-API-MASTER-SPEC.md بخش‌های G، E، I و M؛ دستور Phase 11.
+- **PHASE-11-TECH-002 — ثبت اجرا:** محتوای HTML با Stevebauman Purify و allowlist محدود پاک‌سازی می‌شود؛ وابستگی `stevebauman/purify` افزوده شد چون sanitizer موجودی در پروژه یافت نشد. **وضعیت:** انتخاب پیاده‌سازی در محدوده مجوز فنی Phase 11؛ وابستگی runtime بدون اجرای Composer تأیید نشده است.
+- **PHASE-11-TECH-003 — ثبت اجرا:** slug قبلی در `landing_slug_histories` حفظ می‌شود؛ endpoint ریدایرکت/SEO مشترک اضافه نشده و به Phase 14 واگذار است. FAQ از owner scope موجود `landing` استفاده می‌کند؛ اتصال Article و Homepage API به Phase 12 و 17 موکول است. **وضعیت:** اجرای فاز.

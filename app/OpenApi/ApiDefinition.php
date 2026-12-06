@@ -34,6 +34,10 @@ use OpenApi\Spec as OA;
 #[OA\Tag(name: 'Public / Provinces')]
 #[OA\Tag(name: 'Admin / FAQs')]
 #[OA\Tag(name: 'Public / FAQs')]
+#[OA\Tag(name: 'Admin / Landing Categories')]
+#[OA\Tag(name: 'Admin / Landings')]
+#[OA\Tag(name: 'Public / Landing Categories')]
+#[OA\Tag(name: 'Public / Landings')]
 final class ApiDefinition
 {
 }
