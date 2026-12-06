@@ -482,5 +482,14 @@ trait CreatesProjectTestSchema
             $table->text('og_description')->nullable(); $table->foreignId('og_image_id')->nullable()->constrained('media')->nullOnDelete();
             $table->timestamps(); $table->unique(['owner_type', 'owner_key']);
         });
+        Schema::create('seo_static_pages', function (Blueprint $table): void {
+            $table->id(); $table->string('key', 100)->unique(); $table->timestamps();
+        });
+        foreach (\App\Enums\SeoStaticPage::cases() as $page) {
+            \Illuminate\Support\Facades\DB::table('seo_static_pages')->insert(['key' => $page->value]);
+        }
+        foreach (['hotel' => 'hotels', 'article' => 'articles', 'landing' => 'landings', 'attraction' => 'attractions', 'city' => 'cities', 'province' => 'provinces'] as $type => $table) {
+            \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER seo_cleanup_{$table} AFTER DELETE ON {$table} FOR EACH ROW DELETE FROM seo_metadata WHERE owner_type = '{$type}' AND owner_key = CAST(OLD.id AS TEXT)");
+        }
     }
 }

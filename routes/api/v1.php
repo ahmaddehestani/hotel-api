@@ -96,6 +96,8 @@ Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->name('api.v1.admin.')
     ->group(function () {
+        Route::post('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'uploadStaticImage'])->name('seo.static-image.store');
+        Route::delete('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'deleteStaticImage'])->name('seo.static-image.destroy');
         Route::get('/seo/{type}/{key}', [SeoMetadataController::class, 'show'])->name('seo.show');
         Route::put('/seo/{type}/{key}', [SeoMetadataController::class, 'update'])->name('seo.update');
         Route::delete('/seo/{type}/{key}', [SeoMetadataController::class, 'destroy'])->name('seo.destroy');

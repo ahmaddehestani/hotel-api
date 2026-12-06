@@ -70,7 +70,7 @@ class LandingController extends ApiBaseController
 
     public function destroy(Landing $landing): JsonResponse
     {
-        $landing->delete();
+        \Illuminate\Support\Facades\DB::transaction(fn () => $landing->delete(), 3);
 
         return $this->successResponse([], 'Landing deleted successfully.');
     }

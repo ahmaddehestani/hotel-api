@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Enums\SeoOwnerType;
 use App\Enums\SeoStaticPage;
-use App\Models\{Article, Attraction, City, Hotel, Landing, Province, SeoMetadata};
+use App\Models\{Article, Attraction, City, Hotel, Landing, Province, SeoMetadata, SeoStaticPageOwner};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -23,7 +23,9 @@ class SeoMetadataService
         abort_unless($kind !== null, 404);
         if ($kind === SeoOwnerType::StaticPage) {
             abort_unless(SeoStaticPage::tryFrom($key) !== null, 404);
-            return $key;
+            $query = SeoStaticPageOwner::query()->where('key', $key);
+            if ($lock) $query->lockForUpdate();
+            return $query->firstOrFail();
         }
         abort_unless(ctype_digit($key) && (int) $key > 0 && (string) (int) $key === $key, 404);
         $query = self::MODELS[$type]::query();
@@ -46,6 +48,7 @@ class SeoMetadataService
                 $media = Media::query()->whereKey($data['og_image_id'])->first();
                 if (! $owner instanceof Model || ! $media || $media->model_type !== $owner->getMorphClass()
                     || (string) $media->model_id !== (string) $owner->getKey()
+                    || ($owner instanceof SeoStaticPageOwner && $media->collection_name !== 'seo_og')
                     || ! in_array($media->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true)) {
                     throw ValidationException::withMessages(['og_image_id' => 'The image must belong to this owner and be a supported image.']);
                 }
@@ -53,6 +56,43 @@ class SeoMetadataService
             SeoMetadata::query()->updateOrCreate(['owner_type' => $type, 'owner_key' => $key], $data);
         }, 3);
         return $this->read($type, $key);
+    }
+
+    public function replaceStaticImage(string $key, \Illuminate\Http\UploadedFile $file): void
+    {
+        $details = \App\Rules\ValidMediaUpload::inspect($file);
+        abort_if($details === null || $details['type'] !== 'image', 422);
+        $created = null;
+        $old = null;
+        try {
+            DB::transaction(function () use ($key, $file, $details, &$created, &$old): void {
+                $owner = $this->owner('static_page', $key, true);
+                $metadata = SeoMetadata::query()->firstOrCreate(['owner_type' => 'static_page', 'owner_key' => $key]);
+                $old = $metadata->ogImage;
+                if ($old && ((string) $old->model_id !== (string) $owner->getKey() || $old->model_type !== $owner->getMorphClass() || $old->collection_name !== 'seo_og')) $old = null;
+                $created = $owner->addMedia($file)->usingFileName(\Illuminate\Support\Str::uuid().'.'.$details['extension'])->toMediaCollection('seo_og', 'public');
+                $metadata->update(['og_image_id' => $created->id]);
+            }, 1);
+        } catch (\Throwable $exception) {
+            if ($created) $created->delete();
+            throw $exception;
+        }
+        if ($old && $old->model_type === (new SeoStaticPageOwner)->getMorphClass()
+            && $old->collection_name === 'seo_og') $old->delete();
+    }
+
+    public function deleteStaticImage(string $key): void
+    {
+        $old = null;
+        DB::transaction(function () use ($key, &$old): void {
+            $owner = $this->owner('static_page', $key, true);
+            $metadata = SeoMetadata::query()->where('owner_type', 'static_page')->where('owner_key', $key)->first();
+            if (! $metadata) return;
+            $old = $metadata->ogImage;
+            $metadata->update(['og_image_id' => null]);
+            if ($old && ((string) $old->model_id !== (string) $owner->getKey() || $old->model_type !== $owner->getMorphClass() || $old->collection_name !== 'seo_og')) $old = null;
+        }, 3);
+        if ($old) $old->delete();
     }
 
     public function delete(string $type, string $key): void
