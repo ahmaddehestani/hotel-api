@@ -27,7 +27,7 @@ class CityController extends ApiBaseController
 
     public function store(CityRequest $request): JsonResponse
     {
-        $city = City::query()->create($request->validated());
+        $city = app(\App\Services\SlugReservationService::class)->create('city', City::class, $request->validated());
         $city->load('province.featuredImageMedia', 'featuredImageMedia');
 
         return $this->successResponse(AdminCityResource::make($city), 'City created successfully.', 201);

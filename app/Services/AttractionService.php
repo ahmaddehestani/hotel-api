@@ -12,20 +12,13 @@ class AttractionService
     public function create(array $data): Attraction
     {
         if (isset($data['published_at'])) $data['published_at'] = CarbonImmutable::parse($data['published_at'])->utc();
-        return Attraction::query()->create($data)->refresh();
+        return app(SlugReservationService::class)->create('attraction', Attraction::class, $data)->refresh();
     }
 
     public function update(Attraction $attraction, array $data): Attraction
     {
-        return DB::transaction(function () use ($attraction, $data): Attraction {
-            $attraction = Attraction::query()->lockForUpdate()->findOrFail($attraction->getKey());
-            if (isset($data['published_at'])) $data['published_at'] = CarbonImmutable::parse($data['published_at'])->utc();
-            if (isset($data['slug']) && $data['slug'] !== $attraction->slug) {
-                $attraction->slugHistory()->firstOrCreate(['slug' => $attraction->slug]);
-            }
-            $attraction->update($data);
-            return $attraction->refresh();
-        }, 3);
+        if (isset($data['published_at'])) $data['published_at'] = CarbonImmutable::parse($data['published_at'])->utc();
+        return app(SlugReservationService::class)->update('attraction', $attraction, $data);
     }
 
     /** @param array<int, array{attraction_id:int,distance_meters:int}> $items */

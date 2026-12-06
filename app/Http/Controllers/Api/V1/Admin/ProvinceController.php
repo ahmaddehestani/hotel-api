@@ -22,7 +22,7 @@ class ProvinceController extends ApiBaseController
 
     public function store(ProvinceRequest $request): JsonResponse
     {
-        $province = Province::query()->create($request->validated());
+        $province = app(\App\Services\SlugReservationService::class)->create('province', Province::class, $request->validated());
         $province->load('featuredImageMedia');
 
         return $this->successResponse(AdminProvinceResource::make($province), 'Province created successfully.', 201);

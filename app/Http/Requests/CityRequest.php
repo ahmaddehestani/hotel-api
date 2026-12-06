@@ -16,7 +16,7 @@ class CityRequest extends ApiFormRequest
         return [
             'province_id' => [...$this->requiredForCreate(), 'integer', 'exists:provinces,id'],
             'name' => [...$this->requiredForCreate(), 'string', 'max:150'],
-            'slug' => [...$this->requiredForCreate(), 'string', 'max:180', Rule::unique('cities', 'slug')->ignore($this->routeValue('city')), Rule::unique('city_slug_histories', 'slug')],
+            'slug' => [...$this->requiredForCreate(), 'string', 'max:180', Rule::unique('cities', 'slug')->ignore($this->routeValue('city'))],
             'description' => ['sometimes', 'nullable', 'string'],
             'short_description' => ['sometimes', 'nullable', 'string', 'max:500'],
             'is_featured_homepage' => ['sometimes', 'boolean'],

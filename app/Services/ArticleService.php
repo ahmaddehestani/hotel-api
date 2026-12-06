@@ -10,23 +10,12 @@ class ArticleService
 {
     public function create(array $data): Article
     {
-        return Article::query()->create($this->normalizePublicationTime($data));
+        return app(SlugReservationService::class)->create('article', Article::class, $this->normalizePublicationTime($data));
     }
 
     public function update(Article $article, array $data): Article
     {
-        return DB::transaction(function () use ($article, $data): Article {
-            $article = Article::query()->lockForUpdate()->findOrFail($article->getKey());
-            $data = $this->normalizePublicationTime($data);
-
-            if (isset($data['slug']) && $data['slug'] !== $article->slug) {
-                $article->slugHistory()->firstOrCreate(['slug' => $article->slug]);
-            }
-
-            $article->update($data);
-
-            return $article->refresh();
-        }, 3);
+        return app(SlugReservationService::class)->update('article', $article, $this->normalizePublicationTime($data));
     }
 
     public function replaceHotels(Article $article, array $hotelIds): Article

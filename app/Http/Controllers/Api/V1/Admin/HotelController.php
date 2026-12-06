@@ -42,7 +42,7 @@ class HotelController extends ApiBaseController
         unset($data['amenity_ids']);
 
         $hotel = DB::transaction(function () use ($data, $amenityIds): Hotel {
-            $hotel = Hotel::query()->create($data);
+            $hotel = app(\App\Services\SlugReservationService::class)->create('hotel', Hotel::class, $data);
 
             if ($amenityIds !== null) {
                 $hotel->amenities()->sync($amenityIds);

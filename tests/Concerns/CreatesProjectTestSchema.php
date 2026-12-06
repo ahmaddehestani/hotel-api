@@ -497,5 +497,13 @@ trait CreatesProjectTestSchema
                 $table->string('slug', 200)->unique(); $table->timestamps();
             });
         }
+        Schema::create('slug_namespace_locks', function (Blueprint $table): void { $table->string('scope', 32)->primary(); });
+        Schema::create('slug_reservations', function (Blueprint $table): void {
+            $table->id(); $table->string('scope', 32); $table->string('slug', 200); $table->unsignedBigInteger('owner_id');
+            $table->unique(['scope', 'slug']); $table->index(['scope', 'owner_id']);
+        });
+        foreach (['hotel', 'city', 'province', 'article', 'landing', 'attraction'] as $scope) {
+            \Illuminate\Support\Facades\DB::table('slug_namespace_locks')->insert(['scope' => $scope]);
+        }
     }
 }

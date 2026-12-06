@@ -33,7 +33,7 @@ class HotelRequest extends ApiFormRequest
                 Rule::exists('streets', 'id')->where('city_id', $cityId),
             ],
             'name' => [...$this->requiredForCreate(), 'string', 'max:180'],
-            'slug' => [...$this->requiredForCreate(), 'string', 'max:200', Rule::unique('hotels', 'slug')->ignore($this->routeValue('hotel')), Rule::unique('hotel_slug_histories', 'slug')],
+            'slug' => [...$this->requiredForCreate(), 'string', 'max:200', Rule::unique('hotels', 'slug')->ignore($this->routeValue('hotel'))],
             'hotel_type_id' => ['sometimes', 'nullable', 'integer', $hotelTypeRule],
             'full_name' => ['sometimes', 'nullable', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
