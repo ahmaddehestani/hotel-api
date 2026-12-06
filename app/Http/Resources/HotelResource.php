@@ -37,6 +37,7 @@ class HotelResource extends JsonResource
             'amenities' => AmenityResource::collection($this->whenLoaded('amenities')),
             'rooms' => $this->whenLoaded('rooms', fn () => RoomOptionResource::collection($this->rooms->flatMap(fn ($room) => $room->mealPlans->map(fn ($plan) => ['room' => $room, 'meal_plan' => $plan])))),
             'gallery' => GalleryMediaResource::collection($this->whenLoaded('galleryMedia')),
+            'nearby_attractions' => HotelAttractionResource::collection($this->whenLoaded('attractions')),
             'policies' => HotelPolicyResource::collection($this->whenLoaded('policies')),
             'faqs' => PublicFaqResource::collection($this->whenLoaded('faqEntries')),
         ];

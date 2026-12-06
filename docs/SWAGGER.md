@@ -85,3 +85,8 @@ Attributes و schemaهای Landing در `app/OpenApi/LandingOpenApiOperations.ph
 ## Articles و Article Reviews — Phase 12
 
 تعریف schemaها و عملیات Phase 12 در `app/OpenApi/ArticleOpenApiSchemas.php` و `app/OpenApi/ArticleOpenApiOperations.php` است. Routeهای FAQ همان endpointهای قبلی‌اند؛ `scope=article` اکنون در Route، owner whitelist و schema OpenAPI پذیرفته می‌شود. انتظار ایستای جدید Swagger برابر ۱۷۷ route نام‌گذاری‌شده و ۲۶۲ عملیات شامل HEAD و PUT/PATCH است. هیچ‌یک با Route Collection یا تولید runtime در این محیط تأیید نشدند؛ `storage/api-docs/api-docs.json` به‌صورت دستی بازنویسی نشده و ممکن است قدیمی باشد.
+
+
+## جاذبه‌های گردشگری — Phase 13
+
+عملیات و schemaهای جاذبه در `AttractionOpenApiOperations.php` و `AttractionOpenApiSchemas.php` ثبت شده‌اند؛ tagهای `Public / Attractions` و `Admin / Attractions` افزوده شدند. قرارداد مسیرها در `docs/routes/README.md` فهرست شده است. انتظار ایستای افزوده‌شده ۱۹ route نام‌گذاری‌شده و ۲۸ روش OpenAPI (شامل HEAD و PUT/PATCH) است؛ تولید Swagger و تست مطابقت در محیط PHP این فاز اجرا نشده‌اند (`NOT_RUN`) و فایل JSON تولیدی دستی تغییر نکرده است.
