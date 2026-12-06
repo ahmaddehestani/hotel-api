@@ -18,11 +18,11 @@ class Banner extends Model implements HasMedia
 
     public function imageMedia(): MorphOne
     {
-        return $this->media()->one()->where('collection_name', 'banner_image');
+        return $this->media()->one()->where('collection_name', 'banner_image')->orderByDesc('id');
     }
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('banner_image')->singleFile()->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+        $this->addMediaCollection('banner_image')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 }

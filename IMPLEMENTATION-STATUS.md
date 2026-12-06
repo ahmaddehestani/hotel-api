@@ -1,5 +1,10 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
+## Phase 15 — وضعیت شاخه توسعه
+
+- بنر، گروه/آیتم استوری، مسیرهای عمومی و مدیریتی و مدیریت رسانه در شاخه در حال توسعه‌اند؛ صحت اجرای PHP، ویدیو، Migration MySQL و Swagger هنوز تأیید نشده است (NOT_RUN).
+- تکمیل بازبینی امنیت فایل و لینک، تست‌ها و قراردادهای مستندات پیش از PR لازم است. Phase 16 آغاز نشده است.
+
 ## Current Implementation Snapshot — Phase 14 در master
 
 - Metadata و API مدیریتی/عمومی SEO، تاریخچه و رزرو slug، Resolve و داده Schema.org با PR #13 و SHA `9aad91898f8badd80a64512e3ca353270dc34618` در master موجود هستند. انطباق هدف و runtime تا بررسی واقعی PARTIAL / NOT_RUN است؛ Migration روی Production اجرا نشده است.

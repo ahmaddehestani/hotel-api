@@ -505,5 +505,18 @@ trait CreatesProjectTestSchema
         foreach (['hotel', 'city', 'province', 'article', 'landing', 'attraction'] as $scope) {
             \Illuminate\Support\Facades\DB::table('slug_namespace_locks')->insert(['scope' => $scope]);
         }
+        Schema::create('banners', function (Blueprint $table): void {
+            $table->id(); $table->string('title', 200); $table->string('placement', 32); $table->string('link_url', 2048)->nullable();
+            $table->unsignedInteger('sort_order')->default(0); $table->boolean('is_active')->default(true);
+            $table->timestamp('starts_at')->nullable(); $table->timestamp('ends_at')->nullable(); $table->timestamps();
+        });
+        Schema::create('story_groups', function (Blueprint $table): void {
+            $table->id(); $table->string('title', 200); $table->unsignedInteger('sort_order')->default(0);
+            $table->boolean('is_active')->default(true); $table->timestamp('starts_at')->nullable(); $table->timestamp('ends_at')->nullable(); $table->timestamps();
+        });
+        Schema::create('story_items', function (Blueprint $table): void {
+            $table->id(); $table->foreignId('story_group_id')->constrained()->restrictOnDelete(); $table->string('media_type', 16);
+            $table->string('link_url', 2048)->nullable(); $table->unsignedInteger('sort_order')->default(0); $table->unsignedSmallInteger('duration_seconds')->nullable(); $table->timestamps();
+        });
     }
 }

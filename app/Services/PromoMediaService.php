@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\StoryItem;
+use App\Rules\ValidMediaUpload;
+use App\Rules\ValidStoryVideo;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+
+class PromoMediaService
+{
+    public function replace(Model $owner, string $collection, UploadedFile $file): Media
+    {
+        $new = null;
+        $old = collect();
+        try {
+            DB::transaction(function () use ($owner, $collection, $file, &$new, &$old): void {
+                $owner = $owner->newQuery()->lockForUpdate()->findOrFail($owner->getKey());
+                $expected = $owner instanceof StoryItem ? $owner->media_type->value : 'image';
+                $image = $expected === 'image' ? ValidMediaUpload::inspect($file) : null;
+                $valid = $expected === 'image' ? ($image !== null && $image['type'] === 'image') : ValidStoryVideo::inspect($file);
+                if (! $valid) throw ValidationException::withMessages(['file' => 'The uploaded file does not match the permitted media type.']);
+                $extension = $image['extension'] ?? strtolower($file->getClientOriginalExtension());
+                $old = $owner->media()->where('collection_name', $collection)->get();
+                $new = $owner->addMedia($file)->usingFileName(Str::uuid().'.'.$extension)->toMediaCollection($collection, 'public');
+            }, 1);
+        } catch (\Throwable $error) {
+            if ($new) {
+                try { $new->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+            }
+            throw $error;
+        }
+        foreach ($old as $media) {
+            try { $media->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+        }
+        return $new;
+    }
+
+    public function delete(Model $owner, string $collection): void
+    {
+        $old = collect();
+        DB::transaction(function () use ($owner, $collection, &$old): void {
+            $owner = $owner->newQuery()->lockForUpdate()->findOrFail($owner->getKey());
+            $old = $owner->media()->where('collection_name', $collection)->get();
+            if ($old->isNotEmpty()) DB::table('media')->whereIn('id', $old->modelKeys())->delete();
+        }, 1);
+        foreach ($old as $media) {
+            try { $media->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+        }
+    }
+}

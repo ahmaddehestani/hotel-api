@@ -12,10 +12,12 @@ class StoryController extends ApiBaseController
     public function index(): JsonResponse
     {
         $validItems = static function ($query): void {
-            $query->where(function (Builder $q): void {
-                $q->where('media_type', 'image')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']));
-            })->orWhere(function (Builder $q): void {
-                $q->where('media_type', 'video')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['video/mp4', 'video/webm', 'video/ogg']));
+            $query->where(function (Builder $conditions): void {
+                $conditions->where(function (Builder $q): void {
+                    $q->where('media_type', 'image')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']));
+                })->orWhere(function (Builder $q): void {
+                    $q->where('media_type', 'video')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['video/mp4', 'video/webm']));
+                });
             });
         };
         $groups = StoryGroup::query()->withinDisplayWindow()

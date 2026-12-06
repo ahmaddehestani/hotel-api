@@ -23,11 +23,11 @@ class StoryItem extends Model implements HasMedia
 
     public function storyMedia(): MorphOne
     {
-        return $this->media()->one()->where('collection_name', 'story_media');
+        return $this->media()->one()->where('collection_name', 'story_media')->orderByDesc('id');
     }
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('story_media')->singleFile()->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'video/ogg']);
+        $this->addMediaCollection('story_media')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm']);
     }
 }

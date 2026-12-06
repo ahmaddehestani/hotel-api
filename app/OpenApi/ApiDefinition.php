@@ -45,6 +45,8 @@ use OpenApi\Spec as OA;
 #[OA\Tag(name: 'Public / Articles')]
 #[OA\Tag(name: 'Public / Article Reviews')]
 #[OA\Tag(name: 'Public / SEO')]
+#[OA\Tag(name: 'Admin / Promotions')]
+#[OA\Tag(name: 'Public / Promotions')]
 #[OA\Tag(name: 'Admin / SEO')]
 #[OA\Tag(name: 'Admin / Attractions')]
 #[OA\Tag(name: 'Public / Attractions')]

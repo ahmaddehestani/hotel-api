@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 class StoryGroupRequest extends ApiFormRequest
 {
+    use \App\Http\Requests\Concerns\ValidatesDisplayWindow;
+
     public function authorize(): bool { return true; }
 
     public function rules(): array

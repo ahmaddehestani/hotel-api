@@ -155,7 +155,7 @@
 - **وضعیت فعلی سورس:** Model/table/route banner و story در baseline وجود ندارد؛ ویدیوی معرفی هتل قابلیت جداگانه است.
 - **وابستگی‌ها:** Phase 06.2 برای امنیت media و قرارداد media موجود.
 - **معیارهای پذیرش:** زمان نمایش در Backend اعمال شود؛ لینک فقط داخلی معتبر یا HTTP(S)؛ banner ویدیو نباشد؛ story فقط homepage؛ بازه و وضعیت در API مستند و تست شوند.
-- **وضعیت اجرایی:** PENDING.
+- **وضعیت اجرایی:** IN_PROGRESS — پیاده‌سازی روی شاخه `phase/15-banners-stories` در حال تکمیل است؛ runtime و MySQL تأیید نشده‌اند.
 - **ریسک‌ها و موارد نیازمند مجوز:** فرمت/حجم مستقل GIF و ویدیوی story روشن شود؛ سقف media هتل بی‌دلیل تعمیم نیابد؛ schema/Migration نیازمند مجوز است.
 
 ### Phase 16 — Settings, Contact and Article Views

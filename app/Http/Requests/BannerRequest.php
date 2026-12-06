@@ -8,6 +8,8 @@ use Illuminate\Validation\Rule;
 
 class BannerRequest extends ApiFormRequest
 {
+    use \App\Http\Requests\Concerns\ValidatesDisplayWindow;
+
     public function authorize(): bool { return true; }
 
     public function rules(): array

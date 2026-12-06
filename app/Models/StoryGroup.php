@@ -23,11 +23,11 @@ class StoryGroup extends Model implements HasMedia
 
     public function coverMedia(): MorphOne
     {
-        return $this->media()->one()->where('collection_name', 'story_cover');
+        return $this->media()->one()->where('collection_name', 'story_cover')->orderByDesc('id');
     }
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('story_cover')->singleFile()->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+        $this->addMediaCollection('story_cover')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 }
