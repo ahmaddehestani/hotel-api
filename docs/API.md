@@ -1,34 +1,4 @@
-# راهنمای API پروژه
-
-## وضعیت این مستند
-
-این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی و API مدیریت احراز هویت‌شدهٔ شهر، خیابان، امکانات، هتل و بخش‌های وابسته به هتل آماده‌اند.
-
-برای هر route ثبت‌شده یک صفحهٔ Markdown مستقل در [docs/routes/README.md](routes/README.md) وجود دارد. Swagger UI و OpenAPI 3.1 نیز برای مرور قراردادها فراهم شده‌اند؛ روش دسترسی و تولید در [docs/SWAGGER.md](SWAGGER.md) آمده است. Markdown مستقل هر route همچنان مرجع جزئیات endpoint است.
-
-قرارداد مشترک پاسخ و Exceptionهای API، headerها، pagination و schema دقیق Resourceها در [API-CONVENTIONS.md](API-CONVENTIONS.md) آمده است.
-
-## وضعیت پوشش OpenAPI
-
-Source Attributes فعلی ۱۴۵ عملیات HTTP از ۹۸ نام route نسخهٔ v1 را پوشش می‌دهند. ورودی‌های JSON به schema مشخص Form Request وصل شده‌اند؛ عملیات ایجاد و ویرایش schemaهای مجزا دارند. پاسخ هر عملیات نیز envelope نوع‌دار و Resource متناظر، شامل حالت صفحه‌بندی، مجموعه، خروجی خالی، سلامت و ورود را ارجاع می‌دهد. schemaهای دقیق در `app/OpenApi/` و فهرست صفحات Markdown route در [README](routes/README.md) نگهداری می‌شوند.
-
-تست `SwaggerDocumentationTest` تطبیق دوطرفهٔ route/method و OpenAPI، Security، schemaهای ورودی/خروجی و pagination را انجام می‌دهد. چون PHP در محیط Codex در دسترس نبود، این تست و تولید دوبارهٔ سند از این محیط اجرا نشده‌اند؛ ابتدا در ریشهٔ پروژه `php artisan l5-swagger:generate` و سپس `php artisan test --filter=SwaggerDocumentationTest` را اجرا کنید. فایل `storage/api-docs/api-docs.json` تا بازتولید پس از این تغییرات stale است.
-
-## نیازمندی‌ها و راه‌اندازی
-
-- PHP نسخهٔ 8.3 یا بالاتر با افزونه‌های لازم Laravel، از جمله `pdo_mysql`
-- Composer نسخهٔ 2
-- MySQL در دسترس محیط توسعه
-
-از ریشهٔ پروژه (`basicStructure`) وابستگی‌ها را نصب و فایل تنظیمات محلی را از نمونه بسازید:
-
-```sh
-composer install
-cp .env.example .env
-php artisan key:generate
-```
-
-در PowerShell می‌توان به‌جای دستور کپی از `Copy-Item .env.example .env` استفاده کرد. فایل `.env` محلی است و نباید commit یا برای فرانت‌اند ارسال شود.
+Y��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w�Ԍ�b�b�fffb�n0�A$�f�b�f#jcf((���f#b�b�n3b��b�n3f�fb�b�fb�(+b�n3f�b�fb��f#b�b�n3b����������b�b��b�bȁA$�fb�b�f�3fb�b�b�f#b�fn0�b�b�b��fn3�3j�fb����������Ѓb�fb�fb�b0�ɽ�їfb�n0�b�ff#fn3b0�fb�n3b�n3b��b�b�b�b�fn3b��f �fb�fb0�fn3fb��3j�b�b�b�n3b0�fb�băfb�f�f �b�n3b�b�b�b�b��D�b�bāA$�f#b�f#b��b�b�b�fb���D�b�f�fb�fb0�b�fbăf �b�b�b�b�f�fb�b�f�b�b�b�bl�fb�fj��ffb�ff�f �ffb�n3fj��b�băfb�b�fb�n0�b�b�b�n0�b�b�b�ff�fn3�3b�f#b��(+b�b�b�n0�fbāɽ�є�b�b�b��3b�b�f�n3j��b�fb�ffP�5�ɭ��ݸ�fb�b�ff�b�bām���̽ɽ�ѕ̽I5���t�ɽ�ѕ̽I5�����f#b�f#b��b�b�b�b���M݅���ȁU$�f �=���A$�̸ăfn3bȃb�b�b�n0�fb�f#băfb�b�b�b�b�b�fb��fb�b�ff�b�b�f�3b�fb�bl�b�f#bЃb�b�b�b�b�n0�f �b�f#fn3b��b�bām���̽M]H���t�M]H�����b�fb�f�b�b�b���5�ɭ��ݸ�fb�b�ff�fbāɽ�є�ffjfb�f�fb�b�b�b�b�b�n3b�b���������Ѓb�b�b��(+fb�b�b�b�b�b��fb�b�b�j��f�b�b�b��f �ፕ�ѥ��fb�n0�A'b0�������fb�b0�������ѥ���f �͍�����b�fn3f�I�ͽ�ɍ�fb��b�bāmA$�=9Y9Q%=9L���t�A$�=9Y9Q%=9L�����b�fb�f�b�b�b��((���f#b�b�n3b��f�f#b�bЁ=���A$()M��ɍ����ɥ��ѕ̃b�b�b�n0�A��͔����b�b�ff�n�n�n܃b�ffn3b�b��!QQ@�b�bȃn�n�nЃfb�f�ɽ�є�fb�b�ffP��ăfb�b�fb�bl�b�n3f�b�fb�b�bЃfff#bȃb�b��b�b�b�b�n0��չѥ���b�b�n3n3b��fb�b�f�b�b�b���f#b�f#b�n3�3fb�n0�)M=8�b�f�͍�����fb�b�bԁ�ɴ�I��Օ�Ѓf#b�f�b�b�f�3b�fb�bl�b�ffn3b�b��b�n3b�b�b��f �f#n3b�b�n3bЁ͍����fb�n0�fb�b�b��b�b�b�fb���f�b�b�b��fbăb�ffn3b�b��fn3bȁ��ٕ�����ff#b�3b�b�băf �I�ͽ�ɍ��fb�fb�b�b�b0�b�b�ff�b�b�fb��b�fb�f�3b�fb�n3b0�fb�ff#b�fb0�b�b�f#b�n0�b�b�fn3b0�b�fb�fb��f �f#b�f#b��b�b��b�b�b�b�b�fn3�3b�fb���͍����fb�n0�b�fn3f�b�bā�����=��������f �ffb�b�b��b�fb�b�b��5�ɭ��ݸ�ɽ�є�b�bāmI5t�ɽ�ѕ̽I5�����fj�fb�b�b�n0�fn3�3b�f#fb��(+b�b�b���M݅������յ��хѥ��Q��р�b�b�b�n3f�b�f#b�b�fffP�ɽ�є���ѡ���f �=���A'b0�M���ɥ��b0�͍����fb�n0�Gb0�f#b�f#b�n0�b�b�f#b�n0�f �������ѥ���b�b��b�fb�b�f�fn3�3b�fb���jf#f�A!@�b�băfb�n3b܁�����b�băb�b�b�b�b̃fb�f#b�b0�b�n3f�b�b�b��f �b�f#fn3b��b�f#b�b�b�ffP�b�fb��b�bȃb�n3f�fb�n3b܃b�b�b�b��fb�b�f�3b�fb�bl�b�b�b�b�b��b�băb�n3b�ffP�f�b�f#jcf��������ѥͅ���Ե�݅����靕��Ʌѕ��f �b�f�b́�������ѥͅ��ѕ�Ѐ�����ѕ��M݅������յ��хѥ��Q��р�b�b��b�b�b�b��j�fn3b���fb�n3f���ѽɅ����������̽�������̹�ͽ���b�b��b�b�b�b�f#fn3b��f�b̃b�bȃb�n3f�b�b�n3n3b�b�b���х���b�b�b��((���fn3b�b�ffb�n3�3fb��f �b�b�f�3b�fb�b�b�n0((��A!@�fb�b�ffP��̃n3b��b�b�fb�b�băb�b��b�fb�f#ff�3fb�n0�fb�b�f�1�Ʌٕ�b0�b�bȃb�fff�����}���ű�(������͕ȃfb�b�ffP��(��5�ME0�b�băb�b�b�b�b̃fb�n3b܃b�f#b�b�f(+b�bȃb�n3b�ffP�f�b�f#jcf�����ͥ�M��Ս��ɕ���f#b�b�b�b�j�n3�3fb��b�b��fb�b��f �fb�n3f�b�fb�n3fb�b��fb�fn0�b�b��b�bȃfff#ff�b�b�b�b�n3b��()���͠)�����͕ȁ���х��)������ع�ᅵ��������)������ѥͅ�����靕��Ʌє)���(+b�bāA�ݕ�M�����fn3�3b�f#b�f�b�f�3b�b�n0�b�b�b�f#băj�f�n0�b�bȁ����%ѕ�����ع�ᅵ�������ـ�b�[h��춻�q�^t�تفاده کرد. فایل `.env` محلی است و نباید commit یا برای فرانت‌اند ارسال شود.
 
 برای اجرای برنامه در محیط توسعه:
 
@@ -59,23 +29,7 @@ php artisan migrate
 | `streets` | خیابان متعلق به یک شهر؛ هتل می‌تواند خیابان نداشته باشد. کلید خارجی مرکب مانع اتصال هتل به خیابانی از شهر دیگر می‌شود. |
 | `amenity_categories` | دسته‌بندی امکانات با ترتیب نمایش. |
 | `amenities` | امکان متعلق به یک دسته؛ اتصال عمومی/مدیریتی آن در این پروژه برای هتل است. |
-| `hotel_types` | نوع قابل مدیریت هتل؛ غیرفعال‌سازی نوع وابسته مجاز است، حذف نوع متصل به هتل با `409` رد می‌شود. |
-| `hotels` | هتل متعلق به شهر، با نوع اختیاری برای نگاشت داده‌های قدیمی و خیابان اختیاری. `is_hunt` همان گزینهٔ هتل ویژه است. `is_active` و `is_published` باید هر دو true باشند تا عمومی شود. |
-| `rooms` | اتاق متعلق به هتل، دارای ظرفیت نمایشی، تعداد تخت اختیاری، وضعیت/ترتیب و تصویر شاخص؛ جزئیات قرارداد پس از Phase 07 آمده است. |
-| `room_meal_plans` | پلن وعدهٔ غذایی متعلق به اتاق؛ دارای base_price اختیاری نمایشی و first_priced_at دائمی. |
-| `room_daily_prices` | نرخ شبانهٔ یک پلن با original/final price، تاریخ میلادی و قیمت اختیاری نفر اضافه؛ یکتایی پلن/تاریخ. |
-| `hotel_child_age_ranges` | بازه‌های سنی inclusive و بدون هم‌پوشانی در سطح هتل. |
-| `room_daily_child_prices` | مبلغ کودک به‌ازای نرخ و snapshot min/max سن؛ حذف بازهٔ اصلی Snapshot را تغییر نمی‌دهد. |
-| `gallery_categories` | دسته‌بندی مشترک رسانه‌های گالری. |
-| `media` | جدول polymorphic موجود Spatie؛ دسته‌بندی گالری حفظ شده است. مجموعه‌های `featured_image` (استان/شهر/هتل) و `intro_video` (فقط هتل) تک‌فایلی و جدا از گالری هستند. |
-| `hotel_policies` | قانون متعلق به هتل، با ترتیب نمایش. |
-| `hotel_reviews` | نظر مهمان با نام، موبایل الزامی، ایمیل اختیاری، امتیاز ۱ تا ۵، متن، وضعیت canonical سه‌گانه و پاسخ مدیر؛ ستون قدیمی `is_approved` فقط projection سازگاری است. |
-| `review_submission_claims` | HMAC موبایل/محتوا با انقضا برای محدودیت ۲۴ساعته؛ شماره خام در این جدول ذخیره نمی‌شود و حذف نظر claim را حذف نمی‌کند. |
-| `review_submission_rate_limits` | شمارندهٔ HMAC شدهٔ IP در پنجرهٔ ساعتی؛ IP خام ذخیره نمی‌شود و دادهٔ منقضی با Scheduler پاک می‌شود. |
-
-روابط Eloquent متناظر در مدل‌ها تعریف شده‌اند. `Hotel::average_rating` فقط از نظرهای تأییدشده میانگین می‌گیرد؛ اگر نظر تأییدشده‌ای وجود نداشته باشد مقدار آن `null` است و مقدار میانگین تا دو رقم اعشار گرد می‌شود.
-
-Form Requestها داده‌های ایجاد و ویرایش را اعتبارسنجی می‌کنند. ثبت مهمان بدون عضویت در `POST /api/v1/hotels/{hotel:slug}/reviews` در وضعیت pending ذخیره می‌شود؛ متن plain text است و newline/emoji حفظ می‌شود. هر IP حداکثر سه ارسال معتبر در ساعت دارد و برای هر هتل/موبایل claim اتمیک ۲۴ساعته ثبت می‌شود. فقط وضعیت approved عمومی است. موبایل و ایمیل فقط در Resource مدیریتی دیده می‌شوند.
+| `hotel_types` | نوع قابل مدیریت هتل؛ غیرفعال‌سازی نوع وابسته مجاز است، حذY��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��f�ff#b�fb�b�f�b�f�fb�f�b�b�����倃b�b��fn3�3b�f#b����)�����ѕ�̀���fb�f�fb�b�ff�b�f�b�fb�b0�b�b��ff#b�b�b�b�n3b�b�n0�b�b�b�n0�fj�b�b�b��b�b�b�f�3fb�n0�fb�n3fn0�f �b�n3b�b�b�f�b�b�b�n3b�b�n0�����}�չр�ffb�f�j�b�n3fffP�fb�f�f#n3jcf�b�b�b������}��ѥٕ��f ����}�Չ��͡����b�b�n3b��fbăb�f ���Ք�b�b�b�fb��b�b��b�ff#fn0�b�f#b����)���ɽ��̀���b�b�b�f�fb�b�ff�b�f�fb�fb0�b�b�b�b�n0�b�b�fn3b��ffb�n3b�n3b0�b�b�b�b�b��b�b�b��b�b�b�n3b�b�n3b0�f#b�b�n3b��b�b�b�n3b��f �b�b�f#n3băb�b�b�b�bl�b�b�b�n3b�b��fb�b�b�b�b�b��f�b̃b�bȁA��͔��܃b�fb�f�b�b�b����)���ɽ��}����}����̀���f�ff�f#b�b�ffP�b�b�b�n3n0�fb�b�ff�b�f�b�b�b�fbl�b�b�b�b�n0���͕}�ɥ���b�b�b�n3b�b�n0�ffb�n3b�n0�f ������}�ɥ���}�Ѓb�b�b�fn0���)���ɽ��}�����}�ɥ��̀���fb�b��b�b�b�fffP�n3j��f�ff�b�b���ɥ�������������ɥ��b0�b�b�b�n3b��fn3fb�b�n0�f �fn3fb��b�b�b�n3b�b�n0�ffbăb�b�b�ffbl�n3j�b�b�n3n0�f�ff�b�b�b�n3b����)�����ѕ�}�����}���}Ʌ���̀���b�b�b�f�3fb�n0�b�fn0������ͥٔ�f �b�b�f#f�ff�3f�f#b�b�fn0�b�băb�b�b��fb�f���)���ɽ��}�����}�����}�ɥ��̀���fb�fb�j�f#b�j��b�f�3b�b�b�n0�fb�b��f �͹��͡�Ё��������b�fbl�b�b�f�b�b�b�ffP�b�b�fn0�M���͡�Ѓb�b��b�b�n3n3băffn3�3b�fb����)����������}��ѕ��ɥ�̀���b�b�b�f�3b�fb�n0�fb�b�b�j��b�b�b�ff�3fb�n0�j�b�fb�n0���)������������b�b�f#f����嵽������ff#b�f#b��M��ѥ�bl�b�b�b�f�3b�fb�n0�j�b�fb�n0�b�fb��b�b�f�b�b�b���fb�ff#b�f�3fb�n0�������ɕ�}��������b�b�b�b�f�b�fbĿfb�f��f �����ɽ}٥������ffb܃fb�f��b�j��3fb�n3fn0�f �b�b�b��b�bȃj�b�fb�n0�fb�b�fb����)�����ѕ�}�������̀���fb�ff#f�fb�b�ff�b�f�fb�fb0�b�b��b�b�b�n3b��ffb�n3bи��)�����ѕ�}ɕ٥��̀���fb�băfffb�f�b�b��fb�fb0�ff#b�b�n3f�b�fb�b�fn3b0�b�n3fn3f�b�b�b�n3b�b�n3b0�b�fb�n3b�bȃnăb�b��n�b0�fb�fb0�f#b�b�n3b������������b�f�3j�b�ff�f �f�b�b�b��fb�n3b�bl�b�b�f#f�fb�n3fn0����}���ɽٕ���ffb܁�ɽ���ѥ���b�b�b�j�b�b�n0�b�b�b����)���ɕ٥��}�Չ���ͥ��}�����̀���!5�ff#b�b�n3f�fb�b�f#b��b�b��b�ffb�b��b�b�b�n0�fb�b�f#b�n3b��n�n�b�b�b�b�fbl�b�fb�b�f�b�b�f�b�băb�n3f�b�b�f#f�b�b�n3b�f�ffn3�3b�f#b��f �b�b�f�fb�bā������b�b��b�b�f�ffn3�3j�fb����)���ɕ٥��}�Չ���ͥ��}Ʌѕ}�����̀���b�fb�b�fb�ffP�!5�b�b�ffP�%@�b�băf�fb�b�ffP�b�b�b�b�n3bl�%@�b�b�f�b�b�n3b�f�ffn3�3b�f#b��f �b�b�b�ffP�fffb�n0�b�b��M����ձ�ȃf�b�j��fn3�3b�f#b����(+b�f#b�b�b܁���Օ�Ѓfb�fb�b�băb�băfb�f�3fb��b�b�b�n3f�b�b�f�3b�fb����!�ѕ���ٕɅ��}Ʌѥ����ffb܃b�bȃfb�b�fb�n0�b�b�n3n3b�b�b�f�fn3b�fj�n3f�fn3�3j�n3b�b�bl�b�j�băfb�băb�b�n3n3b�b�b�f�3b�n0�f#b�f#b��fb�b�b�b�f�b�b�b�b��ffb�b�băb�f���ձ���b�b�b��f �ffb�b�băfn3b�fj�n3f�b�b��b�f �b�ff�b�b�b�b�băj�b�b��fn3�3b�f#b��()�ɴ�I��Օ��fb��b�b�b�f�3fb�n0�b�n3b�b�b��f �f#n3b�b�n3bЃb�b��b�b�b�b�b�b�b�fb�n0�fn3�3j�ffb���b�b�b��fffb�f�b�b�f#f�b�b�f#n3b��b�bā�A=MP�������Ľ��ѕ�̽���ѕ��ͱ՝��ɕ٥��̀�b�băf#b�b�n3b����������b�b�n3b�f�fn3�3b�f#b�bl�fb�f��[h��춻�q�^tain text است و newline/emoji حفظ می‌شود. هر IP حداکثر سه ارسال معتبر در ساعت دارد و برای هر هتل/موبایل claim اتمیک ۲۴ساعته ثبت می‌شود. فقط وضعیت approved عمومی است. موبایل و ایمیل فقط در Resource مدیریتی دیده می‌شوند.
 
 ## آدرس پایه و اتصال فرانت‌اند
 
@@ -106,44 +60,7 @@ Authorization: Bearer <token>
 Accept: application/json
 ```
 
-`POST /api/v1/admin/auth/logout` توکن جاری را باطل می‌کند و `GET /api/v1/admin/auth/me` اطلاعات پایهٔ کاربر جاری را می‌دهد. Login عمومی و rate-limited است؛ logout/me و APIهای مدیریت با `auth:sanctum` و نقش `admin` محافظت شده‌اند. درخواست محافظت‌شدهٔ بدون احراز هویت `401` و کاربر احرازشدهٔ بدون نقش مدیر `403` می‌گیرد.
-
-نشست‌های Sanctum متعلق به مدیر جاری از `GET /api/v1/admin/auth/sessions` دریافت می‌شوند؛ `DELETE /api/v1/admin/auth/sessions/{session}` فقط همان توکن متعلق به کاربر جاری را باطل می‌کند و `POST /api/v1/admin/auth/logout-all` همهٔ توکن‌های او، از جمله توکن درخواست جاری، را باطل می‌کند. پاسخ فهرست نشست صفحه‌بندی‌شده است و توکن خام یا hash برنمی‌گرداند.
-
-مدیریت کاربران فقط برای نقش فعلی `admin` در دسترس است: `GET /api/v1/admin/users` با `q` اختیاری برای جست‌وجوی نام/ایمیل و `page`/`per_page`، `GET /api/v1/admin/users/{user}`، `POST /api/v1/admin/users` و `PATCH /api/v1/admin/users/{user}`. ایجاد کاربر نام، ایمیل یکتا، گذرواژهٔ حداقل ۱۲ نویسه و تأیید آن می‌خواهد. ویرایش فقط نام و ایمیل را می‌پذیرد. انتساب role/permission از این API ممنوع است و کاربر ساخته‌شده خودکار مدیر نمی‌شود. تغییر گذرواژه توسط مدیر، حذف کاربر و فعال/غیرفعال‌سازی به تأیید سیاست مالک نیاز دارند و فعلاً route ندارند.
-
-تنظیم فعلی Sanctum برای انقضای خودکار توکن مقداری تعیین نکرده است؛ تا زمان تعیین سیاست عمر توکن، آن را فقط در محیط امن نگه دارید و برای خروج، endpoint خروج را فراخوانی کنید.
-
-نمونهٔ بدنهٔ ورود:
-
-```json
-{
-  "email": "admin@example.test",
-  "password": "<گذرواژهٔ مدیر>",
-  "device_name": "hotel-dashboard"
-}
-```
-
-نمونهٔ پاسخ ورود (توکن نمونه نیست و در این مستند درج نشده است):
-
-```json
-{
-  "data": {
-    "token": "<توکن فقط در پاسخ واقعی ورود>",
-    "token_type": "Bearer",
-    "user": {
-      "id": 1,
-      "name": "مدیر",
-      "email": "admin@example.test"
-    }
-  },
-  "message": "Login successful."
-}
-```
-
-## API مدیریت آماده
-
-همهٔ فهرست‌های مدیریت صفحه‌بندی‌شده‌اند و از `page` و `per_page` (پیش‌فرض ۲۰، حداکثر ۱۰۰) استفاده می‌کنند. عملیات ایجاد/ویرایش از Form Requestهای مدل‌ها اعتبارسنجی می‌شوند. برای update هر دو روش `PUT` و `PATCH` در دسترس‌اند.
+`POST /api/v1/admin/auth/logout` توکن جاری را باطل می‌کند و `GY��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��P�������Ľ��������Ѡ�����b�b�fb�b�b�b��f�b�n3ffP�j�b�b�b�băb�b�b�n0�b�b��fn3�3b�fb���1�����b�ff#fn0�f �Ʌє�����ѕ��b�b�b�bl������н���f �A'fb�n0�fb�n3b�n3b��b�b�����Ѡ�ͅ���յ��f �ffbЁ��������fb�b�fb�b��b�b�f�3b�fb���b�b�b�f#b�b�b��fb�b�fb�b��3b�b�ffP�b�b�f#f�b�b�b�b�bȃff#n3b�����ŀ�f �j�b�b�b�băb�b�b�b�b�b�b�ffP�b�b�f#f�ffbЃfb�n3bā���̀�fn3�3j�n3b�b��(+fb�b�b��3fb�n0�M����մ�fb�b�ff�b�f�fb�n3băb�b�b�n0�b�bȁ�P�������Ľ��������Ѡ�͕�ͥ��̀�b�b�n3b�fb��fn3�3b�f#fb�bl��1Q�������Ľ��������Ѡ�͕�ͥ��̽�͕�ͥ�����ffb܃ffb�f�b�f#j�f�fb�b�ff�b�f�j�b�b�b�băb�b�b�n0�b�b��b�b�b�f�fn3�3j�fb��f ��A=MP�������Ľ��������Ѡ������е�����ffffP�b�f#j�f�3fb�n0�b�f#b0�b�bȃb�fff�b�f#j�f�b�b�b�f#b�b�b��b�b�b�n3b0�b�b��b�b�b�f�fn3�3j�fb���f�b�b�b��ffb�b�b��fb�b�b��b�fb�f�3b�fb�n3�3b�b�f�b�b�b��f �b�f#j�f�b�b�f�n3b����͠�b�b�ffn3�3j�b�b�b�fb��(+fb�n3b�n3b��j�b�b�b�b�b�f�ffb܃b�b�b�n0�ffbЃfb�fn0���������b�băb�b�b�b�b̃b�b�b�聁P�������Ľ�������͕�̀�b�b���ŀ�b�b�b�n3b�b�n0�b�b�b�n0�b�b�b��3f#b�f#n0�fb�f�b�n3fn3f�f ������������}�����b0��P�������Ľ�������͕�̽��͕���b0��A=MP�������Ľ�������͕�̀�f ��AQ �������Ľ�������͕�̽��͕�����b�n3b�b�b��j�b�b�b�băfb�fb0�b�n3fn3f�n3j�b�b�b0�j�b�b�f#b�jcffP�b�b�b�ff�n�nȃff#n3b�f�f �b�b�n3n3b��b�f�fn3�3b�f#b�fb���f#n3b�b�n3bЃffb܃fb�f�f �b�n3fn3f�b�b��fn3�3f�b�n3b�b���b�fb�b�b�b��ɽ�����ɵ��ͥ���b�bȃb�n3f�A$�ffff#b�b�b�b��f �j�b�b�b�băb�b�b�b�f�3b�b�f�b�f#b�j�b�băfb�n3băffn3�3b�f#b���b�b�n3n3băj�b�b�f#b�jcf�b�f#b�b܃fb�n3b�b0�b�b�f�j�b�b�b�băf �fb�b�f�b�n3b�fb�b�f�3b�b�b�n0�b�f�b�b�n3n3b��b�n3b�b�b��fb�fj��fn3b�bȃb�b�b�fb��f �fb�fb�f,�ɽ�є�fb�b�b�fb��(+b�fb�n3f�fb�fn0�M����մ�b�b�b�n0�b�ffb�b�n0�b�f#b�j�b�băb�f#j�f�ffb�b�b�n0�b�b�n3n3f�fj�b�b�f�b�b�b�bl�b�b��b�fb�f�b�b�n3n3f�b�n3b�b�b��b�fbăb�f#j�fb0�b�f�b�b��ffb܃b�băfb�n3b܃b�ff�fj�f�b�b�b�n3b��f �b�b�b�n0�b�b�f#b�b0��������Ѓb�b�f#b��b�b��fb�b�b�f#b�fn0�j�fn3b��(+fff#fffP�b�b�fffP�f#b�f#b��()����ͽ�)�(���������耉������ᅵ����ѕ�Ј�(�������ݽɐ�耈�j�b�b�f#b�jcffP�fb�n3b����(�����٥��}�����耉��ѕ����͡���ɐ�)�)���(+fff#fffP�f�b�b�b��f#b�f#b���b�f#j�f�fff#ff�fn3b�b��f �b�băb�n3f�fb�b�fb��b�b�b��fb�b�f�b�b�b���()����ͽ�)�(�����ф���(�����ѽ����耈�b�f#j�f�ffb܃b�băf�b�b�b��f#b�fb�n0�f#b�f#b����(�����ѽ���}�����耉	��ɕȈ�(������͕Ȉ��(�����������İ(������������耋fb�n3bĈ�(�������������耉������ᅵ����ѕ�Ј(�����(����(������ͅ���耉1������Ս���͙հ��)�)���((���A$�fb�n3b�n3b��b�fb�b�f(+ffffP�ffb�b�b��3fb�n0�fb�n3b�n3b��b�fb�f�3b�fb�n3�3b�b�f�3b�fb��f �b�bȁ�������f �����}�������f�n3bӊ3fb�b؃n�n�b0�b�b�b�j�b�băn�n�n���b�b�b�fb�b�f�fn3�3j�ffb���b�ffn3b�b��b�n3b�b�b��f#n3b�b�n3bЃb�bȁ�ɴ�I��Օ��fb�n0�fb�f�3fb��b�b�b�b�b�b�b�fb�n0�fn3�3b�f#fb���b�b�b�n0�����є�fbăb�f �b�f#bЁ�AUQ��f ��AQ!��b�băb�[h��춻�q�^t�ترس‌اند.
 
 | منبع | فهرست و فیلترها | عملیات مدیریتی | ورودی ایجاد/ویرایش |
 |---|---|---|---|
@@ -183,23 +100,7 @@ Content-Type: application/json
 
 تمام مسیرهای این بخش زیر `/api/v1/admin/hotels/{hotel}` هستند و `auth:sanctum` به‌همراه نقش `admin` لازم دارند. شناسهٔ هتل، اتاق و منبع فرزند در URL بررسی و به والد محدود می‌شود؛ دسترسی به اتاق، پلن، قانون، نظر یا رسانهٔ متعلق به هتل دیگر با `404` رد می‌شود. صفحه‌ها `page` و `per_page` دارند؛ پیش‌فرض معمولاً ۲۰ و سقف ۱۰۰ است (قوانین حداکثر ۵۰، رسانه حداکثر ۳۰).
 
-| بخش | routeهای آماده | ورودی اصلی |
-|---|---|---|
-| اتاق | `GET/POST /rooms`، `GET/PUT/PATCH/DELETE /rooms/{room}` | ایجاد: `name`, `description`, `base_capacity`, `extra_capacity`, اختیاری `bed_count`, `is_active`, `sort_order` و حداقل یک `meal_plans[]` |
-| پلن وعدهٔ اتاق | `GET/POST /rooms/{room}/meal-plans`، `GET/PUT/PATCH/DELETE /rooms/{room}/meal-plans/{mealPlan}` | `meal_plan_type` از Enum ثابت، `is_active`, `sort_order`؛ نام/توضیح آزاد ندارد |
-| انواع پلن وعده | `GET /api/v1/admin/meal-plan-types` | مقادیر ثابت PHP Enum و بدون CRUD |
-| جزئیات عمومی اتاق | `GET /api/v1/rooms/{room}` | اتاق فعال در هتل منتشرشده با پلن فعال؛ در غیر این صورت 404 |
-| تصویر شاخص اتاق | `POST/DELETE /hotels/{hotel}/rooms/{room}/featured-image` | آپلود `multipart/form-data` با `file`؛ JPG/PNG/WebP حداکثر ۴ MiB |
-| امکانات هتل | `POST/DELETE /amenities/{amenity}` | شناسهٔ امکان در مسیر |
-| قوانین | `GET/POST /policies`، `GET/PUT/PATCH/DELETE /policies/{policy}` | `title`, `body`, `sort_order` |
-| دسته‌بندی گالری | `GET/POST /gallery/categories`، `GET/PUT/PATCH/DELETE /gallery/categories/{category}` | `name`, `slug`, `sort_order` |
-| رسانهٔ هتل | `GET/POST /gallery/media`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | `file`, `gallery_category_id`; ترتیب با `id`, `sort_order` |
-| نظرهای هتل | `GET /reviews`, `POST /reviews`, `PATCH /reviews/{review}` | فهرست با `status`, `rating`, `date_from`, `date_to`, `q`, `mobile`, `page`, `per_page`; ویرایش `author_name`, `rating`, `body`, `status`, `manager_reply` |
-| مدیریت سراسری نظر | `GET /hotel-reviews`, `GET /hotel-reviews/{review}`, `PATCH /hotel-reviews/{review}`, `DELETE /hotel-reviews/{review}` | فهرست با فیلترهای هتل/وضعیت/امتیاز/تاریخ/جست‌وجو؛ تماس فقط مدیریتی؛ حذف نظر، claim ضدتکرار را نگه می‌دارد. |
-
-ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. وضعیت نظرها `pending`, `approved`, `rejected` است؛ `status` منبع اصلی است و flag قدیمی فقط برای سازگاری نگه داشته می‌شود. پاسخ plain text با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز یا هنگام حذف پاسخ پاک می‌شود. فهرست عمومی فقط نظرهای approved را با ترتیب پایدار می‌دهد؛ فیلتر rating و sort امتیاز نیز موجود است.
-
-دسته‌بندی گالری در schema فعلی سراسری است (به هتل وابسته نیست)؛ routeهای مدیریت آن برای دسترسی از مسیر هتل قرار دارند، ولی ساخت/ویرایش دسته روی همین فهرست مشترک اعمال می‌شود. رسانه از رابطهٔ polymorphic هتل به جدول `media` وصل و به یک دستهٔ گالری تخصیص داده می‌شود. دسته‌بندی با `gallery_category_id` انجام می‌شود. حذف دسته، مطابق کلید خارجی فعلی، رسانه‌های آن را بدون دسته باقی می‌گذارد.
+| بخش | routeهای آماده | Y��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��f#b�f#b�n0�b�b�fn0��)𴴵𴴵𴴵�)��b�b�b�f����P�A=MP��ɽ��̓b0��P�AUP�AQ �1Q��ɽ��̽�ɽ�������b�n3b�b�b�聁����������͍ɥ�ѥ��������͕}�������倰�����Ʌ}�������倰�b�b�b�n3b�b�n0�����}��չр�����}��ѥٕ����ͽ��}�ɑ�ɀ�f �b�b�b�ff�n3j�������}�����mu���)��f�ff�f#b�b�ffP�b�b�b�f����P�A=MP��ɽ��̽�ɽ�������������̓b0��P�AUP�AQ �1Q��ɽ��̽�ɽ�������������̽�����A�������������}����}������b�bȁ�մ�b�b�b�b�b0����}��ѥٕ����ͽ��}�ɑ�Ƀbl�fb�f�b�f#b�n3b��b�b�b�b��fb�b�b�b���)��b�ff#b�b�f�ff�f#b�b�f����P�������Ľ��������������������̀���ffb�b�n3băb�b�b�b��A!@��մ�f �b�b�f#f�IU��)��b�b�b�n3b�b��b�ff#fn0�b�b�b�f����P�������Ľɽ��̽�ɽ�������b�b�b�f�fb�b�f�b�băfb�f�ffb�b�b�b�b�f�b�b��f�ff�fb�b�fbl�b�băb�n3băb�n3f�b�f#b�b����Ё�)��b�b�f#n3băb�b�b�bԃb�b�b�f����A=MP�1Q����ѕ�̽���ѕ���ɽ��̽�ɽ���������ɕ�����������b�f�ff#b����ձѥ���н��ɴ���х��b�b��������bl�)A�A9�]��@�b�b�b�j�b�bănЁ5���)��b�fj�b�fb�b��fb�f����A=MP�1Q�������ѥ�̽텵����������b�fb�b�ffP�b�fj�b�f�b�băfb�n3bā�)��ff#b�fn3f����P�A=MP���������̓b0��P�AUP�AQ �1Q���������̽�������������ѥѱ��������倰��ͽ��}�ɑ�ɀ��)��b�b�b�f�3b�fb�n0�j�b�fb�n0����P�A=MP��������位�ѕ��ɥ�̓b0��P�AUP�AQ �1Q��������位�ѕ��ɥ�̽퍅ѕ������������������ͱ՝����ͽ��}�ɑ�ɀ��)��b�b�b�fffP�fb�f����P�A=MP��������併��������AUP��������併������ɑ�ɀ���1Q��������併��������������������������������}��ѕ����}����b�b�b�n3b��b�b���������ͽ��}�ɑ�ɀ��)��fb�b�fb�n0�fb�f����P��ɕ٥��̀���A=MP��ɕ٥��̀���AQ ��ɕ٥��̽�ɕ٥�������ffb�b�b��b�b����х��̀���Ʌѥ��������ѕ}�ɽ�������ѕ}ѽ����ŀ������������������������}������f#n3b�b�n3bЁ���ѡ��}��������Ʌѥ���������倰���х��̀����������}ɕ��倁�)��fb�n3b�n3b��b�b�b�b�b�n0�fb�bā���P����ѕ��ɕ٥��̀���P����ѕ��ɕ٥��̽�ɕ٥�������AQ ����ѕ��ɕ٥��̽�ɕ٥�������1Q����ѕ��ɕ٥��̽�ɕ٥�������ffb�b�b��b�b��fn3fb�b�fb�n0�fb�f�f#b�b�n3b��b�fb�n3b�bȿb�b�b�n3b��b�b�b��3f#b�f#bl�b�fb�b̃ffb܃fb�n3b�n3b�n3bl�b�b�f�fb�b�b0�������b�b�b�j�b�b�băb�b��fj�f�fn3�3b�b�b�b����(+b�b�b�n3b��ff#b�fn3f�b�b���ͽ��}�ɑ�ɀ�b�fb�n3f�f �ffb�b�b��b�băb�b�b�b̃b�f�fb�b�b��fn3�3b�f#b���f#b�b�n3b��fb�b�fb�����������������ɽٕ�����ɕ���ѕ���b�b�b�bl���х��̀�ffb�b�b�b�fn0�b�b�b��f ������fb�n3fn0�ffb܃b�b�b�n0�b�b�b�j�b�b�n0�fj�f�b�b�b�b�f�fn3�3b�f#b���f�b�b�b��������ѕ�Ѓb�b����������}ɕ��倃b�b�b��fn3�3b�f#b��f ���������}ɕ�����}�р�b�f#b�j�b�băb�f�3b�f#bȃn3b��ffj�b�f�b�b�f�f�b�b�b��f�b�j��fn3�3b�f#b���ffb�b�b��b�ff#fn0�ffb܃fb�b�fb�n0����ɽٕ��b�b��b�b��b�b�b�n3b��f�b�n3b�b�băfn3�3b�fb�bl�fn3fb�bāɅѥ���f �ͽ�Ѓb�fb�n3b�bȃfn3bȃff#b�f#b��b�b�b��(+b�b�b�f�3b�fb�n0�j�b�fb�n0�b�bā͍�����fb�fn0�b�b�b�b�b�n0�b�b�b���b�f�fb�f�f#b�b�b�b�f�fn3b�b��bl�ɽ�їfb�n0�fb�n3b�n3b��b�f�b�b�b�n0�b�b�b�b�b�n0�b�bȃfb�n3băfb�f�fb�b�băb�b�b�fb�b0�f#fn0�b�b�b�b��f#n3b�b�n3bЃb�b�b�f�c[h��춻�q�^uوی همین فهرست مشترک اعمال می‌شود. رسانه از رابطهٔ polymorphic هتل به جدول `media` وصل و به یک دستهٔ گالری تخصیص داده می‌شود. دسته‌بندی با `gallery_category_id` انجام می‌شود. حذف دسته، مطابق کلید خارجی فعلی، رسانه‌های آن را بدون دسته باقی می‌گذارد.
 
 بارگذاری با `multipart/form-data` و disk موجود `public` در Media Library انجام می‌شود. نوع فایل با `fileinfo` از بایت‌های آپلودشده تشخیص داده می‌شود؛ تصویر decode می‌شود و ساختار container/track ویدیویی بررسی می‌شود. `Content-Type` کلاینت نادیده گرفته می‌شود، و پسوند اصلی باید با نوع واقعی سازگار باشد. پسوند ناسازگار، تصویر خراب/خالی، فایل فاقد ساختار رسانهٔ مجاز، فرمت غیرمجاز، فایل اجرایی و OGG صوتی رد می‌شوند. فایل نامعتبر پیش از ذخیره‌سازی در Media Library رد می‌شود. ویدیو در این پیاده‌سازی با decoder کامل رمزگشایی نمی‌شود؛ سناریوهای fixture واقعی ویدیویی در محیط حاضر قابل اجرا نبودند و پیش از بهره‌برداری باید با نمونه‌های واقعی راستی‌آزمایی شوند. نام ذخیره‌شده UUID تصادفی با پسوند canonical دارد؛ مسیر را Media Library می‌سازد.
 
@@ -214,76 +115,7 @@ Content-Type: application/json
 
 OGG صوتی (از جمله Vorbis/Opus بدون Theora) پذیرفته نمی‌شود. سقف‌ها بر حسب بایت و inclusive هستند: فایل دقیقاً در سقف قبول می‌شود و یک بایت بیشتر رد خواهد شد. پردازشگر PHP وب و reverse proxy باید برای دریافت فایل ۲۰ MiB به‌علاوهٔ سربار multipart تنظیم شده باشند؛ محدودیت زیرساخت ممکن است پیش از API با `413` پاسخ دهد.
 
-نمونهٔ درخواست (مسیر مدیریتی نیازمند Bearer token با نقش `admin` است):
-
-```sh
-curl -X POST 'https://api.example.test/api/v1/admin/hotels/12/gallery/media' \
-  -H 'Authorization: Bearer <token>' \
-  -H 'Accept: application/json' \
-  -F 'gallery_category_id=3' \
-  -F 'file=@hotel.webp;type=image/webp'
-```
-
-پاسخ موفق `201 Created` از قالب فعلی `{ "data": { "id", "name", "mime_type", "url", "category" }, "message" }` پیروی می‌کند. فایل خراب، نوع/پسوند ناسازگار، فرمت غیرمجاز و عبور از سقف با `422 Unprocessable Entity` و خطای فیلد `file` رد می‌شوند؛ نمونه:
-
-```json
-{
-  "message": "The given data was invalid.",
-  "errors": {
-    "file": ["فایل باید رسانهٔ معتبر و مجاز با پسوند سازگار باشد و از سقف حجم همان نوع بیشتر نباشد."]
-  }
-}
-```
-
-وضعیت‌های مهم: `201` بارگذاری موفق، `401` بدون احراز هویت، `403` کاربر بدون نقش admin، `404` هتل ناموجود، `422` فایل/دستهٔ نامعتبر؛ `413` ممکن است از محدودیت وب‌سرور/PHP پیش از رسیدن درخواست به Laravel برگردد. برای URL عمومی فایل‌ها، لینک storage را در محیط اجرا با `php artisan storage:link` ایجاد کنید. حذف رسانه فایل و رکورد مربوط را از طریق Media Library حذف می‌کند.
-
-نمونهٔ بارگذاری:
-
-```http
-POST /api/v1/admin/hotels/12/gallery/media
-Authorization: Bearer <token>
-Accept: application/json
-Content-Type: multipart/form-data
-```
-
-فیلدهای فرم: `file` (فایل تصویر/ویدیو) و `gallery_category_id` (شناسهٔ دسته‌بندی).
-
-نمونهٔ ترتیب‌دهی:
-
-```json
-{
-  "media": [
-    {"id": 41, "sort_order": 0},
-    {"id": 45, "sort_order": 1}
-  ]
-}
-```
-
-نمونهٔ پاسخ موفق برای عملیات تغییر:
-
-```json
-{
-  "data": {
-    "id": 7,
-    "name": "اتاق دو تخته",
-    "description": null,
-    "base_capacity": 2,
-    "extra_capacity": 1,
-    "meal_plans": [
-      {"id": 9, "meal_plan_type": "breakfast", "meal_plan_label": "صبحانه", "is_active": true, "sort_order": 0}
-    ]
-  },
-  "message": "Room updated successfully."
-}
-```
-
-## API عمومی آماده
-
-همهٔ فهرست‌ها صفحه‌بندی Laravel دارند: `page` شمارهٔ صفحه و `per_page` تعداد نتایج (پیش‌فرض ۲۰، بازهٔ مجاز ۱ تا ۱۰۰) است. جست‌وجوی `q` فقط در همان بخش اجرا می‌شود؛ جست‌وجوی هتل فقط در `name` و `description` است.
-
-| روش و مسیر | پارامترها | توضیح |
-|---|---|---|
-| `GET /api/v1/hotels` | `q`, `city_id`, `hotel_type_id`, `star_rating`, `is_hunt`, `meal_plan`, `min_price`, `max_price`, `check_in`, `check_out`, `sort_by`, `page`, `per_page` | قیمت پایه یا میانگین یک پلن کامل؛ فیلتر وعده/قیمت روی یک پلن واحد و null در مرتب‌سازی همیشه انتهاست. |
+نمونهٔ درخواست (مس�Y��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��3băfb�n3b�n3b�n0�fn3b�b�ffb��	��ɕȁѽ����b�b��ffbЁ��������b�b�b���()���͠)��ɰ��`�A=MP�������輽�����ᅵ����ѕ�н�����Ľ��������ѕ�̼�Ƚ������併������p(��� ���ѡ�ɥ�ѥ���	��ɕȀ�ѽ������p(��� �������聅������ѥ����ͽ���p(������������}��ѕ����}���̜�p(������������ѕ��ݕ��������������ݕ���)���(+f�b�b�b��ff#ff����āɕ�ѕ���b�bȃfb�fb��fb�fn0��쀉��ф��쀉������������������}���������ɰ������ѕ���䈁�������ͅ�������f�n3b�f#n0�fn3�3j�fb���fb�n3f�b�b�b�b�b0�ff#b�f�b�f#fb��fb�b�b�b�j�b�b�b0�fb�fb��b�n3b�fb�b�bȃf �b�b�f#băb�bȃb�ff�b�b�����ȁU��ɽ���ͅ�����ѥ�倃f �b�b�b�n0�fn3fb���������b�b��fn3�3b�f#fb�bl�fff#ff�()����ͽ�)�(������ͅ���耉Q�����ٕ����ф�݅́��م������(�����ɽ�̈��(�����������l�fb�n3f�b�b�n3b��b�b�b�fffP�fb�b�b�băf �fb�b�bȃb�b��f�b�f#fb��b�b�b�j�b�băb�b�b�b��f �b�bȃb�ff�b�b�f�ffb�f�ff#b�b�n3b�b�băfb�b�b�b���t(���)�)���(+f#b�b�n3b��3fb�n0�fff聀��ŀ�b�b�b�j�b�b�b�n0�ff#ffb0����ŀ�b�b�f#f�b�b�b�b�bȃff#n3b�b0����̀�j�b�b�b�băb�b�f#f�ffbЁ�����b0����р�fb�f�fb�ff#b�f#b�b0����ɀ�fb�n3f�b�b�b�ffP�fb�fb�b�b�b�bl����̀�ffj�f�b�b�b��b�bȃfb�b�f#b�n3b��f#b��3b�b�f#bĽA!@�f�n3bЃb�bȃb�b�n3b�f�b�b�b�f#b�b�b��b�f�1�Ʌٕ��b�b�j�b�b�b���b�b�b�n0�UI0�b�ff#fn0�fb�n3f�3fb�b0�fn3fj���ѽɅ���b�b��b�băfb�n3b܃b�b�b�b��b�b���������ѥͅ���ѽɅ��鱥����b�n3b�b�b��j�fn3b���b�b�f�b�b�b�ff�fb�n3f�f �b�j�f#b�b��fb�b�f#b܃b�b��b�bȃb�b�n3f�5�����1��Ʌ��b�b�f�fn3�3j�fb��(+fff#fffP�b�b�b�j�b�b�b�n0�()�������)A=MP�������Ľ��������ѕ�̼�Ƚ������併����)�ѡ�ɥ�ѥ���	��ɕȀ�ѽ����)�����聅������ѥ����ͽ�)��ѕ�еQ���聵ձѥ���н��ɴ���ф)���(+fn3fb�fb�n0�fb�f聁�������fb�n3f�b�b�f#n3bĿf#n3b�n3f ��f ���������}��ѕ����}�����b�fb�b�ffP�b�b�b�f�3b�fb�n0��(+fff#fffP�b�b�b�n3b��3b�fn0�()����ͽ�)�(����������l(����쉥����İ��ͽ��}�ɑ�Ȉ����(����쉥����԰��ͽ��}�ɑ�Ȉ���(��t)�)���(+fff#fffP�f�b�b�b��ff#ff�b�b�b�n0�b�ffn3b�b��b�b�n3n3b��()����ͽ�)�(�����ф���(���������ܰ(����������耋b�b�b�f�b�f �b�b�b�f��(�������͍ɥ�ѥ���聹ձ��(�������͕}���������Ȱ(��������Ʌ}���������İ(���������}����̈�l(������쉥���䰀�����}����}�����耉�ɕ�����Ј�������}����}������耋b�b�b�b�ff������}��ѥٔ����Ք���ͽ��}�ɑ�Ȉ���(����t(����(������ͅ���耉I��������ѕ���Ս���͙ձ�丈)�)���((���A$�b�ff#fn0�b�fb�b�f(+ffffP�ffb�b�b��3fb��b�fb�f�3b�fb�n0�1�Ʌٕ��b�b�b�fb�聁������b�fb�b�ffP�b�fb�f�f �����}������b�b�b�b�b��fb�b�n3b���f�n3bӊ3fb�b؃n�n�b0�b�b�b�ffP�fb�b�bȃnăb�b��n�n�n���b�b�b���b�b�b��3f#b�f#n0��ŀ�ffb܃b�băffb�f�b�b�bЃb�b�b�b��fn3�3b�f#b�bl�b�b�b��3f#b�f#n0�fb�f�ffb܃b�bā�������f ����͍ɥ�ѥ����b�b�b��()��b�f#bЃf �fb�n3bā��f�b�b�b�fb�b�fb����b�f#b�n3b���)𴴵𴴵𴴵�)���P�������Ľ��ѕ�̀����ŀ�������}��������ѕ�}����}�������х�}Ʌѥ��������}�չр�������}�����������}�ɥ���������}�ɥ�����������}�����������}��р���ͽ��}�倰�������������}��������fn3fb��f�b�n3f�n3b��g[h��춻�q�^uیانگین یک پلن کامل؛ فیلتر وعده/قیمت روی یک پلن واحد و null در مرتب‌سازی همیشه انتهاست. |
 | `GET /api/v1/hotels/{slug}` | — | جزئیات کامل هتل فعال و منتشرشده، شامل مشخصات ساختمان/اقامت و رسانهٔ ویژه. |
 | `GET /api/v1/hotels/{slug}/reviews` | `page`, `per_page`, `rating`, `sort` | فقط نظرهای approved هتل فعال/منتشرشده؛ `sort` یکی از `newest`, `rating_asc`, `rating_desc` و سقف page size برابر ۵۰ است. |
 | `POST /api/v1/hotels/{slug}/reviews` | `author_name`, `mobile`, `email?`, `rating`, `body` | نظر مهمان pending؛ موبایل E.164؛ پاسخ عمومی PII یا وضعیت moderation ندارد؛ 422 برای تکرار ۲۴ساعته و 429 برای سقف IP. |
@@ -322,49 +154,7 @@ Content-Type: multipart/form-data
 }
 ```
 
-فهرست‌ها پاسخ صفحه‌بندی‌شده با `data`، `links` و `meta` می‌دهند و `message` در همان سطح قرار دارد. نمونهٔ `meta` شامل شماره و اندازهٔ صفحه، تعداد کل و آخرین صفحه است.
-
-
-## قیمت‌گذاری عمومی (Phase 08)
-
-تمام مبالغ تومان صحیح و تاریخ‌ها میلادی `YYYY-MM-DD` هستند. صفر قیمت معتبر است و با null/نبود نرخ تفاوت دارد. Migrationهای این فاز نوشته شده‌اند اما روی MySQL واقعی اجرا نشده‌اند؛ ابتدا روی محیط تأییدشده بررسی شوند.
-
-| روش | مسیر | ورودی | رفتار |
-|---|---|---|---|
-| `GET` | `/api/v1/meal-plans/{mealPlan}/calendar` | `from`, `to` | فقط پلن/اتاق فعال و هتل فعال و منتشرشده؛ حداکثر ۳۶۶ روز؛ روز بدون نرخ با فیلدهای قیمت null؛ بدون fallback به base_price. |
-| `GET` | `/api/v1/meal-plans/{mealPlan}/quote` | `check_in`, `check_out` | حداکثر ۶۰ شب، روز خروج خارج از جمع؛ حتی یک شب بدون نرخ، total و average را null می‌کند؛ کودک و نفر اضافه فقط نمایشی‌اند. |
-
-در فهرست هتل بدون تاریخ، `display_price` کمترین base_price پلن‌های فعال است. با تاریخ، `display_price` میانگین شبانهٔ ارزان‌ترین پلنی است که تمام شب‌ها را پوشش دهد؛ `total_price` و `room_meal_plan_id` همان پلن جداگانه می‌آیند. `price_basis` برابر `base_price` یا `stay_average` است.
-
-نمونه quote کامل:
-
-```json
-{
-  "data": {
-    "room_id": 12,
-    "room_meal_plan_id": 25,
-    "check_in": "2027-01-10",
-    "check_out": "2027-01-12",
-    "nights": 2,
-    "currency": "TOMAN",
-    "total_price": 2400000,
-    "average_nightly_price": 1200000,
-    "is_complete": true,
-    "daily_prices": []
-  },
-  "message": "Price quote retrieved successfully."
-}
-```
-
-## مدیریت قیمت‌گذاری (Phase 08)
-
-تمام مسیرهای مدیریت زیر به `auth:sanctum` و نقش `admin` نیاز دارند. شناسه‌های hotel/room/mealPlan و بازهٔ سنی در محدودهٔ والد کنترل می‌شوند؛ تلاش برای استفاده از فرزند والد دیگر 404 است.
-
-| روش | مسیر | ورودی/رفتار |
-|---|---|---|
-| `GET` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices` | `from`, `to`؛ حداکثر ۳۶۶ روز، تاریخچه نیز قابل مشاهده است. |
-| `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | ثبت/ویرایش جزئی یک روز؛ نرخ جدید باید `original_price` و `final_price` داشته باشد؛ omitted حفظ و null صریح `extra_person_price` پاک می‌کند. |
-| `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | `from`, `to`, اختیاری `weekdays` با ISO 1–7 و فیلدهای نرخ؛ بازهٔ شامل از ۳۶۵ روز بیشتر نیست؛ عملیات اتمیک. |
+فY��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��fb�b�b��3fb��f�b�b�b��b�fb�f�3b�fb�n3�3b�b�f�b�b�����х�b0������̀�f ����х��fn3�3b�ffb��f �����ͅ����b�băffb�f�b�b�b��fb�b�băb�b�b�b���fff#fffP����х��b�b�ff�b�fb�b�f�f �b�fb�b�b�ffP�b�fb�fb0�b�b�b�b�b��j�f�f �b�b�b�n3f�b�fb�f�b�b�b��(((���fn3fb��3j�b�b�b�n0�b�ff#fn0��A��͔���(+b�fb�f�fb�b�fb�b�f#fb�f�b�b�n3b��f �b�b�b�n3b��3fb��fn3fb�b�n0��eeed�54���fb�b�fb���b�fbăfn3fb��fb�b�b�băb�b�b��f �b�b���ձ��fb�f#b��fb�b��b�fb�f#b��b�b�b�b���5��Ʌѥ��fb�n0�b�n3f�fb�bȃff#b�b�f�b�b�f�3b�fb��b�fb��b�f#n0�5�ME0�f#b�fb�n0�b�b�b�b��fb�b�f�3b�fb�bl�b�b�b�b�b��b�f#n0�fb�n3b܃b�b�n3n3b�b�b�f�b�b�b�b�n0�b�f#fb��()��b�f#bЁ��fb�n3bā��f#b�f#b�n0���b�fb�b�bā�)𴴵𴴵𴴵𴴵�)���Q�����������Ľ���������̽�����A������������ɀ�����ɽ�����ѽ����ffb܃f�ff�b�b�b�f�fb�b�f�f �fb�f�fb�b�f�f �ffb�b�b�b�b�fbl�b�b�b�j�b�băn�n�n؃b�f#b�bl�b�f#bȃb�b�f#f�fb�b��b�b��fn3fb�fb�n0�fn3fb���ձ�bl�b�b�f#f����������b�f���͕}�ɥ�����)���Q�����������Ľ���������̽�����A������սѕ����������}�����������}��р���b�b�b�j�b�băn�n��b�b�b0�b�f#bȃb�b�f#b��b�b�b�b��b�bȃb�fb�bl�b�b�n0�n3j��b�b��b�b�f#f�fb�b�b0�ѽх��f ��ٕɅ���b�b���ձ��fn3�3j�fb�bl�j�f#b�j��f �ffbăb�b�b�ff�ffb܃ffb�n3b�n3�3b�fb����(+b�băffb�b�b��fb�f�b�b�f#f�b�b�b�n3b�b0���������}�ɥ����j�fb�b�n3f���͕}�ɥ���f�ff�3fb�n0�fb�b�f�b�b�b���b�b��b�b�b�n3b�b0���������}�ɥ����fn3b�fj�n3f�b�b�b�fffP�b�b�b�b�f�3b�b�n3f�f�ffn0�b�b�b��j�f�b�fb�f�b�b��3fb��b�b��f�f#b�bЃb�fb�bl��ѽх�}�ɥ����f ��ɽ��}����}����}����ffb�f�f�ff�b�b�b�j�b�ff�fn3�3b�n3fb�����ɥ��}��ͥ̀�b�b�b�b�bā���͕}�ɥ����n3b����х�}�ٕɅ����b�b�b��(+fff#ff��սє�j�b�ff�()����ͽ�)�(�����ф���(�����ɽ��}�����Ȱ(�����ɽ��}����}����}�����԰(����������}���耈���ܴ�Ĵ����(����������}��Ј耈���ܴ�Ĵ�Ȉ�(����������̈�Ȱ(��������ɕ���耉Q=58��(�����ѽх�}�ɥ������������(������ٕɅ��}����ѱ�}�ɥ������������(�������}������є����Ք�(����������}�ɥ��̈�mt(����(������ͅ���耉Aɥ����սє�ɕ�ɥ�ٕ���Ս���͙ձ�丈)�)���((���fb�n3b�n3b��fn3fb��3j�b�b�b�n0��A��͔���(+b�fb�f�fb�n3b�fb�n0�fb�n3b�n3b��b�n3băb�f����Ѡ�ͅ���յ��f �ffbЁ��������fn3b�bȃb�b�b�fb���b�fb�b�f�3fb�n0���ѕ��ɽ�������A����f �b�b�b�ffP�b�fn0�b�băfb�b�f#b�ffP�f#b�fb��j�fb�b�f�fn3�3b�f#fb�bl�b�fb�bЃb�b�b�n0�b�b�b�fb�b�f�b�bȃfb�b�fb��f#b�fb��b�n3j�bĀ��Ѓb�b�b��()��b�f#bЁ��fb�n3bā��f#b�f#b�n0�b�fb�b�bā�)𴴵𴴵𴴵�)���Q�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ�������������̽�����A�����������ɥ��̀�����ɽ�����ѽ�bl�b�b�b�j�b�băn�n�n؃b�f#b�b0�b�b�b�n3b�jf�fn3bȃfb�b�f�fb�b�fb�f�b�b�b����)���AQ!�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ�������������̽�����A�����������ɥ��̽푅ѕ�����b�b�b��f#n3b�b�n3bЃb�b�b�n0�n3j��b�f#b�bl�fb�b��b�b�n3b��b�b�n3b����ɥ�����}�ɥ����f �������}�ɥ����b�b�b�b�f�b�b�b�b�bl�����ѕ��b�fb��f ��ձ��b�b�n3b������Ʌ}���ͽ�}�ɥ����f�b�j��fn3�3j�fb����)�[h��춻�q�^t`PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | `from`, `to`, اختیاری `weekdays` با ISO 1–7 و فیلدهای نرخ؛ بازهٔ شامل از ۳۶۵ روز بیشتر نیست؛ عملیات اتمیک. |
 | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | حذف یک نرخ امروز یا آینده. |
 | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | حذف گروهی روزهای بازه با فیلتر اختیاری هفته. |
 | `GET/POST/GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/child-age-ranges[/{ageRange}]` | CRUD بازه‌های سن؛ هم‌پوشانی ممنوع و Snapshot قیمت‌های قبلی پس از ویرایش/حذف حفظ می‌شود. |
@@ -380,17 +170,9 @@ Content-Type: multipart/form-data
 
 ## تکمیل Phase 06: جغرافیا و دادهٔ پایهٔ هتل
 
-این بخش، توصیف‌های قدیمی‌تر همین فایل دربارهٔ فیلدهای گمشده را برای routeهای فعلی جایگزین می‌کند. Migrationهای افزایشی ایجاد شده‌اند اما اجرا نشده‌اند؛ تا اعمال آن‌ها endpointهای مرتبط روی دیتابیسی که schema قدیمی دارد در دسترس عملیاتی نیستند.
-
-- `is_hunt` همان «هتل ویژه» است و در کارت عمومی به‌صورت Boolean نمایش داده می‌شود. فیلد دوم ساخته نشده است.
-- اطلاعات هتل شامل `name` اجباری، `full_name` اختیاری، `description` متن کامل، `short_description` تا ۵۰۰ نویسه، `hotel_type_id`، `star_rating` nullable از ۱ تا ۵، `address`، سال ساخت/بازسازی شمسی، طبقات، تعداد مستقل کل اتاق هتل، ساعت ورود/خروج `HH:mm` و `sort_order` است. استان از `city.province` به دست می‌آید؛ `province_id` در جدول هتل نداریم. `description` سقف مصنوعی ۲۰۰۰۰ ندارد.
-- سال‌های ساخت و بازسازی در صورت ارسال باید سال شمسی مثبت و حداکثر سال جاری باشند؛ بازسازی پیش از ساخت رد می‌شود. تعداد طبقه و کل اتاق فقط اگر مقدار داشته باشند باید مثبت باشند. ساعت‌ها nullable هستند.
-- فهرست هتل `description` و فیلدهای داخلی را برنمی‌گرداند؛ جزئیات آن را برمی‌گرداند. `is_hunt` برای ترتیب (نزولی)، سپس `sort_order` و نام استفاده می‌شود.
-- شهرهای قدیمی می‌توانند province_id تهی داشته باشند؛ ایجاد شهر جدید به استان نیاز دارد. شهر دو پرچم نمایشی مستقل `is_featured_homepage` و `is_featured_blog` و ترتیب‌های `homepage_sort_order` و `blog_sort_order` دارد. اگر هر دو فیلتر ارسال شوند، ترتیب صفحهٔ اصلی اولویت دارد.
-- تصویر شاخص از Media Library و collection تک‌فایلی `featured_image` مدیریت می‌شود؛ ویدیوی معرفی فقط برای هتل و collection تک‌فایلی `intro_video` است. این collectionها به گالری دسته‌بندی‌شده اضافه نمی‌شوند.
-- Upload تصویر: JPG/JPEG، PNG، WebP با محدودیت ۴ MiB؛ ویدیو: MP4/WebM/OGG ویدیویی با سقف ۲۰ MiB. تشخیص با محتوای فایل انجام می‌شود، پسوند ناسازگار، تصویر خراب، OGG صوتی و فایل نامعتبر با `422` رد می‌شوند. در جایگزینی فایل قبلی تا ذخیره موفق فایل جدید حفظ می‌شود.
-- Routeهای مدیریتی استان و نوع هتل CRUD هستند و `auth:sanctum` به‌همراه نقش `admin` می‌خواهند. حذف استان دارای شهر و حذف نوع دارای هتل با `409` رد می‌شود. نوع غیرفعال عمومی نیست و به هتل تازه نسبت داده نمی‌شود؛ ارتباط قبلی حفظ می‌شود.
-- صفحات Markdown مستقل endpointها در [فهرست routeها](routes/README.md) قرار دارند؛ شامل چهار route عمومی جدید، CRUD مدیریت استان/نوع هتل و هشت route رسانه‌ای.
+این بخش، توصیف‌های قدیمی‌تر همین فایل دربارهٔ فیلدهای گمشده را برای routeهای فعلی جایگزین می‌کند. Migrationهای افزایشی ایجاد شده‌اند اما اجرا نشده‌اند؛ تا اعمال آن‌ها endpointهای مرتبط روی دیتابیسی که schemaY��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w�ԃfb�n3fn0�b�b�b�b��b�băb�b�b�b�b̃b�ffn3b�b�n0�fn3b�b�fb��((�����}�չр�ffb�f�
+�fb�f�f#n3jcf
+�b�b�b��f �b�băj�b�b�b��b�ff#fn0�b�f�3b�f#b�b��	�������ffb�n3bЃb�b�b�f�fn3�3b�f#b���fn3fb��b�f#f�b�b�b�b�f�fb�b�f�b�b�b��(��b�b�fb�b�b�b��fb�f�b�b�ff��������b�b�b�b�b�n3b0���ձ�}������b�b�b�n3b�b�n3b0����͍ɥ�ѥ����fb�f�j�b�ffb0��͡���}��͍ɥ�ѥ����b�b��n�n�n��ff#n3b�fb0����ѕ�}����}���b0���х�}Ʌѥ�����ձ������b�bȃnăb�b��n�b0�����ɕ�̓b0�b�b�f�b�b�b�b��b�b�b�b�b�b�n0�b�fb�n3b0�b�b�fb�b�b0�b�b�b�b�b��fb�b�ff�j�f�b�b�b�f�fb�fb0�b�b�b�b��f#b�f#b��b�b�f#b���! 鵵��f ��ͽ��}�ɑ�ɀ�b�b�b���b�b�b�b�f�b�bȁ������ɽ٥�����b�f�b�b�b��fn3�3b�n3b�bl���ɽ٥���}����b�băb�b�f#f�fb�f�fb�b�b�n3f�����͍ɥ�ѥ����b�ff�fb�ff#b�n0�n�n�n�n�n��fb�b�b�b��(��b�b�f�3fb�n0�b�b�b�b��f �b�b�b�b�b�b�n0�b�băb�f#b�b��b�b�b�b�f�b�b�n3b��b�b�f�b�fb�n0�fb�b�b��f �b�b�b�j�b�băb�b�f�b�b�b�n0�b�b�b�fb�bl�b�b�b�b�b�b�n0�f�n3bЃb�bȃb�b�b�b��b�b��fn3�3b�f#b���b�b�b�b�b��b�b�ff�f �j�f�b�b�b�f�ffb܃b�j�băffb�b�băb�b�b�b�f�b�b�b�fb��b�b�n3b��fb�b�b��b�b�b�fb���b�b�b�b��3fb���ձ������fb�b�fb��(��ffb�b�b��fb�f����͍ɥ�ѥ����f �fn3fb�fb�n0�b�b�b�fn0�b�b��b�b�ffn3�3j�b�b�b�fb�bl�b�b�b�n3b�b��b�f�b�b��b�b�fn3�3j�b�b�b�fb������}�չр�b�b�b�n0�b�b�b�n3b���fb�f#fn0�b0�b�f�b́�ͽ��}�ɑ�ɀ�f �fb�f�b�b�b�fb�b�f�fn3�3b�f#b��(��b�fb�fb�n0�fb�n3fn0�fn3�3b�f#b�ffb���ɽ٥���}���b�fn0�b�b�b�b�f�b�b�b�fb�bl�b�n3b�b�b��b�fbăb�b�n3b��b�f�b�b�b�b�f�fn3b�bȃb�b�b�b���b�fbăb�f �f�b�jf�ffb�n3b�n0�fb�b�ff����}�����ɕ�}����������f ����}�����ɕ�}������f �b�b�b�n3b��3fb�n0����������}ͽ��}�ɑ�ɀ�f ������}ͽ��}�ɑ�ɀ�b�b�b�b���b�j�băfbăb�f �fn3fb�băb�b�b�b�f�b�f#fb�b0�b�b�b�n3b��b�fb�ffP�b�b�fn0�b�f#ff#n3b��b�b�b�b��(��b�b�f#n3băb�b�b�bԃb�bȁ5�����1��Ʌ��f �������ѥ���b�j��3fb�n3fn0�������ɕ�}�������fb�n3b�n3b��fn3�3b�f#b�bl�f#n3b�n3f#n0�fb�b�fn0�ffb܃b�b�b�n0�fb�f�f �������ѥ���b�j��3fb�n3fn0�����ɽ}٥�����b�b�b���b�n3f�������ѥ��fb��b�f�j�b�fb�n0�b�b�b�f�3b�fb�n3�3b�b�f�b�b�b�ff�ffn3�3b�f#fb��(��U������b�b�f#n3b��)A�)Ab0�A9b0�]��@�b�b��fb�b�f#b�n3b��nЁ5�bl�f#n3b�n3f �5@н]��4�=�f#n3b�n3f#n3n0�b�b��b�ff�n�n��5���b�b�b�n3bԃb�b��fb�b�f#b�n0�fb�n3f�b�fb�b�f�fn3�3b�f#b�b0�f�b�f#fb��fb�b�b�b�j�b�b�b0�b�b�f#n3băb�b�b�b�b0�=�b�f#b�n0�f �fb�n3f�fb�fb�b�b�băb�b�����ɀ�b�b��fn3�3b�f#fb���b�băb�b�n3j�b�n3fn0�fb�n3f�fb�fn0�b�b��b�b�n3b�f�ff#ff�fb�n3f�b�b�n3b��b�fb��fn3�3b�f#b��(��I��їfb�n0�fb�n3b�n3b�n0�b�b�b�b�f�f �ff#b�fb�f�IU�fb�b�fb��f ����Ѡ�ͅ���յ��b�f�3ffb�b�f�ffbЁ��������fn3�3b�f#b�ffb���b�b�f�b�b�b�b�f�b�b�b�b�n0�b�fbăf �b�b�f�ff#b�b�b�b�b�n0�fb�f�b�b�����倃b�b��fn3�3b�f#b���ff#b�b�n3b�fb�b�f�b�ff#fn0�fn3b�b��f �b�f�fb�f�b�b�b�f�fb�b�b��b�b�b�f�ffn3�3b�f#b�bl�b�b�b�b�b�b܃fb�fn0�b�fb��fn3�3b�f#b��(��b�fb�b�b��5�ɭ��ݸ�fb�b�ff[h��춻�q�^tendpointها در [فهرست routeها](routes/README.md) قرار دارند؛ شامل چهار route عمومی جدید، CRUD مدیریت استان/نوع هتل و هشت route رسانه‌ای.
 
 ## قالب پاسخ موفق
 
@@ -429,33 +211,7 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET` | `/api/v1/admin/auth/me` | اطلاعات کاربر جاری؛ مدیر لازم است |
 | `GET` | `/api/v1/admin/auth/sessions` | نشست‌های Sanctum کاربر جاری؛ مدیر لازم است، صفحه‌بندی ثابت ۲۰ |
 | `DELETE` | `/api/v1/admin/auth/sessions/{session}` | ابطال نشست متعلق به کاربر جاری؛ مدیر لازم است |
-| `POST` | `/api/v1/admin/auth/logout-all` | ابطال همهٔ نشست‌های کاربر جاری، شامل جاری؛ مدیر لازم است |
-| `GET` | `/api/v1/admin/users` | فهرست کاربران، جست‌وجوی نام/ایمیل و صفحه‌بندی؛ مدیر لازم است |
-| `POST` | `/api/v1/admin/users` | ایجاد کاربر عادی توسط مدیر؛ مدیر لازم است |
-| `GET` | `/api/v1/admin/users/{user}` | جزئیات محدود کاربر؛ مدیر لازم است |
-| `PATCH` | `/api/v1/admin/users/{user}` | ویرایش نام/ایمیل؛ مدیر لازم است |
-| `GET/POST` | `/api/v1/admin/cities` | فهرست صفحه‌بندی‌شده و ایجاد شهر |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/cities/{city}` | جزئیات، ویرایش و حذف شهر |
-| `GET/POST` | `/api/v1/admin/streets` | فهرست صفحه‌بندی‌شده و ایجاد خیابان |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/streets/{street}` | جزئیات، ویرایش و حذف خیابان |
-| `GET/POST` | `/api/v1/admin/amenity-categories` | فهرست صفحه‌بندی‌شده و ایجاد دسته |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/amenity-categories/{amenity_category}` | جزئیات، ویرایش و حذف دسته |
-| `GET/POST` | `/api/v1/admin/amenities` | فهرست صفحه‌بندی‌شده و ایجاد امکان |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/amenities/{amenity}` | جزئیات، ویرایش و حذف امکان |
-| `GET/POST` | `/api/v1/admin/hotels` | فهرست مدیریت و ایجاد هتل |
-| `GET/PUT/PATCH` | `/api/v1/admin/hotels/{hotel}` | جزئیات و ویرایش هتل |
-| `GET` | `/api/v1/rooms/{room}` | جزئیات عمومی اتاق فعال و پلن‌های فعال |
-| `GET` | `/api/v1/admin/meal-plan-types` | مقادیر Enum ثابت وعده |
-| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | آپلود، جایگزینی و حذف تصویر شاخص اتاق |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms` | فهرست صفحه‌بندی‌شده و ایجاد اتاق همراه حداقل یک پلن غذایی |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | جزئیات، ویرایش و حذف اتاق |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | فهرست و ایجاد پلن وعده |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}` | جزئیات، ویرایش و حذف پلن |
-| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/amenities/{amenity}` | اتصال و جداسازی امکان هتل |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/policies` | فهرست صفحه‌بندی‌شده و ایجاد قانون |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | جزئیات، ویرایش و حذف قانون |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/categories` | فهرست دسته‌های مشترک و ایجاد دسته |
-| `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/categories/{category}` | جزئیات، ویرایش و حذف دسته |
+| `POST` | `/api/v1/admin/auth/logout-all` | ابطال همهٔ نشست‌های کاربر جاری، شا�Y��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w��f�b�b�b�n3bl�fb�n3băfb�b�f�b�b�b���)���Q�����������Ľ�������͕�̀���ffb�b�b��j�b�b�b�b�b�fb0�b�b�b��3f#b�f#n0�fb�f�b�n3fn3f�f �b�fb�f�3b�fb�n3bl�fb�n3băfb�b�f�b�b�b���)���A=MQ�����������Ľ�������͕�̀���b�n3b�b�b��j�b�b�b�băb�b�b�n0�b�f#b�b܃fb�n3b�bl�fb�n3băfb�b�f�b�b�b���)���Q�����������Ľ�������͕�̽��͕������b�b�b�n3b�b��fb�b�f#b��j�b�b�b�b�bl�fb�n3băfb�b�f�b�b�b���)���AQ!�����������Ľ�������͕�̽��͕������f#n3b�b�n3bЃfb�f�b�n3fn3fbl�fb�n3băfb�b�f�b�b�b���)���P�A=MQ�����������Ľ��������ѥ�̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��b�fbā�)���P�AUP�AQ �1Q�����������Ľ��������ѥ�̽퍥�������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�b�fbā�)���P�A=MQ�����������Ľ��������ɕ��̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��b�n3b�b�b�f��)���P�AUP�AQ �1Q�����������Ľ��������ɕ��̽���ɕ�������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�b�n3b�b�b�f��)���P�A=MQ�����������Ľ������������䵍�ѕ��ɥ�̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��b�b�b�f��)���P�AUP�AQ �1Q�����������Ľ������������䵍�ѕ��ɥ�̽텵�����}��ѕ���������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�b�b�b�f��)���P�A=MQ�����������Ľ�����������ѥ�̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��b�fj�b�f��)���P�AUP�AQ �1Q�����������Ľ�����������ѥ�̽텵����������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�b�fj�b�f��)���P�A=MQ�����������Ľ��������ѕ�̀���ffb�b�b��fb�n3b�n3b��f �b�n3b�b�b��fb�f��)���P�AUP�AQ!�����������Ľ��������ѕ�̽���ѕ������b�b�b�n3b�b��f �f#n3b�b�n3bЃfb�f��)���Q�����������Ľɽ��̽�ɽ�������b�b�b�n3b�b��b�ff#fn0�b�b�b�f�fb�b�f�f �f�ff�3fb�n0�fb�b�f��)���Q�����������Ľ��������������������̀���ffb�b�n3bā�մ�b�b�b�b��f#b�b�f��)���A=MP�1Q�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ���������ɕ�����������b�f�ff#b�b0�b�b�n3j�b�n3fn0�f �b�b�f�b�b�f#n3băb�b�b�bԃb�b�b�f��)���P�A=MQ�����������Ľ��������ѕ�̽���ѕ���ɽ��̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��b�b�b�f�ffb�b�f�b�b�b�ff�n3j��f�ff�b�b�b�n3n0��)���P�AUP�AQ �1Q�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ�������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�b�b�b�f��)���P�A=MQ�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ�������������̀���ffb�b�b��f �b�n3b�b�b��f�ff�f#b�b�f��)���P�AUP�AQ �1Q�����������Ľ��������ѕ�̽���ѕ���ɽ��̽�ɽ�������������̽�����A��������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�f�ff��)���A=MP�1Q�����������Ľ��������ѕ�̽���ѕ��������ѥ�̽텵����������b�b�b�b�f�f �b�b�b�b�b�b�n0�b�fj�b�f�fb�f��)���P�A=MQ�����������Ľ��������ѕ�̽���ѕ����������̀���ffb�b�b��b�fb�f�3b�fb�n3�3b�b�f�f �b�n3b�b�b��fb�ff#f��)���P�AUP�AQ �1Q�����������Ľ��������ѕ�̽���ѕ����������̽������������b�b�b�n3b�b�b0�f#n3b�b�n3bЃf �b�b�f�fb�ff#f��)���P�A=MQ�����������Ľ��������ѕ�̽���ѕ���������位�ѕ��ɥ�̀���ffb�b�b��b�b�b�f�3fb�n0�fb�b�b�j��f �b�n3b�b�b��b�b�b�f��)���P�AUP�A[h��춻�q�^tCH/DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/categories/{category}` | جزئیات، ویرایش و حذف دسته |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/media` | فهرست صفحه‌بندی‌شده و بارگذاری رسانه |
 | `PUT` | `/api/v1/admin/hotels/{hotel}/gallery/media/order` | ترتیب‌دهی رسانه‌های همین هتل |
 | `DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/media/{media}` | حذف رسانهٔ همین هتل |
@@ -481,3 +237,15 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 - رزرو آنلاین، پرداخت و حساب/ورود مهمان خارج از محدوده‌اند.
 
 برای تمام routeهای فعلی، صفحهٔ مستقل Markdown در [docs/routes/README.md](routes/README.md) موجود است. routeهای جدید نیز باید هم‌زمان با پیاده‌سازی، صفحهٔ مستقل Markdown و Attributes متناظر OpenAPI بگیرند. Swagger جایگزین Markdown نیست و Postman Collection فعلاً ایجاد نمی‌شود. دسته‌بندی گالری فعلی حفظ و تکمیل می‌شود؛ سیستم موازی ایجاد نکنید. ساختار Role & Permission و schema دیتابیس بدون تأیید مالک تغییر نکند. Audit Log مدیریتی، فیلترهای خیابان/منطقه/تخت، اطلاعات تماس/وب/شبکه/نقشهٔ صفحهٔ هتل و FAQ پویا لازم نیستند.
+
+## FAQ (Phase 10)
+
+بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی در این فاز برای Hotel، City و Province و مالک ثابت سایت فعال است؛ Article و Landing تا ایجاد مدل‌های معتبر در Phase 11 و 12 فقط بانک مادر دارند. جاذبه و اتاق scope ندارند.
+
+- عمومی سایت: `GET /api/v1/faqs`
+- FAQ هتل و شهر در جزئیات عمومی فعلی و FAQ استان در `GET /api/v1/provinces/{province:slug}`
+- مدیریت بانک مادر: `GET/POST /api/v1/admin/faq-bank/{scope}/items`, `GET/PATCH/DELETE /api/v1/admin/faq-bank/{scope}/items/{item}`
+- مدیریت تخصیص و custom برای hotel/city/province: `/api/v1/admin/faqs/{scope}/{owner}` و زیرمسیرهای `bank-items` و `custom`
+- مدیریت عمومی سایت: `/api/v1/admin/faqs/site` و زیرمسیرهای `bank-items` و `custom`
+
+هر دو endpointهای مدیریتی Sanctum و نقش `admin` می‌خواهند. جایگزینی تخصیص‌ها اتمیک است؛ FAQ عمومی فقط فیلدهای id/source/question/answer را می‌دهد و مادرها را پیش از customها مرتب می‌کند. HTML رد می‌شود و متن ساده، emoji و newline باقی می‌ماند. سند هر route در [فهرست Routeها](routes/README.md) آمده است.

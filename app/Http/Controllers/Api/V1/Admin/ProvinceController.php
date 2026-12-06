@@ -8,6 +8,7 @@ use App\Http\Resources\AdminProvinceResource;
 use App\Models\Province;
 use App\Http\Requests\PublicIndexRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class ProvinceController extends ApiBaseController
 {
@@ -41,7 +42,7 @@ class ProvinceController extends ApiBaseController
     public function destroy(Province $province): JsonResponse
     {
         if ($province->cities()->exists()) return $this->errorResponse('Province is in use and cannot be deleted.', 409);
-        $province->delete();
+        DB::transaction(fn () => $province->delete());
         return $this->successResponse([], 'Province deleted successfully.');
     }
 }

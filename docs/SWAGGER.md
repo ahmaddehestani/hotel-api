@@ -1,24 +1,4 @@
-# راهنمای Swagger و OpenAPI
-
-## وضعیت
-
-L5-Swagger نسخهٔ `12.0.1` و swagger-php نسخهٔ `7.11.0` در `composer.lock` ثبت شده‌اند. OpenAPI با PHP Attributes نسخهٔ Spec در swagger-php و OpenAPI `3.1.0` توصیف می‌شود. مستندات مستقل Markdown هر endpoint در `docs/routes/` همچنان مرجع جزئیات قرارداد و نمونه‌هاست.
-
-## تطبیق قراردادها
-
-- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` ثبت کرد. Phase 08 نیز عملیات نرخ/تقویم/بازه سنی را در `Phase08PricingOperations.php` و schemaها را در `Phase08PricingSchemas.php` ثبت می‌کند. انتظار ایستای فعلی ۱۱۰ route نام‌گذاری‌شده و ۱۶۳ method/path شامل HEAD است؛ شمارش و خروجی JSON تازه باید با PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
-- خروجی‌های موفق به envelope و Laravel Resource متناظر متصل‌اند؛ خروجی‌های صفحه‌بندی‌شده، collectionهای معمولی، پاسخ خالی، سلامت و ورود مدیر schemaهای جدا دارند.
-- `HEAD` پاسخ بدنه‌دار اعلام نمی‌کند. `ApiPaginatedEnvelope` از `PaginationLinks` و `PaginationMeta` با فیلدهای Laravel paginator استفاده می‌کند.
-- برای Requestهای دارای JSON، schemaهای ایجاد و ویرایش جدا هستند؛ فیلدهای اجباری ایجاد به‌عنوان required در schema و فیلدهای ویرایش اختیاری‌اند. مقدارهای nullable با نوع `null` در OpenAPI 3.1 مشخص شده‌اند. شناسه‌هایی که از route تزریق می‌شوند در body قرار نگرفته‌اند.
-- Form Request ثبت عمومی نظر و schemaهای moderation در `Phase09ReviewOperations.php` ثبت شده‌اند. API ثبت نظر JSON است؛ routeهای آپلود رسانه مطابق Form Requestها multipart هستند.
-- مستندهای مستقل Markdown حفظ شده‌اند. در شمارش ایستا ۲۶ صفحه از ۹۸ صفحهٔ route نمونهٔ JSON داشتند؛ برای routeهای بی‌نمونه، نمونهٔ ساختگی اضافه نشده است.
-- Route Collection زنده و تولید نهایی JSON باید در محیط PHP پروژه با Feature Test بررسی شوند؛ تا اجرای آن‌ها، صحت runtime و فایل فعلی `storage/api-docs/api-docs.json` تأییدشده نیست.
-
-## نشانی‌ها
-
-- Swagger UI: `/api/documentation`
-- OpenAPI JSON: `/docs`
-- فایل تولیدشده: `storage/api-docs/api-docs.json`
+Y��x-���jם��i��+��j[h��ܢ���M5N�Z�����e�w�Ԍ�b�b�fffb�n0�M݅���ȃf �=���A$((���f#b�b�n3b�()0ԵM݅���ȃfb�b�ffP���ȸ��ŀ�f ��݅���ȵ����fb�b�ffP��ܸ�ĸ���b�bā������͕ȹ������b�b�b��b�b�f�3b�fb���=���A$�b�b��A!@���ɥ��ѕ̃fb�b�ffP�M����b�bā�݅���ȵ����f �=���A$��̸ĸ���b�f#b�n3f�fn3�3b�f#b���fb�b�fb�b�b��fb�b�ff�5�ɭ��ݸ�fbā�������Ѓb�bā����̽ɽ�ѕ̽��ffjfb�f�fb�b�b�b�b�b�n3b�b��fb�b�b�b�b�b��f �fff#ff�3fb�b�b��((���b�b�b�n3f�fb�b�b�b�b�b�fb�((�������յ��хѥ��������b�bāM���͡�Ѓfb�fb��n�n�nԃb�ffn3b�b��b�b�b�b���A��͔��܁���Ʌѥ��fb�n0�b�b�b�f�f �f#b�b�f�b�b��b�bā�A��͔��I���=��Ʌѥ��̹�����b�b�b��j�b�b���A��͔����fn3bȃb�ffn3b�b��fb�b��b�ff#n3f�b�b�b�f�b�fn0�b�b��b�bā�A��͔��Aɥ����=��Ʌѥ��̹�����f �͍����fb��b�b��b�bā�A��͔��Aɥ����M�����̹�����b�b�b��fn3�3j�fb���f�b̃b�bȁA��͔����b�fb�b�b�băb�n3b�b�b�n0�fb�fn0�n�n�nЁɽ�є�fb�f�3j�b�b�b�n3�3b�b�f�f �n�n�n܁��ѡ�����Ѡ�b�b�ff�!�b�b�b�bl�b�fb�b�bЃf �b�b�f#b�n0�)M=8�b�b�b�f�b�b�n3b��b�b��A!@�b�b�b�b�f#fn3b��b�f#b���b�fb��fb�fb����ѡ��fb�n0��Q����!����A=MQ����AUQ����AQ!��f ��1Q��b�b��b�b�b�b��j�f�b�bȃn�n��fb�f�ɽ�є�fb�b�ffP��ăb�băfb�b�fb�b�b��fb�b�ff�b�fb�f�3b�fb��(��b�b�f#b�n3�3fb�n0�ff#ff�b�f���ٕ�����f �1�Ʌٕ��I�ͽ�ɍ��fb�fb�b�băfb�b�f�3b�fb�bl�b�b�f#b�n3�3fb�n0�b�fb�f�3b�fb�n3�3b�b�fb0�������ѥ��fb�n0�fb�ff#fn3b0�f�b�b�b��b�b�fn3b0�b�fb�fb��f �f#b�f#b��fb�n3bā͍����fb�n0�b�b�b��b�b�b�fb��(���!��f�b�b�b��b�b�ff�3b�b�băb�b�fb�f�ffn3�3j�fb������A�����ѕ��ٕ������b�bȁ�A�����ѥ��1���̀�f ��A�����ѥ��5�х��b�b��fn3fb�fb�n0�1�Ʌٕ��������ѽȃb�b�b�fb�b�f�fn3�3j�fb��(��b�b�b�n0�I��Օ��fb�n0�b�b�b�b�n0�)M=;b0�͍����fb�n0�b�n3b�b�b��f �f#n3b�b�n3bЃb�b�b��fb�b�fb�bl�fn3fb�fb�n0�b�b�b�b�b�n0�b�n3b�b�b��b�f�3b�ff#b�f�ɕ�եɕ��b�bā͍�����f �fn3fb�fb�n0�f#n3b�b�n3bЃb�b�b�n3b�b�n3�3b�fb���ffb�b�b�fb�n0��ձ������b�b��ff#b䁁�ձ���b�bā=���A$�̸ăfb�b�bԃb�b�f�3b�fb���b�fb�b�f�3fb�n3n0�j�f�b�bȁɽ�є�b�b�b�n3f�fn3�3b�f#fb��b�bā����fb�b�băfj�b�fb�f�3b�fb��(���ɴ�I��Օ�Ѓb�b�b��b�ff#fn0�fb�băf �͍����fb�n0�����Ʌѥ���b�bā�A��͔��I�٥��=��Ʌѥ��̹�����b�b�b��b�b�f�3b�fb���A$�b�b�b��fb�bā)M=8�b�b�b�bl�ɽ�їfb�n0�b�f�ff#b��b�b�b�ff�fb�b�b�f��ɴ�I��Օ��fb���ձѥ���Ѓfb�b�fb��(��fb�b�fb�fb�n0�fb�b�ff�5�ɭ��ݸ�b�fb��b�b�f�3b�fb���b�băb�fb�b�bЃb�n3b�b�b��n�n؃b�fb�f�b�bȃn�n��b�fb�ffP�ɽ�є�fff#fffP�)M=8�b�b�b�b�fb�bl�b�b�b�n0�ɽ�їfb�n0�b�n3�3fff#ffb0�fff#fffP�b�b�b�b�j�n0�b�b�b�ff�fb�b�f�b�b�b��(��I��є������ѥ���b�fb�f�f �b�f#fn3b��ffb�n3n0�)M=8�b�b�n3b��b�băfb�n3b܁A!@�f�b�f#jcf�b�b������ɔ�Q��Ѓb�b�b�b�n0�b�f#fb�bl�b�b��b�b�b�b�n0�b�f�3fb�b0�b�b�b���չѥ���f �fb�n3f�fb�fn0���ѽɅ����������̽�������̹�ͽ���b�b�n3n3b�b�b�f�fn3b�b��((���fb�b�fn3�3fb�((��M݅���ȁU$聀��������յ��хѥ���(��=���A$�)M=8聀����̀(��fb�n3f�b�f#fn3b�b�b�f聁�ѽɅ����������̽�[h��춻�q�^ti-docs.json`
 - Routeهای نسخهٔ API: `/api/v1`
 
 در محیط Local، تولید خودکار سند با `L5_SWAGGER_GENERATE_ALWAYS=true` فعال است. می‌توان سند را دستی تولید کرد:
@@ -59,7 +39,7 @@ php artisan l5-swagger:generate
 php artisan test --filter=SwaggerDocumentationTest
 ```
 
-در Phase 08 PHP/Composer و `vendor/` در محیط موجود نبود؛ generation و Feature Test اجرا نشدند و `storage/api-docs/api-docs.json` به‌روزرسانی نشده است. شمارش ایستای عملیات جایگزین تولید و آزمون runtime نیست. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
+در Phase 10 نیز PHP، Composer و `vendor/` در محیط موجود نبود؛ generation و Feature Test اجرا نشدند و `storage/api-docs/api-docs.json` به‌روزرسانی نشده است. شمارش ایستای عملیات جایگزین تولید و آزمون runtime نیست. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
 
 
 ## تنظیمات احراز هویت و CORS
@@ -69,3 +49,9 @@ php artisan test --filter=SwaggerDocumentationTest
 ## قیمت‌گذاری Phase 08
 
 عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. عملیات و schemaهای نظرات عمومی/مدیریتی در `Phase09ReviewOperations.php` قرار دارند و `HotelReviewResource` اطلاعات تماس را افشا نمی‌کند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.
+
+## عملیات FAQ در Phase 10
+
+Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد، اما مالک‌های قابل مدیریت در این فاز فقط Hotel، City، Province و سایت ثابت‌اند. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
+
+Schemaهای جدید و تطبیق مسیرها به `SwaggerDocumentationTest` افزوده شدند؛ تولید سند و تست همچنان `NOT_RUN` هستند چون PHP/Composer در محیط موجود نیستند. فایل JSON تولیدشده عمداً بازنویسی نشده است.

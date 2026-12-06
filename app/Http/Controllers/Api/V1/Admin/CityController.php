@@ -8,6 +8,7 @@ use App\Http\Requests\PublicIndexRequest;
 use App\Http\Resources\AdminCityResource;
 use App\Models\City;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class CityController extends ApiBaseController
 {
@@ -54,7 +55,7 @@ class CityController extends ApiBaseController
             return $this->errorResponse('City is in use and cannot be deleted.', 409);
         }
 
-        $city->delete();
+        DB::transaction(fn () => $city->delete());
 
         return $this->successResponse([], 'City deleted successfully.');
     }

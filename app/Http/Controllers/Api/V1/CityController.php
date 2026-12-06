@@ -7,6 +7,7 @@ use App\Http\Requests\PublicCityIndexRequest;
 use App\Http\Resources\CityResource;
 use App\Http\Resources\StreetResource;
 use App\Models\City;
+use App\Services\FaqService;
 use Illuminate\Http\JsonResponse;
 
 class CityController extends ApiBaseController
@@ -33,9 +34,10 @@ class CityController extends ApiBaseController
         return $this->paginatedResponse(CityResource::collection($cities), 'Cities retrieved successfully.');
     }
 
-    public function show(City $city): JsonResponse
+    public function show(City $city, FaqService $faqs): JsonResponse
     {
         $city->load(['province.featuredImageMedia', 'featuredImageMedia']);
+        $city->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::City, (int) $city->getKey()));
         return $this->successResponse(\App\Http\Resources\CityDetailResource::make($city), 'City retrieved successfully.');
     }
 
