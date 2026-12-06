@@ -1,8 +1,13 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
-## Current Implementation Snapshot — Phase 14 روی شاخه توسعه
+## Phase 15 — وضعیت شاخه توسعه
 
-- Metadata و API مدیریتی/عمومی SEO، تاریخچه و رزرو slug، Resolve و داده Schema.org در سورس شاخه Phase 14 موجود هستند. انطباق هدف و runtime تا بررسی واقعی PARTIAL / NOT_RUN است؛ Migration روی Production اجرا نشده است.
+- بنر، گروه/آیتم استوری، مسیرهای عمومی و مدیریتی و مدیریت رسانه در سورس شاخه پیاده‌سازی شده‌اند؛ صحت اجرای PHP، ویدیو، Migration MySQL و Swagger هنوز تأیید نشده است (NOT_RUN).
+- اجرای تست‌های ایزوله، بررسی MySQL و Swagger در Phase 19 لازم است؛ تست تعریف‌شده به‌معنی تست موفق نیست. Phase 16 آغاز نشده است.
+
+## Current Implementation Snapshot — Phase 14 در master
+
+- Metadata و API مدیریتی/عمومی SEO، تاریخچه و رزرو slug، Resolve و داده Schema.org با PR #13 و SHA `9aad91898f8badd80a64512e3ca353270dc34618` در master موجود هستند. انطباق هدف و runtime تا بررسی واقعی PARTIAL / NOT_RUN است؛ Migration روی Production اجرا نشده است.
 - محدودیت حذف آبشاری MySQL، خطای پاک‌سازی فایل و SQL خارج از سرویس slug در PHASE-14-SEO-REDIRECTS.md ثبت شده است.
 
 ## Historical Implementation Snapshot پس از Phase 13

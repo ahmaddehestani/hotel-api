@@ -10,7 +10,8 @@ class ValidMediaUpload implements ValidationRule
 {
     private const IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 
-    private const VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+    // Preserve the effective pre-Phase 15 Media Library limit for legacy videos.
+    private const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
 
     /** @var array<string, array{type: string, mime: string, extensions: array<int, string>}> */
     private const MIME_TYPES = [

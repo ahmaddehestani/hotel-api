@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\Admin\SeoMetadataController;
 use App\Http\Controllers\Api\V1\RedirectResolveController;
 use App\Http\Controllers\Api\V1\PublicSeoController;
+use App\Http\Controllers\Api\V1\BannerController;
+use App\Http\Controllers\Api\V1\StoryController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AmenityCategoryController;
@@ -55,6 +57,9 @@ use App\Http\Controllers\Api\V1\Admin\ArticleReviewController as AdminArticleRev
 Route::get('/seo/static-pages/{key}', [PublicSeoController::class, 'staticPage'])->name('api.v1.seo.static-pages.show');
 Route::get('/seo/resolve', [RedirectResolveController::class, 'show'])->name('api.v1.seo.resolve');
 
+Route::get('/banners', [BannerController::class, 'index'])->name('api.v1.banners.index');
+Route::get('/stories', [StoryController::class, 'index'])->name('api.v1.stories.index');
+
 Route::get('/health', static function (): JsonResponse {
     return response()->json([
         'data' => [
@@ -101,6 +106,15 @@ Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->name('api.v1.admin.')
     ->group(function () {
+        Route::post('/banners/{banner}/image', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'storeBanner'])->name('banners.image.store');
+        Route::delete('/banners/{banner}/image', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'deleteBanner'])->name('banners.image.destroy');
+        Route::post('/story-groups/{story_group}/cover', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'storeCover'])->name('story-groups.cover.store');
+        Route::delete('/story-groups/{story_group}/cover', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'deleteCover'])->name('story-groups.cover.destroy');
+        Route::post('/story-groups/{story_group}/items/{story_item}/media', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'storeItem'])->name('story-groups.items.media.store');
+        Route::delete('/story-groups/{story_group}/items/{story_item}/media', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'deleteItem'])->name('story-groups.items.media.destroy');
+        Route::apiResource('banners', \App\Http\Controllers\Api\V1\Admin\BannerController::class);
+        Route::apiResource('story-groups', \App\Http\Controllers\Api\V1\Admin\StoryGroupController::class)->parameters(['story-groups' => 'story_group']);
+        Route::apiResource('story-groups.items', \App\Http\Controllers\Api\V1\Admin\StoryItemController::class)->parameters(['story-groups' => 'story_group', 'items' => 'story_item']);
         Route::post('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'uploadStaticImage'])->name('seo.static-image.store');
         Route::delete('/seo/static-pages/{key}/og-image', [SeoMetadataController::class, 'deleteStaticImage'])->name('seo.static-image.destroy');
         Route::get('/seo/{type}/{key}', [SeoMetadataController::class, 'show'])->name('seo.show');

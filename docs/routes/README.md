@@ -228,3 +228,29 @@
 | `api.v1.admin.attractions.gallery.reorder` | `PUT` | `/api/v1/admin/attractions/{attraction}/gallery/order` | [api-v1-admin-attractions-gallery-reorder.md](api-v1-admin-attractions-gallery-reorder.md) |
 | `api.v1.admin.attractions.gallery.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}/gallery/{media}` | [api-v1-admin-attractions-gallery-destroy.md](api-v1-admin-attractions-gallery-destroy.md) |
 | `api.v1.admin.hotels.attractions.replace` | `PUT` | `/api/v1/admin/hotels/{hotel}/attractions` | [api-v1-admin-hotels-attractions-replace.md](api-v1-admin-hotels-attractions-replace.md) |
+
+## Phase 15 — بنر و استوری
+
+- [api-v1-admin-banners-destroy.md](api-v1-admin-banners-destroy.md)
+- [api-v1-admin-banners-image-destroy.md](api-v1-admin-banners-image-destroy.md)
+- [api-v1-admin-banners-image-store.md](api-v1-admin-banners-image-store.md)
+- [api-v1-admin-banners-index.md](api-v1-admin-banners-index.md)
+- [api-v1-admin-banners-show.md](api-v1-admin-banners-show.md)
+- [api-v1-admin-banners-store.md](api-v1-admin-banners-store.md)
+- [api-v1-admin-banners-update.md](api-v1-admin-banners-update.md)
+- [api-v1-admin-story-groups-cover-destroy.md](api-v1-admin-story-groups-cover-destroy.md)
+- [api-v1-admin-story-groups-cover-store.md](api-v1-admin-story-groups-cover-store.md)
+- [api-v1-admin-story-groups-destroy.md](api-v1-admin-story-groups-destroy.md)
+- [api-v1-admin-story-groups-index.md](api-v1-admin-story-groups-index.md)
+- [api-v1-admin-story-groups-items-destroy.md](api-v1-admin-story-groups-items-destroy.md)
+- [api-v1-admin-story-groups-items-index.md](api-v1-admin-story-groups-items-index.md)
+- [api-v1-admin-story-groups-items-media-destroy.md](api-v1-admin-story-groups-items-media-destroy.md)
+- [api-v1-admin-story-groups-items-media-store.md](api-v1-admin-story-groups-items-media-store.md)
+- [api-v1-admin-story-groups-items-show.md](api-v1-admin-story-groups-items-show.md)
+- [api-v1-admin-story-groups-items-store.md](api-v1-admin-story-groups-items-store.md)
+- [api-v1-admin-story-groups-items-update.md](api-v1-admin-story-groups-items-update.md)
+- [api-v1-admin-story-groups-show.md](api-v1-admin-story-groups-show.md)
+- [api-v1-admin-story-groups-store.md](api-v1-admin-story-groups-store.md)
+- [api-v1-admin-story-groups-update.md](api-v1-admin-story-groups-update.md)
+- [api-v1-banners-index.md](api-v1-banners-index.md)
+- [api-v1-stories-index.md](api-v1-stories-index.md)
