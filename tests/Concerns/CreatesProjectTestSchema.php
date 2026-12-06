@@ -1,4 +1,78 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À()¹…µ•ÍÁ…”Q•ÍÑÍq½¹•É¹Ìì()ÕÍ”%±±Õµ¥¹…Ñ•q…Ñ…‰…Í•qM¡•µ…q	±Õ•ÁÉ¥¹Ðì)ÕÍ”%±±Õµ¥¹…Ñ•qMÕÁÁ½ÉÑq……‘•ÍqM¡•µ„ì()ÑÉ…¥ÐÉ•…Ñ•ÍAÉ½©•ÑQ•ÍÑM¡•µ„)ì(€€€ÁÉ½Ñ•Ñ•™Õ¹Ñ¥½¸É•…Ñ•AÉ½©•ÑQ•ÍÑM¡•µ„ ¤èÙ½¥(€€€ì(€€€€€€€M¡•µ„èéÉ•…Ñ” ÕÍ•ÉÌœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ •µ…¥°œ¤´ùÕ¹¥ÅÕ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÀ •µ…¥±}Ù•É¥™¥•‘}…Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ Á…ÍÍÝ½Éœ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÉ•µ•µ‰•ÉQ½­•¸ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” Á•ÉÍ½¹…±}…•ÍÍ}Ñ½­•¹Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùµ½ÉÁ¡Ì Ñ½­•¹…‰±”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ Ñ½­•¸œ°€ØÐ¤´ùÕ¹¥ÅÕ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ•áÐ …‰¥±¥Ñ¥•Ìœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÀ ±…ÍÑ}ÕÍ•‘}…Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÀ •áÁ¥É•Í}…Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” Á•Éµ¥ÍÍ¥½¹Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ Õ…É‘}¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹¥ÅÕ”¡l¹…µ”œ°€Õ…É‘}¹…µ”t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” É½±•Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ Õ…É‘}¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹¥ÅÕ”¡l¹…µ”œ°€Õ…É‘}¹…µ”t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” µ½‘•±}¡…Í}Á•Éµ¥ÍÍ¥½¹Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È Á•Éµ¥ÍÍ¥½¹}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ µ½‘•±}ÑåÁ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È µ½‘•±}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡lµ½‘•±}¥œ°€µ½‘•±}ÑåÁ”t¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¸ Á•Éµ¥ÍÍ¥½¹}¥œ¤´ùÉ•™•É•¹•Ì ¥œ¤´ù½¸ Á•Éµ¥ÍÍ¥½¹Ìœ¤´ù…Í…‘•=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÁÉ¥µ…Éä¡lÁ•Éµ¥ÍÍ¥½¹}¥œ°€µ½‘•±}¥œ°€µ½‘•±}ÑåÁ”t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” µ½‘•±}¡…Í}É½±•Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È É½±•}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ µ½‘•±}ÑåÁ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È µ½‘•±}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡lµ½‘•±}¥œ°€µ½‘•±}ÑåÁ”t¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¸ É½±•}¥œ¤´ùÉ•™•É•¹•Ì ¥œ¤´ù½¸ É½±•Ìœ¤´ù…Í…‘•=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÁÉ¥µ…Éä¡lÉ½±•}¥œ°€µ½‘•±}¥œ°€µ½‘•±}ÑåÁ”t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” É½±•}¡…Í}Á•Éµ¥ÍÍ¥½¹Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È Á•Éµ¥ÍÍ¥½¹}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È É½±•}¥œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¸ Á•Éµ¥ÍÍ¥½¹}¥œ¤´ùÉ•™•É•¹•Ì ¥œ¤´ù½¸ Á•Éµ¥ÍÍ¥½¹Ìœ¤´ù…Í…‘•=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¸ É½±•}¥œ¤´ùÉ•™•É•¹•Ì ¥œ¤´ù½¸ É½±•Ìœ¤´ù…Í…‘•=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÁÉ¥µ…Éä¡lÁ•Éµ¥ÍÍ¥½¹}¥œ°€É½±•}¥t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” ÁÉ½Ù¥¹•Ìœ°™Õ¹Ó[h‘éì¶»§q«^uon (Blueprint $table): void {
+<?php
+
+namespace Tests\Concerns;
+
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+trait CreatesProjectTestSchema
+{
+    protected function createProjectTestSchema(): void
+    {
+        Schema::create('users', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('personal_access_tokens', function (Blueprint $table): void {
+            $table->id();
+            $table->morphs('tokenable');
+            $table->string('name');
+            $table->string('token', 64)->unique();
+            $table->text('abilities')->nullable();
+            $table->timestamp('last_used_at')->nullable();
+            $table->timestamp('expires_at')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create('permissions', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name');
+            $table->string('guard_name');
+            $table->timestamps();
+            $table->unique(['name', 'guard_name']);
+        });
+
+        Schema::create('roles', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name');
+            $table->string('guard_name');
+            $table->timestamps();
+            $table->unique(['name', 'guard_name']);
+        });
+
+        Schema::create('model_has_permissions', function (Blueprint $table): void {
+            $table->unsignedBigInteger('permission_id');
+            $table->string('model_type');
+            $table->unsignedBigInteger('model_id');
+            $table->index(['model_id', 'model_type']);
+            $table->foreign('permission_id')->references('id')->on('permissions')->cascadeOnDelete();
+            $table->primary(['permission_id', 'model_id', 'model_type']);
+        });
+
+        Schema::create('model_has_roles', function (Blueprint $table): void {
+            $table->unsignedBigInteger('role_id');
+            $table->string('model_type');
+            $table->unsignedBigInteger('model_id');
+            $table->index(['model_id', 'model_type']);
+            $table->foreign('role_id')->references('id')->on('roles')->cascadeOnDelete();
+            $table->primary(['role_id', 'model_id', 'model_type']);
+        });
+
+        Schema::create('role_has_permissions', function (Blueprint $table): void {
+            $table->unsignedBigInteger('permission_id');
+            $table->unsignedBigInteger('role_id');
+            $table->foreign('permission_id')->references('id')->on('permissions')->cascadeOnDelete();
+            $table->foreign('role_id')->references('id')->on('roles')->cascadeOnDelete();
+            $table->primary(['permission_id', 'role_id']);
+        });
+
+        Schema::create('provinces', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
@@ -66,7 +140,63 @@ YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À()¹…µ•ÍÁ…”Q•ÍÑÍq½¹•É¹Ìì()
             $table->mediumText('description')->nullable();
             $table->string('full_name')->nullable();
             $table->unsignedTinyInteger('star_rating')->nullable();
-            $tYªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬Õ…‰±”´ùÑ•áÐ …‘‘É•ÍÌœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È å•…É}‰Õ¥±Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È å•…É}É•¹½Ù…Ñ•œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È ™±½½É}½Õ¹Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘%¹Ñ••È Ñ½Ñ…±}É½½µÌœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ” ¡•­}¥¹}Ñ¥µ”œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ” ¡•­}½ÕÑ}Ñ¥µ”œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ Í¡½ÉÑ}‘•ÍÉ¥ÁÑ¥½¸œ°€ÔÀÀ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘%¹Ñ••È Í½ÉÑ}½É‘•Èœ¤´ù‘•™…Õ±Ð À¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù‰½½±•…¸ ¥Í}¡Õ¹Ðœ¤´ù‘•™…Õ±Ð¡™…±Í”¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù‰½½±•…¸ ¥Í}…Ñ¥Ù”œ¤´ù‘•™…Õ±Ð¡™…±Í”¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù‰½½±•…¸ ¥Í}ÁÕ‰±¥Í¡•œ¤´ù‘•™…Õ±Ð¡™…±Í”¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¸¡l¥Ñå}¥œ°€ÍÑÉ••Ñ}¥t¤(€€€€€€€€€€€€€€€€´ùÉ•™•É•¹•Ì¡l¥Ñå}¥œ°€¥t¤(€€€€€€€€€€€€€€€€´ù½¸ ÍÑÉ••ÑÌœ¤(€€€€€€€€€€€€€€€€´ùÉ•ÍÑÉ¥Ñ=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡l¥Ñå}¥œ°€ÍÑÉ••Ñ}¥t¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à ¥Í}¡Õ¹Ðœ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡l¥Í}…Ñ¥Ù”œ°€¥Í}ÁÕ‰±¥Í¡•t¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” É½½µÌœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¹% ¡½Ñ•±}¥œ¤´ù½¹ÍÑÉ…¥¹• ¤´ùÉ•ÍÑÉ¥Ñ=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ•áÐ ‘•ÍÉ¥ÁÑ¥½¸œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È ‰…Í•}…Á…¥Ñäœ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È •áÑÉ…}…Á…¥Ñäœ¤´ù‘•™…Õ±Ð À¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘Mµ…±±%¹Ñ••È ‰•‘}½Õ¹Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù‰½½±•…¸ ¥Í}…Ñ¥Ù”œ¤´ù‘•™…Õ±Ð¡ÑÉÕ”¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘%¹Ñ••È Í½ÉÑ}½É‘•Èœ¤´ù‘•™…Õ±Ð À¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÀ ™¥ÉÍÑ}ÁÉ¥•‘}…Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹¥ÅÕ”¡l¡½Ñ•±}¥œ°€¹…µ”t°€É½½µÍ}¡½Ñ•±}¥‘}¹…µ•}Õ¹¥ÅÕ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡l¡½Ñ•±}¥œ°€¥Í}…Ñ¥Ù”œ°€Í½ÉÑ}½É‘•Èœ°€¥t°€É½½µÍ}Ù¥Í¥‰¥±¥Ñå}½É‘•É}¥¹‘•àœ¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” É½½µ}µ•…±}Á±…¹Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¹% É½½µ}¥œ¤´ù½¹ÍÑÉ…¥¹• ¤´ù…Í…‘•=¹•±•Ñ” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ ¹…µ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ•áÐ ‘•ÍÉ¥ÁÑ¥½¸œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÍÑÉ¥¹œ µ•…±}Á±…¹}ÑåÁ”œ°€ÌÈ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘	¥%¹Ñ••È ‰…Í•}ÁÉ¥”œ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÀ ™¥ÉÍÑ}ÁÉ¥•‘}…Ðœ¤´ù¹Õ±±…‰±” ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù‰½½±•…¸ ¥Í}…Ñ¥Ù”œ¤´ù‘•™…Õ±Ð¡ÑÉÕ”¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹Í¥¹•‘%¹Ñ••È Í½ÉÑ}½É‘•Èœ¤´ù‘•™…Õ±Ð À¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÑ¥µ•ÍÑ…µÁÌ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹¥ÅÕ”¡lÉ½½µ}¥œ°€¹…µ”t¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ùÕ¹¥ÅÕ”¡lÉ½½µ}¥œ°€µ•…±}Á±…¹}ÑåÁ”t°€É½½µ}µ•…±}Á±…¹Í}É½½µ}ÑåÁ•}Õ¹¥ÅÕ”œ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥¹‘•à¡lÉ½½µ}¥œ°€¥Í}…Ñ¥Ù”œ°€Í½ÉÑ}½É‘•Èœ°€¥t°€É½½µ}µ•…±}Á±…¹Í}Ù¥Í¥‰¥±¥Ñå}½É‘•É}¥¹‘•àœ¤ì(€€€€€€€ô¤ì((€€€€€€€M¡•µ„èéÉ•…Ñ” É½½µ}‘…¥±å}ÁÉ¥•Ìœ°™Õ¹Ñ¥½¸€¡	±Õ•ÁÉ¥¹Ð€‘Ñ…‰±”¤èÙ½¥ì(€€€€€€€€€€€€‘Ñ…‰±”´ù¥ ¤ì(€€€€€€€€€€€€‘Ñ…‰±”´ù™½É•¥¹% É½½µ}µ•…±}Á±…¹}¥œ¤´ù½¹Ï[h‘éì¶»§q«^trained('room_meal_plans')->restrictOnDelete();
+            $table->text('address')->nullable();
+            $table->unsignedSmallInteger('year_built')->nullable();
+            $table->unsignedSmallInteger('year_renovated')->nullable();
+            $table->unsignedSmallInteger('floor_count')->nullable();
+            $table->unsignedInteger('total_rooms')->nullable();
+            $table->time('check_in_time')->nullable();
+            $table->time('check_out_time')->nullable();
+            $table->string('short_description', 500)->nullable();
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->boolean('is_hunt')->default(false);
+            $table->boolean('is_active')->default(false);
+            $table->boolean('is_published')->default(false);
+            $table->timestamps();
+            $table->foreign(['city_id', 'street_id'])
+                ->references(['city_id', 'id'])
+                ->on('streets')
+                ->restrictOnDelete();
+            $table->index(['city_id', 'street_id']);
+            $table->index('is_hunt');
+            $table->index(['is_active', 'is_published']);
+        });
+
+        Schema::create('rooms', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('hotel_id')->constrained()->restrictOnDelete();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->unsignedSmallInteger('base_capacity');
+            $table->unsignedSmallInteger('extra_capacity')->default(0);
+            $table->unsignedSmallInteger('bed_count')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamp('first_priced_at')->nullable();
+            $table->timestamps();
+            $table->unique(['hotel_id', 'name'], 'rooms_hotel_id_name_unique');
+            $table->index(['hotel_id', 'is_active', 'sort_order', 'id'], 'rooms_visibility_order_index');
+        });
+
+        Schema::create('room_meal_plans', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('room_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('meal_plan_type', 32);
+            $table->unsignedBigInteger('base_price')->nullable();
+            $table->timestamp('first_priced_at')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+            $table->unique(['room_id', 'name']);
+            $table->unique(['room_id', 'meal_plan_type'], 'room_meal_plans_room_type_unique');
+            $table->index(['room_id', 'is_active', 'sort_order', 'id'], 'room_meal_plans_visibility_order_index');
+        });
+
+        Schema::create('room_daily_prices', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('room_meal_plan_id')->constrained('room_meal_plans')->restrictOnDelete();
             $table->date('date');
             $table->unsignedBigInteger('original_price');
             $table->unsignedBigInteger('final_price');

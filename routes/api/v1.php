@@ -1,4 +1,55 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À()ÕÍ”%±±Õµ¥¹…Ñ•q!ÑÑÁq)Í½¹I•ÍÁ½¹Í”ì)ÕÍ”%±±Õµ¥¹…Ñ•qMÕÁÁ½ÉÑq……‘•ÍqI½ÕÑ”ì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅqµ•¹¥Ñå…Ñ•½Éå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅqµ•¹¥Ñå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq¥Ñå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq!½Ñ•±½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq!½Ñ•±I•Ù¥•Ý½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅqAÉ¥¥¹½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q…¥±åAÉ¥•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q¡¥±‘•I…¹•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅqAÉ½Ù¥¹•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq!½Ñ•±QåÁ•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq…Å½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅqI½½µ½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qµ•¹¥Ñå…Ñ•½Éå½¹ÑÉ½±±•È…Ì‘µ¥¹µ•¹¥Ñå…Ñ•½Éå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qµ•¹¥Ñå½¹ÑÉ½±±•È…Ì‘µ¥¹µ•¹¥Ñå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qÕÑ¡½¹ÑÉ½±±•È…Ì‘µ¥¹ÕÑ¡½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qUÍ•É½¹ÑÉ½±±•È…Ì‘µ¥¹UÍ•É½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q¥Ñå½¹ÑÉ½±±•È…Ì‘µ¥¹¥Ñå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±½¹ÑÉ½±±•È…Ì‘µ¥¹!½Ñ•±½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qMÑÉ••Ñ½¹ÑÉ½±±•È…Ì‘µ¥¹MÑÉ••Ñ½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±µ•¹¥Ñå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±…±±•Éå½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±A½±¥å½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±I•Ù¥•Ý½¹ÑÉ½±±•È…Ì‘µ¥¹!½Ñ•±I•Ù¥•Ý½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±I½½µ½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qI½½µ5•…±A±…¹½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qAÉ½Ù¥¹•½¹ÑÉ½±±•È…Ì‘µ¥¹AÉ½Ù¥¹•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q!½Ñ•±QåÁ•½¹ÑÉ½±±•È…Ì‘µ¥¹!½Ñ•±QåÁ•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹qAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q5•…±A±…¹QåÁ•½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q…Å	…¹­%Ñ•µ½¹ÑÉ½±±•Èì)ÕÍ”ÁÁq!ÑÑÁq½¹ÑÉ½±±•ÉÍqÁ¥qXÅq‘µ¥¹q…Å=Ý¹•É½¹ÑÉ½±±•Èì()I½ÕÑ”èé•Ð œ½¡•…±Ñ œ°ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸€ ¤è)Í½¹I•ÍÁ½¹Í”ì(€€€É•ÑÕÉ¸É•ÍÁ½¹Í” ¤´ù©Í½¸¡l(€€€€€€€€‘…Ñ„œ€ôøl(€€€€€€€€€€€€ÍÑ…ÑÕÌœ€ôø€½¬œ°(€€€€€€€t°(€€€€€€€€µ•ÍÍ…”œ€ôø€A$¥Ì…Ù…¥±…‰±”¸œ°(€€€t¤ì)ô¤´ù¹…µ” …Á¤¹ØÄ¹¡•…±Ñ œ¤ì()I½ÕÑ”èé•Ð œ½¥Ñ¥•Ìœ°m¥Ñå½¹ÑÉ½±±•Èèé±…ÍÌ°€¥¹‘•àt¤´ù¹…µ” …Á¤¹ØÄ¹¥Ñ¥•Ì¹¥¹‘•àœ¤ì)I½ÕÑ”èé•Ð œ½¥Ñ¥•Ì½í¥ÑäéÍ±Õôœ°m¥Ñå½¹ÑÉ½±±•Èèé±…ÍÌ°€Í¡½Üt¤´ù¹…µ” …Á¤¹ØÄ¹¥Ñ¥•Ì¹Í¡½Üœ¤ì)I½ÕÑ”èé•Ð œ½¥Ñ¥•Ì½í¥ÑäéÍ±Õô½ÍÑÉ••ÑÌœ°m¥Ñå½¹ÑÉ½±±•Èèé±…ÍÌ°€ÍÑÉ••ÑÌt¤´ù¹…µ” …Á¤¹ØÄ¹¥Ñ¥•Ì¹ÍÑÉ••ÑÌœ¤ì)I½ÕÑ”èé•Ð œ½ÁÉ½Ù¥¹•Ìœ°mAÉ½Ù¥¹•½¹ÑÉ½±±•Èèé±…ÍÌ°€¥¹‘•àt¤´ù¹…µ” …Á¤¹ØÄ¹ÁÉ½Ù¥¹•Ì¹¥¹‘•àœ¤ì)I½ÕÑ”èé•Ð œ½ÁÉ½Ù¥¹•Ì½íÁÉ½Ù¥¹”éÍ±Õôœ°mAÉ½Ù¥¹•½¹ÑÉ½±±•Èèé±…ÍÌ°€Í¡½Üt¤´ù¹…µ” …Á¤¹ØÄ¹ÁÉ½Ù¥¹•Ì¹Í¡½Üœ¤ì)I½ÕÑ”èé•Ð œ½ÁÉ½Ù¥¹•Ì½íÁÉ½Ù¥¹”éÍ±Õô½¥Ñ¥•Ìœ°mAÉ½Ù¥¹•½¹ÑÉ½±±•Èèé±…ÍÌ°€¥Ñ¥•Ìt¤´ù¹…µ” …Á¤¹ØÄ¹ÁÉ½Ù¥¹•Ì¹¥Ñ¥•Ì¹¥¹‘•àœ¤ì)I½ÕÑ”èé•Ð œ½™…ÅÌœ°m…Å½¹ÑÉ½±±•Èèé±…ÍÌ°ƒ[h‘éì¶»§q«^wsite'])->name('api.v1.faqs.site');
+<?php
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\AmenityCategoryController;
+use App\Http\Controllers\Api\V1\AmenityController;
+use App\Http\Controllers\Api\V1\CityController;
+use App\Http\Controllers\Api\V1\HotelController;
+use App\Http\Controllers\Api\V1\HotelReviewController;
+use App\Http\Controllers\Api\V1\PricingController;
+use App\Http\Controllers\Api\V1\Admin\DailyPriceController;
+use App\Http\Controllers\Api\V1\Admin\ChildAgeRangeController;
+use App\Http\Controllers\Api\V1\ProvinceController;
+use App\Http\Controllers\Api\V1\HotelTypeController;
+use App\Http\Controllers\Api\V1\FaqController;
+use App\Http\Controllers\Api\V1\RoomController;
+use App\Http\Controllers\Api\V1\Admin\AmenityCategoryController as AdminAmenityCategoryController;
+use App\Http\Controllers\Api\V1\Admin\AmenityController as AdminAmenityController;
+use App\Http\Controllers\Api\V1\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Api\V1\Admin\CityController as AdminCityController;
+use App\Http\Controllers\Api\V1\Admin\HotelController as AdminHotelController;
+use App\Http\Controllers\Api\V1\Admin\StreetController as AdminStreetController;
+use App\Http\Controllers\Api\V1\Admin\HotelAmenityController;
+use App\Http\Controllers\Api\V1\Admin\HotelGalleryController;
+use App\Http\Controllers\Api\V1\Admin\HotelPolicyController;
+use App\Http\Controllers\Api\V1\Admin\HotelReviewController as AdminHotelReviewController;
+use App\Http\Controllers\Api\V1\Admin\HotelRoomController;
+use App\Http\Controllers\Api\V1\Admin\RoomMealPlanController;
+use App\Http\Controllers\Api\V1\Admin\ProvinceController as AdminProvinceController;
+use App\Http\Controllers\Api\V1\Admin\HotelTypeController as AdminHotelTypeController;
+use App\Http\Controllers\Api\V1\Admin\PresentationMediaController;
+use App\Http\Controllers\Api\V1\Admin\MealPlanTypeController;
+use App\Http\Controllers\Api\V1\Admin\FaqBankItemController;
+use App\Http\Controllers\Api\V1\Admin\FaqOwnerController;
+
+Route::get('/health', static function (): JsonResponse {
+    return response()->json([
+        'data' => [
+            'status' => 'ok',
+        ],
+        'message' => 'API is available.',
+    ]);
+})->name('api.v1.health');
+
+Route::get('/cities', [CityController::class, 'index'])->name('api.v1.cities.index');
+Route::get('/cities/{city:slug}', [CityController::class, 'show'])->name('api.v1.cities.show');
+Route::get('/cities/{city:slug}/streets', [CityController::class, 'streets'])->name('api.v1.cities.streets');
+Route::get('/provinces', [ProvinceController::class, 'index'])->name('api.v1.provinces.index');
+Route::get('/provinces/{province:slug}', [ProvinceController::class, 'show'])->name('api.v1.provinces.show');
+Route::get('/provinces/{province:slug}/cities', [ProvinceController::class, 'cities'])->name('api.v1.provinces.cities.index');
+Route::get('/faqs', [FaqController::class, 'site'])->name('api.v1.faqs.site');
 Route::get('/hotel-types', [HotelTypeController::class, 'index'])->name('api.v1.hotel-types.index');
 Route::get('/amenity-categories', [AmenityCategoryController::class, 'index'])->name('api.v1.amenity-categories.index');
 Route::get('/amenities', [AmenityController::class, 'index'])->name('api.v1.amenities.index');
@@ -33,7 +84,35 @@ Route::prefix('admin')
         Route::get('/faqs/site', [FaqOwnerController::class, 'showSite'])->name('faqs.site.show');
         Route::put('/faqs/site/bank-items', [FaqOwnerController::class, 'replaceSiteBankItems'])->name('faqs.site.bank-items.replace');
         Route::post('/faqs/site/custom', [FaqOwnerController::class, 'storeSiteCustom'])->name('faqs.site.custom.store');
-        Route::patch('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'updateSiteCustom'])->name('faqs.YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÕÍ¥Ñ”¹ÕÍÑ½´¹ÕÁ‘…Ñ”œ¤ì(€€€€€€€I½ÕÑ”èé‘•±•Ñ” œ½™…ÅÌ½Í¥Ñ”½ÕÍÑ½´½í™…Åôœ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€‘•ÍÑÉ½åM¥Ñ•ÕÍÑ½´t¤´ù¹…µ” ™…ÅÌ¹Í¥Ñ”¹ÕÍÑ½´¹‘•ÍÑÉ½äœ¤ì(€€€€€€€I½ÕÑ”èé•Ð œ½™…ÅÌ½íÍ½Á•ô½í½Ý¹•Éôœ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€Í¡½Üt¤´ùÝ¡•É” Í½Á”œ°€¡½Ñ•±ñ¥ÑåñÁÉ½Ù¥¹”œ¤´ù¹…µ” ™…ÅÌ¹½Ý¹•È¹Í¡½Üœ¤ì(€€€€€€€I½ÕÑ”èéÁÕÐ œ½™…ÅÌ½íÍ½Á•ô½í½Ý¹•Éô½‰…¹¬µ¥Ñ•µÌœ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€É•Á±…•	…¹­%Ñ•µÌt¤´ùÝ¡•É” Í½Á”œ°€¡½Ñ•±ñ¥ÑåñÁÉ½Ù¥¹”œ¤´ù¹…µ” ™…ÅÌ¹½Ý¹•È¹‰…¹¬µ¥Ñ•µÌ¹É•Á±…”œ¤ì(€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½™…ÅÌ½íÍ½Á•ô½í½Ý¹•Éô½ÕÍÑ½´œ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€ÍÑ½É•ÕÍÑ½´t¤´ùÝ¡•É” Í½Á”œ°€¡½Ñ•±ñ¥ÑåñÁÉ½Ù¥¹”œ¤´ù¹…µ” ™…ÅÌ¹½Ý¹•È¹ÕÍÑ½´¹ÍÑ½É”œ¤ì(€€€€€€€I½ÕÑ”èéÁ…Ñ  œ½™…ÅÌ½íÍ½Á•ô½í½Ý¹•Éô½ÕÍÑ½´½í™…Åôœ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€ÕÁ‘…Ñ•ÕÍÑ½´t¤´ùÝ¡•É” Í½Á”œ°€¡½Ñ•±ñ¥ÑåñÁÉ½Ù¥¹”œ¤´ù¹…µ” ™…ÅÌ¹½Ý¹•È¹ÕÍÑ½´¹ÕÁ‘…Ñ”œ¤ì(€€€€€€€I½ÕÑ”èé‘•±•Ñ” œ½™…ÅÌ½íÍ½Á•ô½í½Ý¹•Éô½ÕÍÑ½´½í™…Åôœ°m…Å=Ý¹•É½¹ÑÉ½±±•Èèé±…ÍÌ°€‘•ÍÑÉ½åÕÍÑ½´t¤´ùÝ¡•É” Í½Á”œ°€¡½Ñ•±ñ¥ÑåñÁÉ½Ù¥¹”œ¤´ù¹…µ” ™…ÅÌ¹½Ý¹•È¹ÕÍÑ½´¹‘•ÍÑÉ½äœ¤ì((€€€€€€€I½ÕÑ”èé•Ð œ½ÕÍ•ÉÌœ°m‘µ¥¹UÍ•É½¹ÑÉ½±±•Èèé±…ÍÌ°€¥¹‘•àt¤´ù¹…µ” ÕÍ•ÉÌ¹¥¹‘•àœ¤ì(€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½ÕÍ•ÉÌœ°m‘µ¥¹UÍ•É½¹ÑÉ½±±•Èèé±…ÍÌ°€ÍÑ½É”t¤´ù¹…µ” ÕÍ•ÉÌ¹ÍÑ½É”œ¤ì(€€€€€€€I½ÕÑ”èé•Ð œ½ÕÍ•ÉÌ½íÕÍ•Éôœ°m‘µ¥¹UÍ•É½¹ÑÉ½±±•Èèé±…ÍÌ°€Í¡½Üt¤´ù¹…µ” ÕÍ•ÉÌ¹Í¡½Üœ¤ì(€€€€€€€I½ÕÑ”èéÁ…Ñ  œ½ÕÍ•ÉÌ½íÕÍ•Éôœ°m‘µ¥¹UÍ•É½¹ÑÉ½±±•Èèé±…ÍÌ°€ÕÁ‘…Ñ”t¤´ù¹…µ” ÕÍ•ÉÌ¹ÕÁ‘…Ñ”œ¤ì((€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” ¥Ñ¥•Ìœ°‘µ¥¹¥Ñå½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” ÁÉ½Ù¥¹•Ìœ°‘µ¥¹AÉ½Ù¥¹•½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” ¡½Ñ•°µÑåÁ•Ìœ°‘µ¥¹!½Ñ•±QåÁ•½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” ÍÑÉ••ÑÌœ°‘µ¥¹MÑÉ••Ñ½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” …µ•¹¥Ñäµ…Ñ•½É¥•Ìœ°‘µ¥¹µ•¹¥Ñå…Ñ•½Éå½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” …µ•¹¥Ñ¥•Ìœ°‘µ¥¹µ•¹¥Ñå½¹ÑÉ½±±•Èèé±…ÍÌ¤ì(€€€€€€€I½ÕÑ”èé…Á¥I•Í½ÕÉ” ¡½Ñ•±Ìœ°‘µ¥¹!½Ñ•±½¹ÑÉ½±±•Èèé±…ÍÌ¤´ù½¹±ä¡l¥¹‘•àœ°€Í¡½Üœ°€ÍÑ½É”œ°€ÕÁ‘…Ñ”t¤ì(€€€€€€€I½ÕÑ”èé•Ð œ½µ•…°µÁ±…¸µÑåÁ•Ìœ°m5•…±A±…¹QåÁ•½¹ÑÉ½±±•Èèé±…ÍÌ°€¥¹‘•àt¤´ù¹…µ” µ•…°µÁ±…¸µÑåÁ•Ì¹¥¹‘•àœ¤ì((€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½ÁÉ½Ù¥¹•Ì½íÁÉ½Ù¥¹•ô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€ÁÉ½Ù¥¹•%µ…”t¤´ù¹…µ” ÁÉ½Ù¥¹•Ì¹™•…ÑÕÉ•µ¥µ…”¹ÍÑ½É”œ¤ì(€€€€€€€I½ÕÑ”èé‘•±•Ñ” œ½ÁÉ½Ù¥¹•Ì½íÁÉ½Ù¥¹•ô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€‘•±•Ñ•AÉ½Ù¥¹•%µ…”t¤´ù¹…µ” ÁÉ½Ù¥¹•Ì¹™•…ÑÕÉ•µ¥µ…”¹‘•ÍÑÉ½äœ¤ì(€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½¥Ñ¥•Ì½í¥Ñåô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€¥Ñå%µ…”t¤´ù¹…µ” ¥Ñ¥•Ì¹™•…ÑÕÉ•µ¥µ…”¹ÍÑ½É”œ¤ì(€€€€€€€I½ÕÑ”èé‘•±•Ñ” œ½¥Ñ¥•Ì½í¥Ñåô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€‘•±•Ñ•¥Ñå%µ…”t¤´ù¹…µ” ¥Ñ¥•Ì¹™•…ÑÕÉ•µ¥µ…”¹‘•ÍÑÉ½äœ¤ì(€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½¡½Ñ•±Ì½í¡½Ñ•±ô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€¡½Ñ•±%µ…”t¤´ù¹…µ” ¡½Ñ•±Ì¹™•…ÑÕÉ•µ¥µ…”¹ÍÑ½É”œ¤ì(€€€€€€€I½ÕÑ”èé‘•±•Ñ” œ½¡½Ñ•±Ì½í¡½Ñ•±ô½™•…ÑÕÉ•µ¥µ…”œ°mAÉ•Í•¹Ñ…Ñ¥½¹5•‘¥…½¹ÑÉ½±±•Èèé±…ÍÌ°€‘•±•Ñ•!½Ñ•±%µ…”t¤´ù¹…µ” ¡½Ñ•±Ì¹™•…ÑÕÉ•µ¥µ…”¹‘•ÍÑÉ½äœ¤ì(€€€€€€€I½ÕÑ”èéÁ½ÍÐ œ½¡¿[h‘éì¶»§q«^tels/{hotel}/intro-video', [PresentationMediaController::class, 'hotelVideo'])->name('hotels.intro-video.store');
+        Route::patch('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'updateSiteCustom'])->name('faqs.site.custom.update');
+        Route::delete('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'destroySiteCustom'])->name('faqs.site.custom.destroy');
+        Route::get('/faqs/{scope}/{owner}', [FaqOwnerController::class, 'show'])->where('scope', 'hotel|city|province')->name('faqs.owner.show');
+        Route::put('/faqs/{scope}/{owner}/bank-items', [FaqOwnerController::class, 'replaceBankItems'])->where('scope', 'hotel|city|province')->name('faqs.owner.bank-items.replace');
+        Route::post('/faqs/{scope}/{owner}/custom', [FaqOwnerController::class, 'storeCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.store');
+        Route::patch('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'updateCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.update');
+        Route::delete('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'destroyCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.destroy');
+
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+        Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+        Route::patch('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+
+        Route::apiResource('cities', AdminCityController::class);
+        Route::apiResource('provinces', AdminProvinceController::class);
+        Route::apiResource('hotel-types', AdminHotelTypeController::class);
+        Route::apiResource('streets', AdminStreetController::class);
+        Route::apiResource('amenity-categories', AdminAmenityCategoryController::class);
+        Route::apiResource('amenities', AdminAmenityController::class);
+        Route::apiResource('hotels', AdminHotelController::class)->only(['index', 'show', 'store', 'update']);
+        Route::get('/meal-plan-types', [MealPlanTypeController::class, 'index'])->name('meal-plan-types.index');
+
+        Route::post('/provinces/{province}/featured-image', [PresentationMediaController::class, 'provinceImage'])->name('provinces.featured-image.store');
+        Route::delete('/provinces/{province}/featured-image', [PresentationMediaController::class, 'deleteProvinceImage'])->name('provinces.featured-image.destroy');
+        Route::post('/cities/{city}/featured-image', [PresentationMediaController::class, 'cityImage'])->name('cities.featured-image.store');
+        Route::delete('/cities/{city}/featured-image', [PresentationMediaController::class, 'deleteCityImage'])->name('cities.featured-image.destroy');
+        Route::post('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'hotelImage'])->name('hotels.featured-image.store');
+        Route::delete('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'deleteHotelImage'])->name('hotels.featured-image.destroy');
+        Route::post('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'hotelVideo'])->name('hotels.intro-video.store');
         Route::post('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'roomImage'])->name('hotels.rooms.featured-image.store');
         Route::delete('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'deleteRoomImage'])->name('hotels.rooms.featured-image.destroy');
         Route::delete('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'deleteHotelVideo'])->name('hotels.intro-video.destroy');

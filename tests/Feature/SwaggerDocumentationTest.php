@@ -1,4 +1,80 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À()¹…µ•ÍÁ…”Q•ÍÑÍq•…ÑÕÉ”ì()ÕÍ”%±±Õµ¥¹…Ñ•qMÕÁÁ½ÉÑq……‘•Íq¥±”ì)ÕÍ”%±±Õµ¥¹…Ñ•qMÕÁÁ½ÉÑqMÑÈì)ÕÍ”Q•ÍÑÍqQ•ÍÑ…Í”ì()±…ÍÌMÝ…•É½Õµ•¹Ñ…Ñ¥½¹Q•ÍÐ•áÑ•¹‘ÌQ•ÍÑ…Í”)ì(€€€ÁÉ¥Ù…Ñ”€ýÍÑÉ¥¹œ€‘ÍÝ…•É½ÍA…Ñ €ô¹Õ±°ì((€€€ÁÉ½Ñ•Ñ•™Õ¹Ñ¥½¸Ñ•…É½Ý¸ ¤èÙ½¥(€€€ì(€€€€€€€¥˜€ ‘Ñ¡¥Ì´ùÍÝ…•É½ÍA…Ñ €„ôô¹Õ±°¤ì(€€€€€€€€€€€¥±”èé‘•±•Ñ•¥É•Ñ½Éä ‘Ñ¡¥Ì´ùÍÝ…•É½ÍA…Ñ ¤ì(€€€€€€€ô((€€€€€€€Á…É•¹ÐèéÑ•…É½Ý¸ ¤ì(€€€ô((€€€ÁÕ‰±¥Œ™Õ¹Ñ¥½¸Ñ•ÍÑ}ÍÝ…•É}Õ¥}¥Í}…Ù…¥±…‰±•}¥¹}Ñ•ÍÑ¥¹}•¹Ù¥É½¹µ•¹Ð ¤èÙ½¥(€€€ì(€€€€€€€€‘Ñ¡¥Ì´ù•Ð œ½…Á¤½‘½Õµ•¹Ñ…Ñ¥½¸œ¤´ù…ÍÍ•ÉÑ=¬ ¤ì(€€€ô((€€€ÁÕ‰±¥Œ™Õ¹Ñ¥½¸Ñ•ÍÑ}ÍÝ…•É}¥Í}¡¥‘‘•¹}¥¹}ÁÉ½‘ÕÑ¥½¹}Õ¹±•ÍÍ}•áÁ±¥¥Ñ±å}•¹…‰±• ¤èÙ½¥(€€€ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÁÁl•¹Øt€ô€ÁÉ½‘ÕÑ¥½¸œì(€€€€€€€½¹™¥œ¡l°ÔµÍÝ…•È¹‘•™…Õ±ÑÌ¹…•ÍÌ¹ÁÉ½‘ÕÑ¥½¹}•¹…‰±•œ€ôø™…±Í•t¤ì((€€€€€€€€‘Ñ¡¥Ì´ù•Ð œ½…Á¤½‘½Õµ•¹Ñ…Ñ¥½¸œ¤´ù…ÍÍ•ÉÑ9½Ñ½Õ¹ ¤ì((€€€€€€€½¹™¥œ¡l°ÔµÍÝ…•È¹‘•™…Õ±ÑÌ¹…•ÍÌ¹ÁÉ½‘ÕÑ¥½¹}•¹…‰±•œ€ôøÑÉÕ•t¤ì((€€€€€€€€‘Ñ¡¥Ì´ù•Ð œ½…Á¤½‘½Õµ•¹Ñ…Ñ¥½¸œ¤´ù…ÍÍ•ÉÑ=¬ ¤ì(€€€ô((€€€ÁÕ‰±¥Œ™Õ¹Ñ¥½¸Ñ•ÍÑ}½Á•¹…Á¥}©Í½¹}¥Í}•¹•É…Ñ•‘}…Í}½Á•¹…Á¥|ÌÄ ¤èÙ½¥(€€€ì(€€€€€€€€‘ÍÁ•Œ€ô€‘Ñ¡¥Ì´ù•¹•É…Ñ•‘MÁ•¥™¥…Ñ¥½¸ ¤ì((€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑM…µ” œÌ¸Ä¸Àœ°€‘ÍÁ•l½Á•¹…Á¤t¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑM…µ” !½Ñ•°A$œ°€‘ÍÁ•l¥¹™¼ulÑ¥Ñ±”t¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑM…µ” íÍ¡•µ•ôè¼½í¡½ÍÑôœ°€‘ÍÁ•lÍ•ÉÙ•ÉÌulÁulÕÉ°t¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä Í…¹ÑÕµ	•…É•Èœ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ•ÕÉ¥ÑåM¡•µ•Ìt¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑM…µ” ¡ÑÑÀœ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ•ÕÉ¥ÑåM¡•µ•ÌulÍ…¹ÑÕµ	•…É•ÈulÑåÁ”t¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑM…µ” ‰•…É•Èœ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ•ÕÉ¥ÑåM¡•µ•ÌulÍ…¹ÑÕµ	•…É•ÈulÍ¡•µ”t¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä Á¥MÕ•ÍÍ¹Ù•±½Á”œ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ¡•µ…Ìt¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä Á¥A…¥¹…Ñ•‘¹Ù•±½Á”œ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ¡•µ…Ìt¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä Á¥ÉÉ½Èœ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ¡•µ…Ìt¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä A…¥¹…Ñ¥½¹1¥¹­Ìœ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ¡•µ…Ìt¤ì(€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä A…¥¹…Ñ¥½¹5•Ñ„œ°€‘ÍÁ•l½µÁ½¹•¹ÑÌulÍ¡•µ…Ìt¤ì(€€€ô((€€€ÁÕ‰±¥Œ™Õ¹Ñ¥½¸Ñ•ÍÑ}•Ù•Éå}¹…µ•‘}ØÅ}É½ÕÑ•}µ•Ñ¡½‘}¥Í}‘½Õµ•¹Ñ•‘}…¹‘}Í•ÕÉ¥Ñå}µ…Ñ¡•Í}µ¥‘‘±•Ý…É” ¤èÙ½¥(€€€ì(€€€€€€€€‘ÍÁ•Œ€ô€‘Ñ¡¥Ì´ù•¹•É…Ñ•‘MÁ•¥™¥…Ñ¥½¸ ¤ì(€€€€€€€€‘…Á¥I½ÕÑ•Ì€ô½±±•Ð¡…ÁÀ É½ÕÑ•Èœ¤´ù•ÑI½ÕÑ•Ì ¤´ù•ÑI½ÕÑ•Ì ¤¤(€€€€€€€€€€€€´ù™¥±Ñ•È¡™¸€ ‘É½ÕÑ”¤è‰½½°€ôøÍÑÉ}ÍÑ…ÉÑÍ}Ý¥Ñ  ¡ÍÑÉ¥¹œ¤€‘É½ÕÑ”´ù•Ñ9…µ” ¤°€…Á¤¹ØÄ¸œ¤¤ì((€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑ½Õ¹Ð ÄÌÐ°€‘…Á¥I½ÕÑ•Ì´ùÕ¹¥ÅÕ”¡™¸€ ‘É½ÕÑ”¤€ôø€‘É½ÕÑ”´ù•Ñ9…µ” ¤¤¤ì((€€€€€€€€‘•áÁ•Ñ•‘=Á•É…Ñ¥½¹Ì€ômtì((€€€€€€€™½É•… € ‘…Á¥I½ÕÑ•Ì…Ì€‘É½ÕÑ”¤ì(€€€€€€€€€€€€‘Á…Ñ €ô€œ¼œ¸‘É½ÕÑ”´ùÕÉ¤ ¤ì(€€€€€€€€€€€€‘É•ÅÕ¥É•Í‘µ¥¸€ôÍÑÉ}ÍÑ…ÉÑÍ}Ý¥Ñ  ¡ÍÑÉ¥¹œ¤€‘É½ÕÑ”´ù•Ñ9…µ” ¤°€…Á¤¹ØÄ¹…‘µ¥¸¸œ¤(€€€€€€€€€€€€€€€€˜˜€‘É½ÕÑ”´ù•Ñ9…µ” ¤€„ôô€…Á¤¹ØÄ¹…‘µ¥¸¹…ÕÑ ¹±½¥¸œì((€€€€€€€€€€€™½É•… € ‘É½ÕÑ”´ùµ•Ñ¡½‘Ì ¤…Ì€‘µ•Ñ¡½¤ì(€€€€€€€€€€€€€€€€‘µ•Ñ¡½€ôÍÑÉÑ½±½Ý•È ‘µ•Ñ¡½¤ì(€€€€€€€€€€€€€€€¥˜€ „¥¹}…ÉÉ…ä ‘µ•Ñ¡½°l•Ðœ°€¡•…œ°€Á½ÍÐœ°€ÁÕÐœ°€Á…Ñ œ°€‘•±•Ñ”œ°€½ÁÑ¥½¹Ìœ°€ÑÉ…”t°ÑÉÕ”¤¤ì(€€€€€€€€€€€€€€€€€€€½¹Ñ¥¹Õ”ì(€€€€€€€€€€€€€€€ô((€€€€€€€€€€€€ƒ[h‘éì¶»§q«^t  $expectedOperations[] = $method.' '.$path;
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class SwaggerDocumentationTest extends TestCase
+{
+    private ?string $swaggerDocsPath = null;
+
+    protected function tearDown(): void
+    {
+        if ($this->swaggerDocsPath !== null) {
+            File::deleteDirectory($this->swaggerDocsPath);
+        }
+
+        parent::tearDown();
+    }
+
+    public function test_swagger_ui_is_available_in_testing_environment(): void
+    {
+        $this->get('/api/documentation')->assertOk();
+    }
+
+    public function test_swagger_is_hidden_in_production_unless_explicitly_enabled(): void
+    {
+        $this->app['env'] = 'production';
+        config(['l5-swagger.defaults.access.production_enabled' => false]);
+
+        $this->get('/api/documentation')->assertNotFound();
+
+        config(['l5-swagger.defaults.access.production_enabled' => true]);
+
+        $this->get('/api/documentation')->assertOk();
+    }
+
+    public function test_openapi_json_is_generated_as_openapi_31(): void
+    {
+        $spec = $this->generatedSpecification();
+
+        $this->assertSame('3.1.0', $spec['openapi']);
+        $this->assertSame('Hotel API', $spec['info']['title']);
+        $this->assertSame('{scheme}://{host}', $spec['servers'][0]['url']);
+        $this->assertArrayHasKey('sanctumBearer', $spec['components']['securitySchemes']);
+        $this->assertSame('http', $spec['components']['securitySchemes']['sanctumBearer']['type']);
+        $this->assertSame('bearer', $spec['components']['securitySchemes']['sanctumBearer']['scheme']);
+        $this->assertArrayHasKey('ApiSuccessEnvelope', $spec['components']['schemas']);
+        $this->assertArrayHasKey('ApiPaginatedEnvelope', $spec['components']['schemas']);
+        $this->assertArrayHasKey('ApiError', $spec['components']['schemas']);
+        $this->assertArrayHasKey('PaginationLinks', $spec['components']['schemas']);
+        $this->assertArrayHasKey('PaginationMeta', $spec['components']['schemas']);
+    }
+
+    public function test_every_named_v1_route_method_is_documented_and_security_matches_middleware(): void
+    {
+        $spec = $this->generatedSpecification();
+        $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
+            ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
+
+        $this->assertCount(134, $apiRoutes->unique(fn ($route) => $route->getName()));
+
+        $expectedOperations = [];
+
+        foreach ($apiRoutes as $route) {
+            $path = '/'.$route->uri();
+            $requiresAdmin = str_starts_with((string) $route->getName(), 'api.v1.admin.')
+                && $route->getName() !== 'api.v1.admin.auth.login';
+
+            foreach ($route->methods() as $method) {
+                $method = strtolower($method);
+                if (! in_array($method, ['get', 'head', 'post', 'put', 'patch', 'delete', 'options', 'trace'], true)) {
+                    continue;
+                }
+
+                $expectedOperations[] = $method.' '.$path;
                 $this->assertArrayHasKey($path, $spec['paths'], $route->getName());
                 $this->assertArrayHasKey($method, $spec['paths'][$path], $route->getName());
                 $operation = $spec['paths'][$path][$method];
@@ -44,7 +120,49 @@ YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À()¹…µ•ÍÁ…”Q•ÍÑÍq•…ÑÕÉ”ì()Õ
             'HotelPolicyResource', 'AdminHotelPolicyResource', 'RoomMealPlanResource', 'AdminRoomMealPlanResource',
             'RoomResource', 'HotelListResource', 'HotelResource', 'AdminHotelResource', 'HotelReviewResource',
             'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource', 'ApiSuccessHotelReviewResource',
-            'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛM5N‹Z–‹­¦ëeŠw¬ÕI½½µ…¥±å¡¥±‘AÉ¥•I•Í½ÕÉ”œ°€AÉ¥•…±•¹‘…É…äœ°€AÉ¥•…±•¹‘…É…Ñ„œ°€AÉ¥•EÕ½Ñ•…Ñ„œ°(€€€€€€€€€€€€…¥±åAÉ¥•]É¥Ñ•I•ÅÕ•ÍÐœ°€	Õ±­AÉ¥•]É¥Ñ•I•ÅÕ•ÍÐœ°€¡¥±‘•I…¹•]É¥Ñ•I•ÅÕ•ÍÐœ°€¡¥±‘•I…¹•UÁ‘…Ñ•I•ÅÕ•ÍÐœ°(€€€€€€€€€€€€…ÅM½Á”œ°€…Å	…¹­%Ñ•µI•Í½ÕÉ”œ°€ÕÍÑ½µ…ÅI•Í½ÕÉ”œ°€AÕ‰±¥…ÅI•Í½ÕÉ”œ°€…Å½¹Ñ•¹ÑI•ÅÕ•ÍÐœ°€…Å½¹Ñ•¹ÑA…Ñ¡I•ÅÕ•ÍÐœ°€…Å	…¹­%Ñ•µ]É¥Ñ•I•ÅÕ•ÍÐœ°€…ÅÍÍ¥¹µ•¹ÑI•Á±…•I•ÅÕ•ÍÐœ°€Á¥MÕ•ÍÍ…Å	…¹­%Ñ•´œ°€Á¥MÕ•ÍÍ…Å=Ý¹•Èœ°€Á¥ÉÉ…åAÕ‰±¥…ÅI•Í½ÕÉ”œ°€Á¥MÕ•ÍÍÕÍÑ½µ…ÅI•Í½ÕÉ”œ°€AÉ½Ù¥¹••Ñ…¥±I•Í½ÕÉ”œ°€Á¥MÕ•ÍÍAÉ½Ù¥¹••Ñ…¥±I•Í½ÕÉ”œ°€Á¥A…¥¹…Ñ•‘…Å	…¹­%Ñ•µI•Í½ÕÉ”œ°(€€€€€€€€€€€€Á¥MÕ•ÍÍAÉ¥•…±•¹‘…Èœ°€Á¥MÕ•ÍÍAÉ¥•EÕ½Ñ”œ°€Á¥MÕ•ÍÍI½½µ…¥±åAÉ¥•I•Í½ÕÉ”œ°€Á¥MÕ•ÍÍ!½Ñ•±¡¥±‘•I…¹•I•Í½ÕÉ”œ°€Á¥A…¥¹…Ñ•‘!½Ñ•±¡¥±‘•I…¹•I•Í½ÕÉ”œ°(€€€€€€€t…Ì€‘Í¡•µ„¤ì(€€€€€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä ‘Í¡•µ„°€‘Í¡•µ…Ì°€‘Í¡•µ„¸œµÕÍÐ‰”ÁÉ•Í•¹Ð¥¸=Á•¹A$½µÁ½¹•¹ÑÌ¸œ¤ì(€€€€€€€ô((€€€€€€€™½É•… € ‘ÍÁ•lÁ…Ñ¡Ìt…Ì€‘Á…Ñ¡%Ñ•´¤ì(€€€€€€€€€€€™½É•… € ‘Á…Ñ¡%Ñ•´…Ì€‘½Á•É…Ñ¥½¸¤ì(€€€€€€€€€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä œÐÈäœ°€‘½Á•É…Ñ¥½¹lÉ•ÍÁ½¹Í•Ìt€üümt°€‘½Á•É…Ñ¥½¹l½Á•É…Ñ¥½¹%t€üü€½Á•É…Ñ¥½¸œ¤ì((€€€€€€€€€€€€€€€¥˜€¡¥¹}…ÉÉ…ä ‘½Á•É…Ñ¥½¹l½Á•É…Ñ¥½¹%t€üü€œœ°l(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}¥Ñ¥•Í}ÕÁ‘…Ñ•}ÁÕÐœ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}¥Ñ¥•Í}ÕÁ‘…Ñ•}Á…Ñ œ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}¥Ñ¥•Í}‘•ÍÑÉ½å}‘•±•Ñ”œ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}ÁÉ½Ù¥¹•Í}‘•ÍÑÉ½å}‘•±•Ñ”œ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}¡½Ñ•±}ÑåÁ•Í}‘•ÍÑÉ½å}‘•±•Ñ”œ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}ÍÑÉ••ÑÍ}‘•ÍÑÉ½å}‘•±•Ñ”œ°(€€€€€€€€€€€€€€€€€€€€…Á¥}ØÅ}…‘µ¥¹}…µ•¹¥Ñå}…Ñ•½É¥•Í}‘•ÍÑÉ½å}‘•±•Ñ”œ°(€€€€€€€€€€€€€€€t°ÑÉÕ”¤¤ì(€€€€€€€€€€€€€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä œÐÀäœ°€‘½Á•É…Ñ¥½¹lÉ•ÍÁ½¹Í•Ìt¤ì(€€€€€€€€€€€€€€€ô((€€€€€€€€€€€€€€€€‘Ù…±¥‘…Ñ•‘EÕ•Éä€ô…ÉÉ…å}™¥±Ñ•È (€€€€€€€€€€€€€€€€€€€€‘½Á•É…Ñ¥½¹lÁ…É…µ•Ñ•ÉÌt€üümt°(€€€€€€€€€€€€€€€€€€€™¸€¡…ÉÉ…ä€‘Á…É…µ•Ñ•È¤è‰½½°€ôø€‘Á…É…µ•Ñ•Él¥¸t€ôôô€ÅÕ•Éäœ(€€€€€€€€€€€€€€€€€€€€€€€€˜˜¥¹}…ÉÉ…ä ‘Á…É…µ•Ñ•Él¹…µ”t°l(€€€€€€€€€€€€€€€€€€€€€€€€€€€€Äœ°€Á•É}Á…”œ°€ÍÑ…ÑÕÌœ°€É…Ñ¥¹œœ°€µ½‰¥±”œ°€‘…Ñ•}™É½´œ°€‘…Ñ•}Ñ¼œ°€¥Í}¡Õ¹Ðœ°€¥Í}…Ñ¥Ù”œ°€¥Í}ÁÕ‰±¥Í¡•œ°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥Ñå}¥œ°€¡½Ñ•±}ÑåÁ•}¥œ°€µ•…±}Á±…¸œ°€…Ñ•½Éå}¥œ°€ÍÑ…É}É…Ñ¥¹œœ°€µ¥¹}ÁÉ¥”œ°€µ…á}ÁÉ¥”œ°€¡•­}¥¸œ°€¡•­}½ÕÐœ°€Í½ÉÑ}‰äœ°€™É½´œ°€Ñ¼œ°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥Í}™•…ÑÕÉ•‘}¡½µ•Á…”œ°€¥Í}™•…ÑÕÉ•‘}‰±½œœ°(€€€€€€€€€€€€€€€€€€€€€€€t°ÑÉÕ”¤(€€€€€€€€€€€€€€€€¤ì((€€€€€€€€€€€€€€€¥˜€¡¥ÍÍ•Ð ‘½Á•É…Ñ¥½¹lÉ•ÅÕ•ÍÑ	½‘ät¤ñð€‘Ù…±¥‘…Ñ•‘EÕ•Éä€„ôômt¤ì(€€€€€€€€€€€€€€€€€€€€‘Ñ¡¥Ì´ù…ÍÍ•ÉÑÉÉ…å!…Í-•ä œÐÈÈœ°€‘½Á•É…Ñ¥½¹lÉ•ÍÁ½¹Í•Ìt€üümt°€‘½Á•É…Ñ¥½¹l½Á•É…Ñ¥½¹%t€üü€Ù…±¥‘…Ñ•½Á•É…Ñ¥½¸œ¤ì(€€€€€€€€€€€€€€€ô((€€€€€€€€€€€€€€€€‘ÍÕ•ÍÍM¡•µ„€ô€‘½Á•É…Ñ¥½¹lÉ•ÍÁ½¹Í•ÌulœÈÀÀul½¹Ñ•¹Ðul…ÁÁ±¥…Ñ¥½¸½©Í½¸ulÍ¡•µ„ulœ‘É•˜t(€€€€€€€€€€€€€€€€€€€€üü€‘½Á•É…Ñ¥½¹lÉ•ÍÁ½¹Í•ÌulœÈÀÄul½¹Ñ•¹Ðul…ÁÁ±¥…Ñ¥½¸½©Í½¸ulÍ¡•µ„ulœ‘É•˜t(€€€€€€€€€€€€€€€€€€€€üü¹Õ±°ì((€€€€€€€€€€€€€€€¥˜€ ‘ÍÕ•ÍÍM¡•µ„€„ôô¹Õ±°€˜˜ÍÑÉ}½¹Ñ…¥¹Ì ‘ÍÕ•ÍÍM¡•µ„°€[h‘éì¶»§q«^tiPaginated')) {
+            'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'RoomDailyChildPriceResource', 'PriceCalendarDay', 'PriceCalendarData', 'PriceQuoteData',
+            'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
+            'FaqScope', 'FaqBankItemResource', 'CustomFaqResource', 'PublicFaqResource', 'FaqContentRequest', 'FaqContentPatchRequest', 'FaqBankItemWriteRequest', 'FaqAssignmentReplaceRequest', 'ApiSuccessFaqBankItem', 'ApiSuccessFaqOwner', 'ApiArrayPublicFaqResource', 'ApiSuccessCustomFaqResource', 'ProvinceDetailResource', 'ApiSuccessProvinceDetailResource', 'ApiPaginatedFaqBankItemResource',
+            'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
+        ] as $schema) {
+            $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
+        }
+
+        foreach ($spec['paths'] as $pathItem) {
+            foreach ($pathItem as $operation) {
+                $this->assertArrayHasKey('429', $operation['responses'] ?? [], $operation['operationId'] ?? 'operation');
+
+                if (in_array($operation['operationId'] ?? '', [
+                    'api_v1_admin_cities_update_put',
+                    'api_v1_admin_cities_update_patch',
+                    'api_v1_admin_cities_destroy_delete',
+                    'api_v1_admin_provinces_destroy_delete',
+                    'api_v1_admin_hotel_types_destroy_delete',
+                    'api_v1_admin_streets_destroy_delete',
+                    'api_v1_admin_amenity_categories_destroy_delete',
+                ], true)) {
+                    $this->assertArrayHasKey('409', $operation['responses']);
+                }
+
+                $validatedQuery = array_filter(
+                    $operation['parameters'] ?? [],
+                    fn (array $parameter): bool => $parameter['in'] === 'query'
+                        && in_array($parameter['name'], [
+                            'q', 'per_page', 'status', 'rating', 'mobile', 'date_from', 'date_to', 'is_hunt', 'is_active', 'is_published',
+                            'city_id', 'hotel_type_id', 'meal_plan', 'category_id', 'star_rating', 'min_price', 'max_price', 'check_in', 'check_out', 'sort_by', 'from', 'to',
+                            'is_featured_homepage', 'is_featured_blog',
+                        ], true)
+                );
+
+                if (isset($operation['requestBody']) || $validatedQuery !== []) {
+                    $this->assertArrayHasKey('422', $operation['responses'] ?? [], $operation['operationId'] ?? 'validated operation');
+                }
+
+                $successSchema = $operation['responses']['200']['content']['application/json']['schema']['$ref']
+                    ?? $operation['responses']['201']['content']['application/json']['schema']['$ref']
+                    ?? null;
+
+                if ($successSchema !== null && str_contains($successSchema, 'ApiPaginated')) {
                     $queryNames = array_column(
                         array_filter($operation['parameters'] ?? [], fn (array $parameter): bool => $parameter['in'] === 'query'),
                         'name'
