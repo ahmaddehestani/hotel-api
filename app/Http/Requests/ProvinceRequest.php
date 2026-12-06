@@ -12,7 +12,7 @@ class ProvinceRequest extends ApiFormRequest
     {
         return [
             'name' => [...$this->requiredForCreate(), 'string', 'max:150'],
-            'slug' => [...$this->requiredForCreate(), 'string', 'max:180', Rule::unique('provinces', 'slug')->ignore($this->routeValue('province'))],
+            'slug' => [...$this->requiredForCreate(), 'string', 'max:180', Rule::unique('provinces', 'slug')->ignore($this->routeValue('province')), Rule::unique('province_slug_histories', 'slug')],
             'description' => ['sometimes', 'nullable', 'string'],
             'sort_order' => ['sometimes', 'integer', 'min:0'],
         ];

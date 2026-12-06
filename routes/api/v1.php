@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Admin\SeoMetadataController;
+use App\Http\Controllers\Api\V1\RedirectResolveController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AmenityCategoryController;
@@ -49,6 +50,8 @@ use App\Http\Controllers\Api\V1\Admin\LandingController as AdminLandingControlle
 use App\Http\Controllers\Api\V1\Admin\ArticleCategoryController as AdminArticleCategoryController;
 use App\Http\Controllers\Api\V1\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Api\V1\Admin\ArticleReviewController as AdminArticleReviewController;
+
+Route::get('/seo/resolve', [RedirectResolveController::class, 'show'])->name('api.v1.seo.resolve');
 
 Route::get('/health', static function (): JsonResponse {
     return response()->json([

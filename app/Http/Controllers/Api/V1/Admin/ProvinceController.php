@@ -35,7 +35,7 @@ class ProvinceController extends ApiBaseController
 
     public function update(ProvinceRequest $request, Province $province): JsonResponse
     {
-        $province->update($request->validated());
+        app(\App\Services\GeoHotelSlugService::class)->update($province, $request->validated(), 'province');
         return $this->successResponse(AdminProvinceResource::make($province->refresh()->load('featuredImageMedia')), 'Province updated successfully.');
     }
 

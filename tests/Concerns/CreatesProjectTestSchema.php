@@ -489,7 +489,13 @@ trait CreatesProjectTestSchema
             \Illuminate\Support\Facades\DB::table('seo_static_pages')->insert(['key' => $page->value]);
         }
         foreach (['hotel' => 'hotels', 'article' => 'articles', 'landing' => 'landings', 'attraction' => 'attractions', 'city' => 'cities', 'province' => 'provinces'] as $type => $table) {
-            \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER seo_cleanup_{$table} AFTER DELETE ON {$table} FOR EACH ROW DELETE FROM seo_metadata WHERE owner_type = '{$type}' AND owner_key = CAST(OLD.id AS TEXT)");
+            \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER seo_cleanup_{$table} AFTER DELETE ON {$table} FOR EACH ROW BEGIN DELETE FROM seo_metadata WHERE owner_type = '{$type}' AND owner_key = CAST(OLD.id AS TEXT); END");
+        }
+        foreach (['hotel' => 'hotels', 'city' => 'cities', 'province' => 'provinces'] as $owner => $parent) {
+            Schema::create($owner.'_slug_histories', function (Blueprint $table) use ($owner, $parent): void {
+                $table->id(); $table->foreignId($owner.'_id')->constrained($parent)->cascadeOnDelete();
+                $table->string('slug', 200)->unique(); $table->timestamps();
+            });
         }
     }
 }

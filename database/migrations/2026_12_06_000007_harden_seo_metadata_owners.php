@@ -43,7 +43,8 @@ return new class extends Migration
                 }
                 continue;
             }
-            DB::unprepared("CREATE TRIGGER {$name} AFTER DELETE ON {$table} FOR EACH ROW {$body}");
+            $triggerBody = $driver === 'sqlite' ? "BEGIN {$body}; END" : $body;
+            DB::unprepared("CREATE TRIGGER {$name} AFTER DELETE ON {$table} FOR EACH ROW {$triggerBody}");
         }
     }
 
