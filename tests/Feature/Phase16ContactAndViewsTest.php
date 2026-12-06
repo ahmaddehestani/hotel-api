@@ -10,6 +10,11 @@ class Phase16ContactAndViewsTest extends DomainApiTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        if ($this->usesMariaDbTestDatabase()) {
+            return;
+        }
+
         (require database_path('migrations/2026_12_06_000011_create_contact_messages_and_article_daily_views.php'))->up();
         (require database_path('migrations/2026_12_06_000012_create_site_settings_table.php'))->up();
     }
