@@ -10,7 +10,7 @@ return [
 
     'allowed_origins' => CorsOriginPolicy::allowedOrigins(
         env('CORS_ALLOWED_ORIGINS', ''),
-        app()->environment('production'),
+        env('APP_ENV') === 'production',
     ),
 
     'allowed_origins_patterns' => [],

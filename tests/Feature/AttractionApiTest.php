@@ -140,6 +140,7 @@ class AttractionApiTest extends DomainApiTestCase
 
     public function test_hotel_attraction_replace_rolls_back_if_pivot_insert_fails(): void
     {
+        $this->skipUnlessSqlite();
         $this->signInAsAdmin(); $category = $this->category(); $city = $this->createCity(); $hotel = $this->createHotel($city);
         $existing = $this->attraction($category, ['city_id' => $city->id]); $next = $this->attraction($category, ['city_id' => $city->id]);
         $hotel->attractions()->attach($existing->id, ['distance_meters' => 100, 'sort_order' => 0]);

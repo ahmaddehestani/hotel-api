@@ -258,3 +258,6 @@
 - [GET /api/v1/homepage](api-v1-homepage-show.md)
 
 - [GET /api/v1/autocomplete](api-v1-autocomplete-index.md)
+
+- [GET /sitemap.xml](api-sitemap-xml.md)
+- [GET /robots.txt](api-robots-txt.md)

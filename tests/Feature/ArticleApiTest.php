@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\FaqScope;
 use App\Models\CustomFaq;
 use App\Models\FaqBankItem;
+use App\Models\Article;
 use App\Models\Hotel;
 use App\Models\Landing;
 use App\Models\LandingCategory;

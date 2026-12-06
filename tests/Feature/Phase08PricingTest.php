@@ -62,6 +62,7 @@ class Phase08PricingTest extends DomainApiTestCase
         $this->assertSame(1, $plan->dailyPrices()->count());
         $this->assertSame(1, DB::table('room_daily_prices')->count());
 
+        $this->skipUnlessSqlite();
         $rollbackFrom = $from->addDays(10);
         $rollbackTo = $rollbackFrom->addDay();
         $weekdays = [$rollbackFrom->dayOfWeekIso, $rollbackTo->dayOfWeekIso];

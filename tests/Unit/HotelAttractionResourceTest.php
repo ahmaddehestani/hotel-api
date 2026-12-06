@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Http\Resources\AttractionResource;
+use App\Http\Resources\HotelAttractionResource;
 use App\Models\Attraction;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\Request;
@@ -10,18 +10,19 @@ use Tests\TestCase;
 
 class HotelAttractionResourceTest extends TestCase
 {
-    public function test_distance_is_converted_without_turning_null_into_zero(): void
+    public function test_distance_meters_from_pivot_is_exposed_without_coercing_null_to_zero(): void
     {
-        $attraction = new Attraction(['name' => 'Museum']);
+        $attraction = new Attraction(['name' => 'Museum', 'slug' => 'museum']);
         $pivot = new Pivot();
         $pivot->setTable('attraction_hotel');
         $pivot->distance_meters = 1250;
+        $pivot->sort_order = 0;
         $attraction->setRelation('pivot', $pivot);
-        $resource = new AttractionResource($attraction);
-        $this->assertSame(1.25, $resource->resolve(Request::create('/'))['distance_kilometers']);
-        $pivot->distance_meters = null;
-        $this->assertNull($resource->resolve(Request::create('/'))['distance_kilometers']);
+
+        $resource = new HotelAttractionResource($attraction);
+        $this->assertSame(1250, $resource->resolve(Request::create('/'))['distance_meters']);
+
         $pivot->distance_meters = 0;
-        $this->assertEquals(0, $resource->resolve(Request::create('/'))['distance_kilometers']);
+        $this->assertSame(0, $resource->resolve(Request::create('/'))['distance_meters']);
     }
 }

@@ -11,12 +11,22 @@ class AdminGalleryUploadRequest extends ApiFormRequest
         return true;
     }
 
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            if ($this->hasFile('file') && ($this->hasFile('files') || $this->file('files'))) {
+                $validator->errors()->add('file', 'The file field cannot be sent together with files.');
+                $validator->errors()->add('files', 'The files field cannot be sent together with file.');
+            }
+        });
+    }
+
     public function rules(): array
     {
         return [
             'gallery_category_id' => ['required', 'integer', 'exists:gallery_categories,id'],
-            'file' => ['required_without:files', 'prohibited_with:files', 'file', new ValidMediaUpload('image')],
-            'files' => ['required_without:file', 'prohibited_with:file', 'array', 'min:1'],
+            'file' => ['required_without:files', 'file', new ValidMediaUpload('image')],
+            'files' => ['required_without:file', 'array', 'min:1'],
             'files.*' => ['file', new ValidMediaUpload('image')],
         ];
     }

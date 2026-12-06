@@ -159,6 +159,7 @@ return [
         /*
          * Package Service Providers...
          */
+        Stevebauman\Purify\PurifyServiceProvider::class,
 
         /*
          * Application Service Providers...
@@ -184,7 +185,7 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
-        // 'Example' => App\Facades\Example::class,
+        'Purify' => Stevebauman\Purify\Facades\Purify::class,
     ])->toArray(),
 
 ];

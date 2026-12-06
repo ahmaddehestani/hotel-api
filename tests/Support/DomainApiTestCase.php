@@ -28,7 +28,7 @@ abstract class DomainApiTestCase extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->createProjectTestSchema();
+        $this->bootstrapProjectDatabaseSchema();
     }
 
     protected function createAdmin(): User
@@ -118,9 +118,16 @@ abstract class DomainApiTestCase extends TestCase
 
     protected function createRoom(Hotel $hotel, array $attributes = []): Room
     {
+        static $roomSequence = 0;
+        $roomSequence++;
+
         $room = Room::query()->create(array_merge([
-            'hotel_id' => $hotel->getKey(), 'name' => 'Test Room', 'base_capacity' => 2, 'extra_capacity' => 0,
-            'is_active' => true, 'sort_order' => 0,
+            'hotel_id' => $hotel->getKey(),
+            'name' => 'Test Room '.$roomSequence,
+            'base_capacity' => 2,
+            'extra_capacity' => 0,
+            'is_active' => true,
+            'sort_order' => 0,
         ], $attributes));
         $room->mealPlans()->create(['name' => 'room_only', 'meal_plan_type' => 'room_only', 'is_active' => true, 'sort_order' => 0]);
         return $room;

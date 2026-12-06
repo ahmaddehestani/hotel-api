@@ -11,10 +11,11 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\DB;
+use Tests\Concerns\ConfiguresIsolatedTestDatabase;
 
 abstract class TestCase extends BaseTestCase
 {
+    use ConfiguresIsolatedTestDatabase;
     use CreatesApplication;
 
     protected string $testingStorageRoot;
@@ -23,14 +24,9 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $this->assertSame('testing', app()->environment());
-        $this->assertSame('sqlite', config('database.default'), 'Tests must use isolated SQLite.');
-        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
-        $this->assertEmpty(config('database.connections.sqlite.url'));
-
-        DB::purge('sqlite');
-        DB::setDefaultConnection('sqlite');
+        $this->configureIsolatedTestDatabaseConnection();
         Cache::setDefaultDriver('array');
+        Cache::flush();
 
         $this->testingStorageRoot = sys_get_temp_dir().DIRECTORY_SEPARATOR.'hotel-api-tests-'.Str::uuid();
         foreach (['local', 'public'] as $disk) {

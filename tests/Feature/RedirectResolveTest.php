@@ -66,6 +66,7 @@ class RedirectResolveTest extends DomainApiTestCase
 
     public function test_slug_update_rolls_back_when_history_insert_fails(): void
     {
+        $this->skipUnlessSqlite();
         $city = $this->createCity(['slug' => 'rollback-original']);
         \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER reject_slug BEFORE INSERT ON city_slug_histories BEGIN SELECT RAISE(ABORT, 'forced'); END");
         try {

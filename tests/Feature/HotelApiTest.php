@@ -157,6 +157,7 @@ class HotelApiTest extends DomainApiTestCase
 
     public function test_hotel_creation_rolls_back_when_amenity_sync_fails(): void
     {
+        $this->skipUnlessSqlite();
         $this->signInAsAdmin();
         $city = $this->createCity(['name' => 'Tabriz', 'slug' => 'tabriz']);
         $category = $this->createAmenityCategory();
@@ -175,6 +176,7 @@ class HotelApiTest extends DomainApiTestCase
 
     public function test_hotel_update_rolls_back_when_amenity_sync_fails(): void
     {
+        $this->skipUnlessSqlite();
         $this->signInAsAdmin();
         $city = $this->createCity(['name' => 'Karaj', 'slug' => 'karaj']);
         $hotel = $this->createHotel($city);

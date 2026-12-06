@@ -39,6 +39,7 @@ class HotelRoomApiTest extends DomainApiTestCase
         $this->postJson($url, array_merge($payload, ['meal_plans' => [['meal_plan_type' => 'breakfast', 'is_active' => false]]]))
             ->assertUnprocessable()->assertJsonValidationErrors('meal_plans');
 
+        $this->skipUnlessSqlite();
         DB::statement("CREATE TRIGGER fail_room_plan BEFORE INSERT ON room_meal_plans BEGIN SELECT RAISE(ABORT, 'forced failure'); END");
         $this->withoutExceptionHandling();
         try {

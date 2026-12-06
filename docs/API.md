@@ -586,3 +586,6 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 - [GET /api/v1/homepage — صفحه اصلی](routes/api-v1-homepage-show.md)
 
 - [GET /api/v1/autocomplete — جست‌وجوی سریع](routes/api-v1-autocomplete-index.md)
+
+- [GET /sitemap.xml](routes/api-sitemap-xml.md)
+- [GET /robots.txt](routes/api-robots-txt.md)

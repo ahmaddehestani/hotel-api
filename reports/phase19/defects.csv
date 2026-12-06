@@ -1,0 +1,20 @@
+id,severity,title,module,file,line,status
+BUG-001,P0,Bootstrap failure config/cors.php app()->environment,Infrastructure,config/cors.php,13,CONFIRMED
+BUG-002,P0,Duplicate Hotel::attractions() fatal,Hotels,app/Models/Hotel.php,87,CONFIRMED
+REQ-001,P0,Phase 18 Sitemap/Robots not in source,SEO,,,CONFIRMED
+DB-001,P0,MySQL connection refused migration blocked,Database,,,CONFIRMED
+BUG-003,P1,LandingApiTest parse error,Landing,tests/Feature/LandingApiTest.php,199,CONFIRMED
+DOC-002,P1,OpenAPI schema parse errors,Documentation,app/OpenApi/ArticleOpenApiSchemas.php,23,CONFIRMED
+TEST-001,P1,231 tests error on bootstrap,Testing,,,CONFIRMED
+SEC-001,P1,Fragile CORS config boot pattern,Security,config/cors.php,13,CONFIRMED
+INFRA-002,P1,composer audit not completed,Infrastructure,,,CONFIRMED
+TEST-002,P2,15 Landing tests not loaded,Testing,tests/Feature/LandingApiTest.php,,CONFIRMED
+PERF-001,P2,Homepage performance not measured,Performance,app/Services/HomepageService.php,,OPEN
+API-001,P2,static robots.txt missing Sitemap directive,API,public/robots.txt,,CONFIRMED
+DOC-001,P2,ROADMAP Phase 18 PENDING vs git merge message,Documentation,ROADMAP.md,,CONFIRMED
+SEC-002,P2,APP_DEBUG true in local env,Security,.env,,NOT_VERIFIED
+TEST-003,P2,Video upload tests not re-run,Media,,,NOT_RUN
+PERF-002,P3,Homepage cache not implemented,Homepage,app/Services/HomepageService.php,,CONFIRMED
+INFRA-001,P3,PHP 8.3 target runtime not executed,Infrastructure,,,NOT_RUN
+DOC-003,P3,api-endpoints.csv access column approximate,Documentation,reports/phase19/api-endpoints.csv,,CONFIRMED
+PROC-001,P3,IMPLEMENTATION-STATUS sitemap row stale,Documentation,IMPLEMENTATION-STATUS.md,,CONFIRMED

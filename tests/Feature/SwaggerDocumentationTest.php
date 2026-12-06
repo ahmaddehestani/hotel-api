@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(226, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(244, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -197,7 +197,7 @@ class SwaggerDocumentationTest extends TestCase
         $this->assertArrayNotHasKey('required', $schemas['CityUpdateRequest']);
         $this->assertContains('null', $schemas['HotelWriteRequest']['properties']['street_id']['type']);
         $this->assertArrayNotHasKey('hotel_id', $schemas['RoomWriteRequest']['properties']);
-        $this->assertSame(['name', 'base_capacity'], $schemas['RoomWriteRequest']['required']);
+        $this->assertSame(['name', 'base_capacity', 'meal_plans'], $schemas['RoomWriteRequest']['required']);
         $this->assertArrayHasKey('ApiPaginatedHotelListResource', $schemas);
         $this->assertArrayHasKey('ApiSuccessHotelResource', $schemas);
         $this->assertSame(

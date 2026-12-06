@@ -24,7 +24,7 @@ use OpenApi\Spec as OA;
 #[OA\Schema(component: 'ApiSuccessBulkDeleteResult', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(ref: '#/components/schemas/BulkDeleteResult'))])])]
 #[OA\Schema(component: 'ApiSuccessDeleteResult', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(ref: '#/components/schemas/DeleteResult'))])])]
 #[OA\Schema(component: 'ApiSuccessHotelChildAgeRangeResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiSuccessEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(ref: '#/components/schemas/HotelChildAgeRangeResource'))])])]
-#[OA\Schema(component: 'ApiPaginatedHotelChildAgeRangeResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiPaginatedEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(type: 'array', items: new OA\Schema(ref: '#/components/schemas/HotelChildAgeRangeResource'))])])]
+#[OA\Schema(component: 'ApiPaginatedHotelChildAgeRangeResource', allOf: [new OA\Schema(ref: '#/components/schemas/ApiPaginatedEnvelope'), new OA\Schema(type: 'object', properties: [new OA\Property(property: 'data', schema: new OA\Schema(type: 'array', items: new OA\Schema(ref: '#/components/schemas/HotelChildAgeRangeResource')))])])]
 final class Phase08PricingSchemas
 {
 }

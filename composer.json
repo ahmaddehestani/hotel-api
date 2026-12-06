@@ -33,8 +33,15 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
-        }
+            "Database\\Seeders\\": "database/seeders/",
+            "Stevebauman\\Purify\\": "vendor/stevebauman/purify/src/"
+        },
+        "psr-0": {
+            "HTMLPurifier": "vendor/ezyang/htmlpurifier/library/"
+        },
+        "files": [
+            "vendor/ezyang/htmlpurifier/library/HTMLPurifier.composer.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
