@@ -1,0 +1,10 @@
+Change Type,HTTP Method,URI,Name,Module,Summary,Breaking,Evidence
+Added,GET,/sitemap.xml,sitemap.root,Sitemap,Dynamic XML sitemap (Phase 18 recovery),No,SitemapAndRobotsTest
+Added,GET,/robots.txt,robots,Sitemap,Dynamic robots.txt,No,SitemapAndRobotsTest
+Added,DELETE,/api/v1/admin/gallery/media/{media},api.v1.admin.gallery.media.destroy,Gallery,Delete unused shared gallery media; 409 when linked,No,SharedGalleryMediaServiceTest
+Added,PATCH,/api/v1/admin/hotels/{hotel}/gallery/media/{media}/category,api.v1.admin.hotels.gallery.media.category.patch,Gallery,Update gallery media category on pivot,No,HotelGallery tests
+Added,PATCH,/api/v1/admin/hotels/{hotel}/gallery/media/{media},api.v1.admin.hotels.gallery.media.patch,Gallery,Update pivot fields (is_active/sort_order),No,SharedGalleryMediaServiceTest
+Added,POST,/api/v1/admin/hotels/{hotel}/gallery/media/{media},api.v1.admin.hotels.gallery.media.attach,Gallery,Attach shared media to hotel,No,SharedGalleryMediaServiceTest
+Removed,GET,N/A (static file),public/robots.txt,Sitemap,Static robots removed to avoid route conflict,No,SitemapAndRobotsTest
+Modified,PUT,/api/v1/admin/hotels/{hotel}/attractions,api.v1.admin.hotels.attractions.replace,Attractions,Phase 13 replace contract (PR18 CRUD routes not restored),Review,HotelAttractionApiTest
+Modified,Various,/api/v1/*,OpenAPI operations,Swagger,422/429 pagination refs; schema splits; 359 operations aligned,No,SwaggerDocumentationTest 8/8

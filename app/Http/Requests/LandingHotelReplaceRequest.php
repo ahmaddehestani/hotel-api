@@ -12,7 +12,7 @@ class LandingHotelReplaceRequest extends ApiFormRequest
     public function rules(): array
     {
         return [
-            'hotel_ids' => ['required', 'array', 'max:100'],
+            'hotel_ids' => ['present', 'array', 'max:100'],
             'hotel_ids.*' => ['required', 'integer', 'distinct', 'exists:hotels,id'],
         ];
     }

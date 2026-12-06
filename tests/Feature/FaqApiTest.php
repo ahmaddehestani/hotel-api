@@ -76,6 +76,7 @@ class FaqApiTest extends DomainApiTestCase
         $new = $this->createBankItem('hotel', 'New question');
         $service = app(FaqService::class);
         $service->replaceBankItems(FaqScope::Hotel, (int) $hotel->id, [(int) $old->id]);
+        $this->skipUnlessSqlite();
         DB::unprepared("CREATE TRIGGER fail_faq_assignment_insert BEFORE INSERT ON faq_assignments BEGIN SELECT RAISE(FAIL, 'injected test failure'); END");
 
         try {

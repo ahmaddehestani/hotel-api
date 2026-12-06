@@ -1,0 +1,49 @@
+Phase 19 — Final mission execution log
+Branch: phase/19-final-audit
+Baseline: 047edd0c26d063273dc60468193e4bbc790df2ac
+Date: 2025-12-07 (local)
+
+--- Git (non-destructive) ---
+git status --short  → exit 0 (large M + untracked reports/sitemap/openapi)
+git diff --check 047edd0c26d063273dc60468193e4bbc790df2ac → exit 0 (no conflict markers)
+git diff --stat 047edd0c26d063273dc60468193e4bbc790df2ac → 60 tracked files, ~20602+/4982- (see final-git-diff-stat.txt)
+php reports/phase19/build-final-changed-files.php → exit 0, 165 files inventoried (tracked + untracked)
+
+--- PHP / Composer ---
+php -v → PHP 8.4.22
+composer validate --no-check-publish → exit 0
+composer check-platform-reqs → exit 0
+composer audit → exit 100, NOT_RUN (network disabled: packagist security advisories unreachable)
+PHP syntax (php -l) app/ + tests/ → no parse errors observed in scan
+
+--- Laravel ---
+php artisan about --only=environment → exit 0 (Laravel 13.45.0, APP_ENV=testing in test runs)
+php artisan route:list --json → exit 0, 255 routes (final-route-list.json)
+php reports/phase19/check-duplicate-routes.php → exit 0, duplicate_method_uri_keys: 0
+php artisan l5-swagger:generate → exit 0
+php reports/phase19/task-c/compare-openapi.php → exit 0, expected 359 = actual 359
+
+--- SQLite tests (default phpunit.xml) ---
+php artisan test → exit 0
+  Tests: 256 | Passed: 249 | Failed: 0 | Errors: 0 | Skipped: 7 | Assertions: 5539 | ~40s
+php artisan test --log-junit reports/phase19/final-phpunit-sqlite.xml → exit 0 (same counts)
+Output: reports/phase19/final-sqlite-test-output.txt (tail capture)
+
+Skipped 7: HotelGalleryUploadSecurityTest (3), PromoApiTest (4) — ffmpeg/ffprobe not in PATH
+
+--- MariaDB tests (optional) ---
+Config: reports/phase19/phpunit.mariadb.xml, DB hotel_api_phase19_test, HOTEL_API_USE_MARIADB_TEST_DB=1
+php vendor/phpunit/phpunit/phpunit -c reports/phase19/phpunit.mariadb.xml --filter=SharedGalleryMediaServiceTest → exit 0 after fixes (4 tests)
+php vendor/phpunit/phpunit/phpunit -c reports/phase19/phpunit.mariadb.xml --log-junit reports/phase19/final-phpunit-mariadb.xml → see final-phpunit-mariadb.xml + final-mariadb-test-output.txt
+
+Pre-fix full MariaDB run (reference): 7 errors, 36 failures, 16 skipped — mostly HTTP 429 (api throttle + file cache) and Phase16 duplicate migration.
+Final-run fixes applied before re-suite: CACHE_DRIVER=array in mariadb phpunit; Limit::none() for api limiter in testing; Phase16ContactAndViewsTest skips manual migrations on MariaDB; TestCase Cache::flush().
+
+--- MariaDB full suite (post-fix, single run — NOT restarted by owner request) ---
+php vendor/phpunit/phpunit/phpunit -c reports/phase19/phpunit.mariadb.xml --log-junit reports/phase19/final-phpunit-mariadb.xml
+→ exit 0 | Time: 19:14.046 | Tests: 256 | Assertions: 5265 | Failures: 0 | Errors: 0 | Skipped: 16 | PHPUnit Notices: 1
+JUnit: reports/phase19/final-phpunit-mariadb.xml
+Output: reports/phase19/final-mariadb-test-output.txt
+
+--- ffmpeg ---
+where ffmpeg / where ffprobe → not found (Windows PATH)

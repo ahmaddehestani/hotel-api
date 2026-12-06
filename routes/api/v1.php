@@ -253,6 +253,10 @@ Route::prefix('admin')
         Route::post('/hotels/{hotel}/gallery/media', [HotelGalleryController::class, 'store'])->name('hotels.gallery.media.store');
         Route::put('/hotels/{hotel}/gallery/media/order', [HotelGalleryController::class, 'reorder'])->name('hotels.gallery.media.reorder');
         Route::delete('/hotels/{hotel}/gallery/media/{media}', [HotelGalleryController::class, 'destroy'])->name('hotels.gallery.media.destroy');
+        Route::patch('/hotels/{hotel}/gallery/media/{media}/category', [HotelGalleryController::class, 'updateMediaCategory'])->name('hotels.gallery.media.category.patch');
+        Route::patch('/hotels/{hotel}/gallery/media/{media}', [HotelGalleryController::class, 'updateMedia'])->name('hotels.gallery.media.patch');
+        Route::post('/hotels/{hotel}/gallery/media/{media}', [HotelGalleryController::class, 'attach'])->name('hotels.gallery.media.attach');
+        Route::delete('/gallery/media/{media}', [HotelGalleryController::class, 'destroyUnusedMedia'])->name('gallery.media.destroy');
 
         Route::get('/hotels/{hotel}/reviews', [AdminHotelReviewController::class, 'index'])->name('hotels.reviews.index');
         Route::patch('/hotels/{hotel}/reviews/{review}', [AdminHotelReviewController::class, 'update'])->name('hotels.reviews.update');

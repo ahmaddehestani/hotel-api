@@ -1,0 +1,20 @@
+requirement_id,section,description,implementation_status,test_exists,test_executed,test_passed,notes
+PRODUCT-001,Scope,API-only no online booking,IMPLEMENTED,N/A,N/A,N/A,OUT_OF_SCOPE booking
+AUTH-001,Auth,Single admin Sanctum,IMPLEMENTED,YES,NO,NO,BUG-001 blocks tests
+GEO-001,Geography,Provinces cities streets,IMPLEMENTED,YES,NO,NO,
+HOTEL-001,Hotels,CRUD publish filters,IMPLEMENTED,YES,NO,NO,BUG-002
+ROOM-001,Rooms,Meal plans enum,IMPLEMENTED,YES,NO,NO,
+PRICE-001,Pricing,Daily rates quote,IMPLEMENTED,YES,NO,NO,
+REVIEW-001,Reviews,Hotel guest reviews,IMPLEMENTED,YES,NO,NO,
+FAQ-001,FAQ,Bank and owners,IMPLEMENTED,YES,NO,NO,
+LAND-001,Landing,Pages categories,IMPLEMENTED,YES,NO,NO,BUG-003
+ART-001,Articles,Publish HTML sanitize,IMPLEMENTED,YES,NO,NO,
+ATTR-001,Attractions,Tourist attractions,IMPLEMENTED,YES,NO,NO,
+SEO-001,SEO,Metadata redirects,IMPLEMENTED,YES,NO,NO,
+SEO-007,DECISIONS,Sitemap and dynamic robots,NOT_IMPLEMENTED,NO,NO,NO,REQ-001
+PROMO-001,Banners,Banners stories,IMPLEMENTED,YES,NO,NO,
+SET-001,Settings,Site settings contact,IMPLEMENTED,YES,NO,NO,
+HOME-001,Phase17,Homepage aggregate endpoint,IMPLEMENTED,YES,NO,NO,no cache
+SEARCH-001,Phase17,Autocomplete city hotel,IMPLEMENTED,YES,NO,NO,
+OPEN-007,OPEN,Frontend domain URL,NOT_APPLICABLE,NO,NO,NO,deployment decision
+PHASE18-001,Roadmap,On-demand sitemap without cron,NOT_IMPLEMENTED,NO,NO,NO,

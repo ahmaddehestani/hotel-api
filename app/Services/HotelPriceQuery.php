@@ -24,9 +24,24 @@ class HotelPriceQuery
 
     public function basePricePlan(array $filters, bool $applyRange): Builder
     {
-        $query = $this->eligiblePlans($filters)->whereNotNull('mp.base_price')->select('mp.id')->orderBy('mp.base_price')->orderBy('mp.id')->limit(1);
-        if ($applyRange && isset($filters['min_price'])) $query->where('mp.base_price', '>=', $filters['min_price']);
-        if ($applyRange && isset($filters['max_price'])) $query->where('mp.base_price', '<=', $filters['max_price']);
+        $query = $this->eligiblePlans($filters)
+            ->select('mp.id')
+            ->orderByRaw('CASE WHEN mp.base_price IS NULL THEN 1 ELSE 0 END')
+            ->orderBy('mp.base_price')
+            ->orderByDesc('mp.sort_order')
+            ->orderBy('mp.id')
+            ->limit(1);
+        if ($applyRange && isset($filters['min_price'])) {
+            $query->where(function (Builder $priceQuery) use ($filters): void {
+                $priceQuery->whereNull('mp.base_price')->orWhere('mp.base_price', '>=', $filters['min_price']);
+            });
+        }
+        if ($applyRange && isset($filters['max_price'])) {
+            $query->where(function (Builder $priceQuery) use ($filters): void {
+                $priceQuery->whereNull('mp.base_price')->orWhere('mp.base_price', '<=', $filters['max_price']);
+            });
+        }
+
         return $query;
     }
 

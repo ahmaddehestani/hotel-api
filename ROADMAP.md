@@ -178,6 +178,10 @@
 - **وضعیت اجرایی:** IN_PROGRESS — شاخه ادغام نشده؛ runtime NOT_RUN و کش ناقص است.
 - **ریسک‌ها و موارد نیازمند مجوز:** حداقل query، سقف نتیجه، رتبه‌بندی و TTL جزئیات پیشنهادی‌اند؛ پیش از تثبیت با نیاز Frontend و طرح مصوب تطبیق یابند.
 
+### وضعیت ادغام Phase 17
+
+Phase 17 با PR #17 در master ادغام شده است؛ کش Homepage، مستندات Phase 16 و بررسی runtime در Phase 19 باز هستند.
+
 ### Phase 18 — Sitemap and Robots
 
 - **هدف:** ارائه sitemap خودکار و robots مطابق صفحات قابل index.
@@ -185,17 +189,17 @@
 - **وضعیت فعلی سورس:** public/robots.txt ایستا است؛ sitemap generator/route وجود ندارد.
 - **وابستگی‌ها:** Phase 14 برای SEO و redirect؛ Phase 16 و 17 برای صفحات؛ دامنه Frontend باید مشخص باشد.
 - **معیارهای پذیرش:** فقط صفحات واجد شرایط وارد sitemap شوند؛ تغییر محتوا/slug باعث به‌روزرسانی شود؛ robots در دامنهٔ Frontend سرو و sitemap را معرفی کند؛ noindex جایگزین disallow نشود.
-- **وضعیت اجرایی:** PENDING.
+- **وضعیت اجرایی:** **IMPLEMENTED** در سورق شاخه `phase/19-final-audit` (بازیابی از patch Phase 18؛ تست SQLite سبز). استقرار production توسط مالک.
 - **ریسک‌ها و موارد نیازمند مجوز:** دامنه/URL پایه و محل سرو فایل تعیین نشده؛ deployment با مالک زیرساخت هماهنگ شود.
 
 ### Phase 19 — Final Testing and Production Readiness
 
 - **هدف:** اثبات کیفیت و آمادگی انتشار پس از تکمیل فازهای محصول.
 - **محدوده و Deliverables:** اجرای suite ایزوله، مسیرهای API و امنیت، Migrationها روی DB آزمایشی مجاز، PHP 8.3 واقعی، Swagger generation/route parity، رسانه، Queue، CORS و regression؛ گزارش نتایج و skippedها.
-- **وضعیت فعلی سورس:** ۷۵ متد تست تعریف شده‌اند؛ baseline اجرای تست نداشته است. harness SQLite حافظه‌ای، Migrationهای MySQL را اثبات نمی‌کند.
+- **وضعیت فعلی سورس:** ۲۵۶ تست؛ SQLite **249 passed / 0 fail / 7 skip**؛ Swagger 359/359؛ گزارش‌های `reports/phase19/FINAL-*.md`؛ MariaDB harness اختیاری.
 - **وابستگی‌ها:** تکمیل فازهای 06.2 تا 18 و فراهم‌شدن runtime PHP 8.3، MySQL آزمایشی ایزوله و ابزارهای لازم.
 - **معیارهای پذیرش:** Passed/Failed/Skipped/Assertions واقعی ثبت شوند؛ هیچ تستی به دیتابیس اصلی وصل نشود؛ Swagger با Route و Resource تطبیق یابد؛ خطاها و ریسک‌های باز مستند شوند؛ معیارهای Production روی محیط واقعی بررسی شوند.
-- **وضعیت اجرایی:** PENDING.
+- **وضعیت اجرایی:** **COMPLETE (remediation)** — آماده review/commit مالک؛ Production **CONDITIONAL** (ffmpeg، composer audit، MariaDB full suite).
 - **ریسک‌ها و موارد نیازمند مجوز:** نصب/تغییر dependency، Migration، سرویس خارجی یا هر عملیات روی DB واقعی نیازمند مجوز مربوط است. اجرای تست یا گزارش تاریخی جای اجرای این فاز نیست.
 
 ## وابستگی‌های کلیدی بین فازها

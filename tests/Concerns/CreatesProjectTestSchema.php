@@ -455,6 +455,15 @@ trait CreatesProjectTestSchema
             $table->timestamps();
         });
 
+        Schema::create('shared_media_owners', function (Blueprint $table): void {
+            $table->id();
+            $table->timestamps();
+        });
+        \Illuminate\Support\Facades\DB::table('shared_media_owners')->insert([
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         Schema::create('media', function (Blueprint $table): void {
             $table->id();
             $table->morphs('model');
@@ -474,6 +483,17 @@ trait CreatesProjectTestSchema
             $table->unsignedInteger('order_column')->nullable()->index();
             $table->nullableTimestamps();
         });
+
+        Schema::create('hotel_gallery_media', function (Blueprint $table): void {
+            $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('media_id')->constrained('media')->cascadeOnDelete();
+            $table->foreignId('gallery_category_id')->nullable()->constrained()->nullOnDelete();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+            $table->primary(['hotel_id', 'media_id']);
+        });
+
         Schema::create('seo_metadata', function (Blueprint $table): void {
             $table->id(); $table->string('owner_type', 32); $table->string('owner_key', 100);
             $table->string('meta_title', 255)->nullable(); $table->text('meta_description')->nullable();

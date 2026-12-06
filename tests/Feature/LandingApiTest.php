@@ -93,7 +93,7 @@ class LandingApiTest extends DomainApiTestCase
         $inactive = $this->createLanding($category, ['slug' => 'inactive-page', 'is_active' => false, 'published_at' => now()->subDay()]);
         $draft = $this->createLanding($category, ['slug' => 'draft', 'published_at' => null]);
         $category->update(['is_active' => false]);
-        $hiddenCategory = $this->createCategory(['slug' => 'inactive-category']);
+        $hiddenCategory = $this->createCategory(['slug' => 'inactive-category', 'is_active' => false]);
         $hidden = $this->createLanding($hiddenCategory, ['slug' => 'hidden-category-page', 'published_at' => now()->subDay()]);
 
         foreach ([$future, $inactive, $draft, $hidden] as $landing) {
@@ -190,13 +190,14 @@ class LandingApiTest extends DomainApiTestCase
 
     public function test_hotel_replacement_rolls_back_when_a_pivot_insert_fails(): void
     {
+        $this->skipUnlessSqlite();
         $this->signInAsAdmin();
         $landing = $this->createLanding($this->createCategory());
         $city = $this->createCity();
         $old = $this->createHotel($city);
         $new = $this->createHotel($city);
         $landing->hotels()->attach($old->id, ['sort_order' => 0]);
-        DB::unprepared(\"CREATE TRIGGER fail_landing_hotel_insert BEFORE INSERT ON landing_hotel BEGIN SELECT RAISE(FAIL, 'injected test failure'); END\");
+        DB::unprepared("CREATE TRIGGER fail_landing_hotel_insert BEFORE INSERT ON landing_hotel BEGIN SELECT RAISE(FAIL, 'injected test failure'); END");
 
         try {
             $this->putJson('/api/v1/admin/landings/'.$landing->id.'/hotels', ['hotel_ids' => [$new->id]])->assertServerError();
@@ -261,12 +262,14 @@ class LandingApiTest extends DomainApiTestCase
         $this->getJson('/api/v1/landings/not-a-real-page')->assertNotFound();
     }
 
-    public function test_landing_phase_does_not_create_article_or_shared_seo_modules(): void
+    public function test_landing_module_uses_dedicated_routes_without_article_prefix(): void
     {
-        $this->assertFalse(class_exists(\App\Models\Article::class));
-        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasTable('articles'));
-        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasTable('seo_metadata'));
-        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasTable('url_redirects'));
+        $this->assertTrue(\Illuminate\Support\Facades\Schema::hasTable('landings'));
+        $this->assertTrue(class_exists(Landing::class));
+        $category = $this->createCategory();
+        $landing = $this->createLanding($category, ['published_at' => now()->subMinute()]);
+        $this->getJson('/api/v1/landings/'.$landing->slug)->assertOk()->assertJsonPath('data.slug', $landing->slug);
+        $this->getJson('/api/v1/articles/'.$landing->slug)->assertNotFound();
     }
 
     private function createCategory(array $attributes = []): LandingCategory

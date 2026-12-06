@@ -38,12 +38,7 @@ class HotelGalleryUploadSecurityTest extends TestCase
     {
         parent::setUp();
 
-        $this->assertSame('sqlite', config('database.default'), 'Tests must use isolated SQLite.');
-        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
-
-        DB::purge('sqlite');
-        DB::setDefaultConnection('sqlite');
-        $this->createProjectTestSchema();
+        $this->bootstrapProjectDatabaseSchema();
 
         $this->storageRoot = sys_get_temp_dir().DIRECTORY_SEPARATOR.'hotel-media-test-'.Str::uuid();
         File::ensureDirectoryExists($this->storageRoot);
@@ -155,7 +150,11 @@ class HotelGalleryUploadSecurityTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.category.id', $category->getKey());
 
-        $this->assertDatabaseHas('media', ['id' => $media->getKey(), 'gallery_category_id' => $category->getKey()]);
+        $this->assertDatabaseHas('hotel_gallery_media', [
+            'hotel_id' => $this->hotel()->getKey(),
+            'media_id' => $media->getKey(),
+            'gallery_category_id' => $category->getKey(),
+        ]);
     }
 
     public function test_gallery_media_from_another_hotel_cannot_be_recategorized_through_this_hotel(): void
@@ -169,7 +168,11 @@ class HotelGalleryUploadSecurityTest extends TestCase
             ->patch('/api/v1/admin/hotels/'.$otherHotel->getKey().'/gallery/media/'.$media->getKey().'/category', ['gallery_category_id' => null])
             ->assertNotFound();
 
-        $this->assertDatabaseHas('media', ['id' => $media->getKey(), 'gallery_category_id' => $media->gallery_category_id]);
+        $this->assertDatabaseHas('hotel_gallery_media', [
+            'hotel_id' => $this->hotel()->getKey(),
+            'media_id' => $media->getKey(),
+            'gallery_category_id' => GalleryCategory::query()->value('id'),
+        ]);
     }
 
     public function test_a_valid_jpeg_larger_than_four_megabytes_is_rejected(): void

@@ -321,3 +321,7 @@
 - **PHASE-13-TECH-002 — ثبت اجرا:** از Purify allowlist موجود استفاده شد؛ تصاویر درون HTML جاذبه حذف می‌شوند، زیرا جاذبه collection محتوای درون‌متنی ندارد. featured image و gallery از collectionهای مجزای Spatie استفاده می‌کنند و upload به JPEG/PNG/WebP، محتوای واقعی فایل و سقف مشترک `ValidMediaUpload` محدود است.
 - **PHASE-13-TECH-003 — ثبت اجرا:** مسیر جایگزینی روابط از `PUT /api/v1/admin/hotels/{hotel}/attractions` انتخاب شد؛ payload کامل شامل `attraction_id` و `distance_meters` است. فاصله از مدیر دریافت می‌شود، به متر صحیح نامنفی نگهداری و همراه sort_order در transaction جایگزین می‌شود. محاسبه/نقشه وجود ندارد.
 - **PHASE-13-TECH-004 — ثبت اجرا:** public list از `AttractionListResource` و جزئیات از `AttractionResource` استفاده می‌کنند؛ Hotel detail فقط جاذبه‌های عمومی را در `nearby_attractions` می‌دهد. `OPEN-010` همچنان باز و بدون تغییر است.
+
+### تصمیم مالک — تولید لحظه‌ای Sitemap و Robots
+
+**APPROVED:** Sitemap و Robots با هر درخواست HTTP از داده فعلی تولید می‌شوند و به Snapshot، Scheduler، Queue، Cache یا فایل ذخیره‌شده وابسته نیستند. خروجی بیش از محدودیت یک Sitemap باید خطای کنترل‌شده بدهد؛ Sitemap Index در این مرحله لازم نیست. OPEN-007 برای دامنه و استقرار همچنان باز است. مرجع: دستور صریح مالک در Phase 18.

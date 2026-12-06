@@ -14,7 +14,7 @@ class AdminGalleryMediaCategoryRequest extends ApiFormRequest
     public function rules(): array
     {
         return [
-            'gallery_category_id' => ['required', 'nullable', 'integer', Rule::exists('gallery_categories', 'id')],
+            'gallery_category_id' => ['present', 'nullable', 'integer', Rule::exists('gallery_categories', 'id')],
         ];
     }
 }

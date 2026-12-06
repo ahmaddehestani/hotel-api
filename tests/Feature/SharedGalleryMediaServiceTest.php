@@ -5,30 +5,11 @@ namespace Tests\Feature;
 use App\Models\GalleryMedia;
 use App\Models\SharedMediaOwner;
 use App\Services\SharedGalleryMediaService;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Tests\Support\DomainApiTestCase;
 
 class SharedGalleryMediaServiceTest extends DomainApiTestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-        Schema::create('shared_media_owners', function (Blueprint $table): void {
-            $table->id();
-            $table->timestamps();
-        });
-        Schema::create('hotel_gallery_media', function (Blueprint $table): void {
-            $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('media_id')->constrained('media')->cascadeOnDelete();
-            $table->foreignId('gallery_category_id')->nullable()->constrained()->nullOnDelete();
-            $table->boolean('is_active')->default(true);
-            $table->unsignedInteger('sort_order')->default(0);
-            $table->timestamps();
-            $table->primary(['hotel_id', 'media_id']);
-        });
-    }
 
     public function test_independently_owned_media_can_be_attached_to_two_hotels(): void
     {

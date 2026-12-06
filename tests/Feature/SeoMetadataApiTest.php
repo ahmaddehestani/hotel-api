@@ -125,6 +125,7 @@ class SeoMetadataApiTest extends DomainApiTestCase
 
     public function test_failed_metadata_update_preserves_previous_override(): void
     {
+        $this->skipUnlessSqlite();
         $this->signInAsAdmin(); $city = $this->createCity();
         $url = '/api/v1/admin/seo/city/'.$city->id;
         $this->putJson($url, ['meta_title' => 'Before'])->assertOk();

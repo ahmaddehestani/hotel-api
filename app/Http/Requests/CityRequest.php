@@ -23,6 +23,7 @@ class CityRequest extends ApiFormRequest
             'is_featured_blog' => ['sometimes', 'boolean'],
             'homepage_sort_order' => ['sometimes', 'integer', 'min:0'],
             'blog_sort_order' => ['sometimes', 'integer', 'min:0'],
+            'meal_plan_type' => ['prohibited'],
         ];
     }
 }
