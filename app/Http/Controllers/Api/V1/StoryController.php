@@ -16,7 +16,7 @@ class StoryController extends ApiBaseController
                 $conditions->where(function (Builder $q): void {
                     $q->where('media_type', 'image')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']));
                 })->orWhere(function (Builder $q): void {
-                    $q->where('media_type', 'video')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['video/mp4', 'video/webm']));
+                    $q->where('media_type', 'video')->whereHas('storyMedia', fn ($m) => $m->whereIn('mime_type', ['video/mp4', 'application/mp4', 'video/webm']));
                 });
             });
         };

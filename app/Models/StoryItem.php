@@ -28,6 +28,6 @@ class StoryItem extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('story_media')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm']);
+        $this->addMediaCollection('story_media')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'application/mp4', 'video/webm']);
     }
 }

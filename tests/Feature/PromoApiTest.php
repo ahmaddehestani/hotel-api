@@ -131,4 +131,79 @@ class PromoApiTest extends DomainApiTestCase
         } finally { if (is_file($path)) unlink($path); }
     }
 
+    public function test_story_size_bounds_and_legacy_image_limit_are_enforced(): void
+    {
+        Storage::fake('public'); $this->signInAsAdmin();
+        $banner = $this->postJson('/api/v1/admin/banners', ['title' => 'Banner', 'placement' => 'homepage'])->assertCreated()->json('data.id');
+        $tooLargeImage = UploadedFile::fake()->image('big.jpg')->size(4097);
+        $this->postJson('/api/v1/admin/banners/'.$banner.'/image', ['file' => $tooLargeImage])->assertUnprocessable();
+        $group = StoryGroup::query()->create(['title' => 'Video']);
+        $id = $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items', ['media_type' => 'video'])->assertCreated()->json('data.id');
+        $url = '/api/v1/admin/story-groups/'.$group->id.'/items/'.$id.'/media';
+        $this->postJson($url, ['file' => UploadedFile::fake()->create('oversize.mp4', 51201, 'video/mp4')])->assertUnprocessable();
+        $this->postJson($url, ['file' => UploadedFile::fake()->createWithContent('fake.mp4', 'not video')])->assertUnprocessable();
+        $this->postJson($url, ['file' => UploadedFile::fake()->image('wrong.jpg')])->assertUnprocessable();
+    }
+
+    public function test_story_video_over_ten_mib_is_accepted_but_legacy_video_is_not(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'promo-boundary-');
+        try {
+            $process = new \Symfony\Component\Process\Process(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=5', '-t', '1', '-c:v', 'mpeg4', '-f', 'mp4', '-y', $path]);
+            try { $process->run(); } catch (\Throwable) { $this->markTestSkipped('ffmpeg is required.'); }
+            if (! $process->isSuccessful()) $this->markTestSkipped('The test video encoder is unavailable.');
+            $handle = fopen($path, 'c+b'); ftruncate($handle, 11 * 1024 * 1024); fclose($handle); clearstatcache(true, $path);
+            $file = new UploadedFile($path, 'clip.mp4', 'video/mp4', null, true);
+            $this->assertSame(50 * 1024 * 1024, config('media-library.max_file_size'));
+            $this->assertNull(\App\Rules\ValidMediaUpload::inspect($file));
+            Storage::fake('public'); $this->signInAsAdmin();
+            $group = StoryGroup::query()->create(['title' => 'Video']);
+            $id = $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items', ['media_type' => 'video'])->assertCreated()->json('data.id');
+            $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items/'.$id.'/media', ['file' => $file])->assertCreated();
+        } finally { if (is_file($path)) unlink($path); }
+    }
+
+    public function test_valid_webm_story_video_is_accepted_when_encoder_exists(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'promo-webm-');
+        try {
+            $process = new \Symfony\Component\Process\Process(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=5', '-t', '1', '-c:v', 'libvpx', '-f', 'webm', '-y', $path]);
+            try { $process->run(); } catch (\Throwable) { $this->markTestSkipped('ffmpeg is required.'); }
+            if (! $process->isSuccessful()) $this->markTestSkipped('WebM test encoder is unavailable.');
+            Storage::fake('public'); $this->signInAsAdmin();
+            $group = StoryGroup::query()->create(['title' => 'Video']);
+            $id = $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items', ['media_type' => 'video'])->assertCreated()->json('data.id');
+            $file = new UploadedFile($path, 'clip.webm', 'video/webm', null, true);
+            $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items/'.$id.'/media', ['file' => $file])->assertCreated();
+        } finally { if (is_file($path)) unlink($path); }
+    }
+
+    public function test_unavailable_probe_rejects_video(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'promo-probe-');
+        try {
+            $process = new \Symfony\Component\Process\Process(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=5', '-t', '1', '-c:v', 'mpeg4', '-f', 'mp4', '-y', $path]);
+            try { $process->run(); } catch (\Throwable) { $this->markTestSkipped('ffmpeg is required.'); }
+            if (! $process->isSuccessful()) $this->markTestSkipped('The test video encoder is unavailable.');
+            config(['promo.ffprobe_binary' => '/nonexistent/ffprobe']);
+            $file = new UploadedFile($path, 'clip.mp4', 'video/mp4', null, true);
+            $this->assertFalse(\App\Rules\ValidStoryVideo::inspect($file));
+        } finally { if (is_file($path)) unlink($path); }
+    }
+
+    public function test_storage_failure_does_not_remove_active_banner_media(): void
+    {
+        Storage::fake('public'); $this->signInAsAdmin();
+        $id = $this->postJson('/api/v1/admin/banners', ['title' => 'Banner', 'placement' => 'homepage'])->assertCreated()->json('data.id');
+        $url = '/api/v1/admin/banners/'.$id.'/image';
+        $old = $this->postJson($url, ['file' => UploadedFile::fake()->image('old.jpg')])->assertCreated()->json('data.id');
+        $this->mock(\Spatie\MediaLibrary\MediaCollections\Filesystem::class, function ($mock): void {
+            $mock->shouldReceive('add')->andThrow(new \RuntimeException('simulated storage failure'));
+            $mock->shouldReceive('removeAllFiles')->zeroOrMoreTimes();
+        });
+        $this->postJson($url, ['file' => UploadedFile::fake()->image('new.jpg')])->assertStatus(500);
+        $this->assertDatabaseHas('media', ['id' => $old]);
+        $this->getJson('/api/v1/admin/banners/'.$id)->assertOk()->assertJsonPath('data.image.id', $old);
+    }
+
 }
