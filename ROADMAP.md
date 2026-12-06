@@ -142,10 +142,10 @@
 
 - **هدف:** افزودن metadata و مدیریت تغییر URL برای موجودیت‌های محتوایی و صفحات ثابت.
 - **محدوده و Deliverables:** SEO برای هتل، مقاله، لندینگ، جاذبه، شهر، استان و صفحات ثابت؛ fallback از داده؛ redirect آدرس قبلی به مقصد نهایی؛ جلوگیری از loop/chain؛ آماده‌سازی داده Schema.org معتبر.
-- **وضعیت فعلی سورس:** کد Metadata، تاریخچه، رزرو slug، Resolve و SEO عمومی در شاخه Phase 14 موجود است؛ runtime و MySQL تأیید نشده‌اند.
+- **وضعیت فعلی سورس:** کد Metadata، تاریخچه، رزرو slug، Resolve و SEO عمومی با PR #13 در master ادغام شده است؛ runtime و MySQL تأیید نشده‌اند.
 - **وابستگی‌ها:** Phase 11، 12 و 13 برای موجودیت‌های محتوا؛ Phase 06.2 برای دامنهٔ Production.
 - **معیارهای پذیرش:** noindex/follow و canonical طبق قرارداد؛ redirect مستقیم مقصد نهایی و بدون حلقه؛ امتیاز/داده ساختگی یا JSON-LD دستی تولید نشود؛ تست تغییر slug و مستندات موجود باشند.
-- **وضعیت اجرایی:** IN_PROGRESS — تغییرات شاخه در انتظار بررسی PR هستند؛ تست‌ها و Migration MySQL اجرا نشده‌اند.
+- **وضعیت اجرایی:** COMPLETED — PR #13 با squash در `9aad91898f8badd80a64512e3ca353270dc34618` ادغام شد؛ تست‌ها و Migration MySQL اجرا نشده‌اند.
 - **ریسک‌ها و موارد نیازمند مجوز:** دامنه Frontend و URL پایه تعیین نشده‌اند؛ Backend دادهٔ redirect را ارائه می‌کند و Frontend پاسخ HTTP 301 واقعی می‌دهد. محدودیت Trigger در حذف آبشاری MySQL، فایل یتیم در شکست filesystem و SQL خارج از سرویس slug در گزارش فاز ثبت شده‌اند.
 
 ### Phase 15 — Banners and Stories
