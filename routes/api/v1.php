@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Admin\DailyPriceController;
 use App\Http\Controllers\Api\V1\Admin\ChildAgeRangeController;
 use App\Http\Controllers\Api\V1\ProvinceController;
 use App\Http\Controllers\Api\V1\HotelTypeController;
+use App\Http\Controllers\Api\V1\FaqController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\Admin\AmenityCategoryController as AdminAmenityCategoryController;
 use App\Http\Controllers\Api\V1\Admin\AmenityController as AdminAmenityController;
@@ -30,6 +31,8 @@ use App\Http\Controllers\Api\V1\Admin\ProvinceController as AdminProvinceControl
 use App\Http\Controllers\Api\V1\Admin\HotelTypeController as AdminHotelTypeController;
 use App\Http\Controllers\Api\V1\Admin\PresentationMediaController;
 use App\Http\Controllers\Api\V1\Admin\MealPlanTypeController;
+use App\Http\Controllers\Api\V1\Admin\FaqBankItemController;
+use App\Http\Controllers\Api\V1\Admin\FaqOwnerController;
 
 Route::get('/health', static function (): JsonResponse {
     return response()->json([
@@ -44,7 +47,9 @@ Route::get('/cities', [CityController::class, 'index'])->name('api.v1.cities.ind
 Route::get('/cities/{city:slug}', [CityController::class, 'show'])->name('api.v1.cities.show');
 Route::get('/cities/{city:slug}/streets', [CityController::class, 'streets'])->name('api.v1.cities.streets');
 Route::get('/provinces', [ProvinceController::class, 'index'])->name('api.v1.provinces.index');
+Route::get('/provinces/{province:slug}', [ProvinceController::class, 'show'])->name('api.v1.provinces.show');
 Route::get('/provinces/{province:slug}/cities', [ProvinceController::class, 'cities'])->name('api.v1.provinces.cities.index');
+Route::get('/faqs', [FaqController::class, 'site'])->name('api.v1.faqs.site');
 Route::get('/hotel-types', [HotelTypeController::class, 'index'])->name('api.v1.hotel-types.index');
 Route::get('/amenity-categories', [AmenityCategoryController::class, 'index'])->name('api.v1.amenity-categories.index');
 Route::get('/amenities', [AmenityController::class, 'index'])->name('api.v1.amenities.index');
@@ -69,6 +74,23 @@ Route::prefix('admin')
         Route::get('/auth/sessions', [AdminAuthController::class, 'sessions'])->name('auth.sessions.index');
         Route::delete('/auth/sessions/{session}', [AdminAuthController::class, 'revokeSession'])->name('auth.sessions.destroy');
         Route::post('/auth/logout-all', [AdminAuthController::class, 'logoutAll'])->name('auth.logout-all');
+
+        Route::get('/faq-bank/{scope}/items', [FaqBankItemController::class, 'index'])->name('faq-bank.items.index');
+        Route::post('/faq-bank/{scope}/items', [FaqBankItemController::class, 'store'])->name('faq-bank.items.store');
+        Route::get('/faq-bank/{scope}/items/{item}', [FaqBankItemController::class, 'show'])->name('faq-bank.items.show');
+        Route::patch('/faq-bank/{scope}/items/{item}', [FaqBankItemController::class, 'update'])->name('faq-bank.items.update');
+        Route::delete('/faq-bank/{scope}/items/{item}', [FaqBankItemController::class, 'destroy'])->name('faq-bank.items.destroy');
+
+        Route::get('/faqs/site', [FaqOwnerController::class, 'showSite'])->name('faqs.site.show');
+        Route::put('/faqs/site/bank-items', [FaqOwnerController::class, 'replaceSiteBankItems'])->name('faqs.site.bank-items.replace');
+        Route::post('/faqs/site/custom', [FaqOwnerController::class, 'storeSiteCustom'])->name('faqs.site.custom.store');
+        Route::patch('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'updateSiteCustom'])->name('faqs.site.custom.update');
+        Route::delete('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'destroySiteCustom'])->name('faqs.site.custom.destroy');
+        Route::get('/faqs/{scope}/{owner}', [FaqOwnerController::class, 'show'])->where('scope', 'hotel|city|province')->name('faqs.owner.show');
+        Route::put('/faqs/{scope}/{owner}/bank-items', [FaqOwnerController::class, 'replaceBankItems'])->where('scope', 'hotel|city|province')->name('faqs.owner.bank-items.replace');
+        Route::post('/faqs/{scope}/{owner}/custom', [FaqOwnerController::class, 'storeCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.store');
+        Route::patch('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'updateCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.update');
+        Route::delete('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'destroyCustom'])->where('scope', 'hotel|city|province')->name('faqs.owner.custom.destroy');
 
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');

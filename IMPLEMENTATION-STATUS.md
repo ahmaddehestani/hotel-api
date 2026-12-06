@@ -1,15 +1,21 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
-## Current Implementation Status پس از Phase 09
+## Current Implementation Status پس از Phase 10
 
-- **شاخه/مبنا:** `phase/09-hotel-reviews`, از master در `23831add47deae38f2aa4746a2d1404681cefd91`.
-- **Hotel Reviews — Current Implementation:** IMPLEMENTED. نظر عمومی مهمان، وضعیت `ReviewStatus` سه‌گانه، moderation scoped و سراسری، Resourceهای عمومی/مدیریتی مجزا، فیلترها، حذف مدیر، claim ۲۴ساعته و محدودیت سه ارسال/IP/ساعت پیاده‌سازی شده‌اند.
+- **شاخه/مبنا:** `phase/10-faq-infrastructure`, از master در `7677d4bbfd13668f02e930e78cb2528b720b1619`.
+- **وضعیت فعلی:** Phase 06.2 ادغام شده؛ اتاق و وعده Phase 07، قیمت‌گذاری Phase 08 و نظر هتل Phase 09 در سورس پیاده‌سازی شده‌اند. Phase 10 بانک FAQ شش حوزه، API مادرها و مالک‌ها، اتصال به Hotel/City/Province/site و نمایش عمومی FAQ هتل/شهر/استان را اضافه می‌کند. اتصال Article/Landing به ایجاد مدل‌های آن فازها وابسته است.
+- **شمارش ایستا:** ۱۳۴ route نام‌گذاری‌شده و ۱۹۷ عملیات OpenAPI شامل HEAD در تعریف‌های محلی وجود دارند. PHP در محیط موجود نیست، بنابراین شمارش و قراردادها با اجرای Route Collection یا تولید Swagger تأیید نشده‌اند. Migration FAQ اجرا نشده و PHPUnit برابر `NOT_RUN` است.
+
+### Historical Phase 09 Snapshot (2026-12-06)
+
+- **شاخه/مبنا در آن مرحله:** `phase/09-hotel-reviews`, از master در `23831add47deae38f2aa4746a2d1404681cefd91`.
+- **Hotel Reviews — Current Implementation at Phase 09:** IMPLEMENTED. نظر عمومی مهمان، وضعیت `ReviewStatus` سه‌گانه، moderation scoped و سراسری، Resourceهای عمومی/مدیریتی مجزا، فیلترها، حذف مدیر، claim ۲۴ساعته و محدودیت سه ارسال/IP/ساعت پیاده‌سازی شده‌اند.
 - **Hotel Reviews — Target Compliance:** COMPLETE براساس تطبیق ایستای کد و قرارداد Phase 09؛ اجرای واقعی endpointها هنوز اثبات نشده است.
 - **تغییر داده:** Migration افزایشی mobile/email nullable و status را اضافه و boolean legacy را فقط برای statusهای null به approved/pending تبدیل می‌کند. ستون قدیمی `is_approved` حفظ و هنگام save به‌عنوان projection status همگام می‌شود. هیچ دادهٔ واقعی بررسی/تغییر نکرده‌ایم.
 - **حفاظت ضدتکرار:** کلید موبایل HMAC شامل هتل است؛ قید یکتا و expiry در جداول مجزا هستند و با حذف review حذف نمی‌شوند. IP خام ذخیره نمی‌شود؛ پاک‌سازی hourly زمان‌بندی شده است.
 - **تست:** `HotelReviewApiTest` برای ثبت/اعتبارسنجی/عدم افشای PII، تکرار، rate limit و مدیریت توسعه یافته؛ `SwaggerDocumentationTest` با فیلدهای جدید همگام شده است. شمار نتیجهٔ اجراشده وجود ندارد.
 - **Runtime Verification:** NOT_RUN — PHP، Composer، `vendor`، PHPUnit و MySQL آزمایشی در این محیط در دسترس نیستند؛ Swagger تولید/آزمون نشده است. Migration روی Production اجرا نشده است.
-- **Phaseهای بعدی:** Article Reviews همچنان Phase 12 است؛ Phase 10 و دیگر ماژول‌ها آغاز نشده‌اند.
+- **وضعیت زمان ثبت Snapshot:** Article Reviews در Phase 12 برنامه‌ریزی شده بود؛ Phase 10 و دیگر ماژول‌ها در آن مقطع آغاز نشده بودند.
 
 ## Historical Phase 08 Snapshot (2026-12-06)
 
@@ -101,7 +107,7 @@
 
 ### تعریف وضعیت‌ها
 
-**Current Implementation Status** بر کد موجود در Commit مبنا دلالت دارد:
+**Current Implementation Status در ماتریس تاریخی زیر** بر کد موجود در Commit مبنای ممیزی دلالت دارد:
 
 - IMPLEMENTED: مسیر اصلی قابلیت در سورس وجود دارد؛ این برچسب کیفیت نهایی یا اجرای موفق را ثابت نمی‌کند.
 - PARTIAL: بخشی از قابلیت کدنویسی شده ولی مسیر یا الزام مهمی ناقص است.
@@ -125,7 +131,9 @@
 
 در ماتریس، استناد به فایل و وجود تست «شاهد سورس» است. هیچ‌یک به‌تنهایی VERIFIED نیست. خروجی runtime تاریخی در آرشیو انتهای سند است و به این Snapshot تعمیم داده نمی‌شود.
 
-## ماتریس وضعیت ماژول‌ها
+## Historical Baseline Module Matrix (Commit a7fbbdbda63c6be90f2cd3ac3499f50713173c66)
+
+این ماتریس Snapshot ممیزی مبنا است و وضعیت Phase 06.2 تا Phase 10 را نشان نمی‌دهد؛ برای وضعیت‌های فعلی به خلاصهٔ ابتدای فایل و Snapshotهای فازها مراجعه کنید.
 
 | Module | Current Implementation Status | Target Requirements Compliance | Existing Code Evidence | Missing Requirements | Test Coverage | Runtime Verification | Planned Phase |
 |---|---|---|---|---|---|---|---|
@@ -150,7 +158,7 @@
 | Child and Extra Person Prices | DOCUMENTED_ONLY | NOT_MET | ستون، Model، API و محاسبهٔ این قیمت‌ها در baseline نیست | ثبت و نمایش به ازای نفر/شب؛ هرگز در total اقامت دخالت نکند؛ جزئیات snapshot تاریخی هنوز فنی است | تست اختصاصی ندارد | NOT_RUN | Phase 08 پس از تأیید طرح فاز |
 | Hotel Reviews | PARTIAL | PARTIAL | app/Models/HotelReview.php؛ app/Http/Controllers/Api/V1/HotelReviewController.php و Admin/HotelReviewController.php؛ app/Http/Requests/StoreHotelReviewRequest.php؛ migration 2026_11_29_000007 | فقط boolean is_approved؛ public POST به route وصل نیست؛ فیلد موبایل/ایمیل و status سه‌گانه نیست؛ موبایل/ایمیل نباید عمومی شود؛ مدیریت moderation لازم است | HotelReviewApiTest؛ ثبت عمومی پوشش ندارد | NOT_RUN | Phase 09؛ وابسته به 06.2 |
 | Article Reviews | DOCUMENTED_ONLY | NOT_MET | هیچ ArticleReview model/table/route در baseline tree وجود ندارد | ثبت مهمان بدون عضویت، همان سه وضعیت و قواعد مشترک نظرات، PII فقط مدیریت، پاسخ مدیر | تستی یافت نشد | NOT_RUN | Phase 12؛ وابسته به Phase 09، 10 و 11 |
-| FAQ Infrastructure | DOCUMENTED_ONLY | NOT_MET | FAQ model/table/route در baseline tree وجود ندارد | شش حوزهٔ هتل، مقاله، لندینگ، شهر، استان و عمومی؛ مادر ثابت و سؤال اختصاصی؛ بدون HTML/template؛ اتاق و جاذبه خارج‌اند | تستی یافت نشد | NOT_RUN | Phase 10 |
+| FAQ Infrastructure | IMPLEMENTED | PARTIAL | `FaqScope`, سه Model و Migration FAQ؛ API بانک مادر، تخصیص و custom؛ اتصال عمومی Hotel/City/Province/site | اتصال مالک‌های Article و Landing پس از ایجاد مدل‌ها؛ محتوای اولیهٔ بانک مادر از مالک دریافت نشده | `FaqApiTest` (تعریف شده؛ اجرا نشده) | NOT_RUN | Phase 10 تکمیل شد؛ Phase 11/12 برای ownerهای Article/Landing |
 | Landing Pages | DOCUMENTED_ONLY | NOT_MET | Landing Model/Controller/Resource/Migration در baseline tree نیست | دسته‌بندی مستقل، انتشار، SEO/FAQ، انتخاب دستی هتل، ارتباط با مقاله و home | تستی یافت نشد | NOT_RUN | Phase 11؛ وابسته به FAQ Phase 10 |
 | Landing Categories | DOCUMENTED_ONLY | NOT_MET | Category domain/migration/API لندینگ در baseline نیست | دسته‌بندی مستقل از article/attraction و مدیریت slug/ترتیب طبق نیازهای مصوب | تستی یافت نشد | NOT_RUN | Phase 11 |
 | Articles | DOCUMENTED_ONLY | NOT_MET | Article Model/Controller/Resource/Migration در baseline tree نیست | محتوای HTML امن، تصویر/GIF معتبر، نویسنده، انتشار، FAQ/SEO، روابط دستی hotel/landing، جستجو | تستی یافت نشد | NOT_RUN | Phase 12؛ وابسته به Phase 09، 10 و 11 |

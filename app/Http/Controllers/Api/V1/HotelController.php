@@ -7,6 +7,7 @@ use App\Http\Resources\HotelListResource;
 use App\Http\Resources\HotelResource;
 use App\Models\Hotel;
 use App\Services\HotelPriceQuery;
+use App\Services\FaqService;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 
@@ -96,7 +97,7 @@ class HotelController extends ApiBaseController
         return $this->paginatedResponse(HotelListResource::collection($hotels), 'Hotels retrieved successfully.');
     }
 
-    public function show(Hotel $hotel): JsonResponse
+    public function show(Hotel $hotel, FaqService $faqs): JsonResponse
     {
         abort_unless($hotel->is_active && $hotel->is_published, 404);
 
@@ -115,6 +116,7 @@ class HotelController extends ApiBaseController
             'galleryMedia.galleryCategory',
             'policies' => fn ($query) => $query->orderBy('sort_order'),
         ])->loadAvg('approvedReviews', 'rating');
+        $hotel->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Hotel, (int) $hotel->getKey()));
 
         return $this->successResponse(HotelResource::make($hotel), 'Hotel retrieved successfully.');
     }

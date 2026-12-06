@@ -2,7 +2,7 @@
 
 ## وضعیت این مستند
 
-این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی و API مدیریت احراز هویت‌شدهٔ شهر، خیابان، امکانات، هتل و بخش‌های وابسته به هتل آماده‌اند.
+این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل و زیرساخت FAQ در API وجود دارند. FAQ به هتل، شهر و استان متصل است؛ مالک مقاله و لندینگ در فازهای بعدی اضافه می‌شود.
 
 برای هر route ثبت‌شده یک صفحهٔ Markdown مستقل در [docs/routes/README.md](routes/README.md) وجود دارد. Swagger UI و OpenAPI 3.1 نیز برای مرور قراردادها فراهم شده‌اند؛ روش دسترسی و تولید در [docs/SWAGGER.md](SWAGGER.md) آمده است. Markdown مستقل هر route همچنان مرجع جزئیات endpoint است.
 
@@ -10,9 +10,9 @@
 
 ## وضعیت پوشش OpenAPI
 
-Source Attributes فعلی ۱۴۵ عملیات HTTP از ۹۸ نام route نسخهٔ v1 را پوشش می‌دهند. ورودی‌های JSON به schema مشخص Form Request وصل شده‌اند؛ عملیات ایجاد و ویرایش schemaهای مجزا دارند. پاسخ هر عملیات نیز envelope نوع‌دار و Resource متناظر، شامل حالت صفحه‌بندی، مجموعه، خروجی خالی، سلامت و ورود را ارجاع می‌دهد. schemaهای دقیق در `app/OpenApi/` و فهرست صفحات Markdown route در [README](routes/README.md) نگهداری می‌شوند.
+Source Attributes برای Phase 10 شامل ۱۹۷ عملیات HTTP از ۱۳۴ نام route نسخهٔ v1 هستند؛ این شمارش هنوز با اجرای runtime تأیید نشده است. ورودی‌های JSON به schema مشخص Form Request وصل شده‌اند؛ عملیات ایجاد و ویرایش schemaهای مجزا دارند. پاسخ هر عملیات نیز envelope نوع‌دار و Resource متناظر، شامل حالت صفحه‌بندی، مجموعه، خروجی خالی، سلامت و ورود را ارجاع می‌دهد. schemaهای دقیق در `app/OpenApi/` و فهرست صفحات Markdown route در [README](routes/README.md) نگهداری می‌شوند.
 
-تست `SwaggerDocumentationTest` تطبیق دوطرفهٔ route/method و OpenAPI، Security، schemaهای ورودی/خروجی و pagination را انجام می‌دهد. چون PHP در محیط Codex در دسترس نبود، این تست و تولید دوبارهٔ سند از این محیط اجرا نشده‌اند؛ ابتدا در ریشهٔ پروژه `php artisan l5-swagger:generate` و سپس `php artisan test --filter=SwaggerDocumentationTest` را اجرا کنید. فایل `storage/api-docs/api-docs.json` تا بازتولید پس از این تغییرات stale است.
+تست `SwaggerDocumentationTest` تطبیق دوطرفهٔ route/method و OpenAPI، Security، schemaهای FAQ، ورودی/خروجی و pagination را انجام می‌دهد. چون PHP در محیط Codex در دسترس نبود، این تست و تولید دوبارهٔ سند از این محیط اجرا نشده‌اند؛ ابتدا در ریشهٔ پروژه `php artisan l5-swagger:generate` و سپس `php artisan test --filter=SwaggerDocumentationTest` را اجرا کنید. فایل `storage/api-docs/api-docs.json` تا بازتولید پس از این تغییرات stale است.
 
 ## نیازمندی‌ها و راه‌اندازی
 
@@ -481,3 +481,15 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 - رزرو آنلاین، پرداخت و حساب/ورود مهمان خارج از محدوده‌اند.
 
 برای تمام routeهای فعلی، صفحهٔ مستقل Markdown در [docs/routes/README.md](routes/README.md) موجود است. routeهای جدید نیز باید هم‌زمان با پیاده‌سازی، صفحهٔ مستقل Markdown و Attributes متناظر OpenAPI بگیرند. Swagger جایگزین Markdown نیست و Postman Collection فعلاً ایجاد نمی‌شود. دسته‌بندی گالری فعلی حفظ و تکمیل می‌شود؛ سیستم موازی ایجاد نکنید. ساختار Role & Permission و schema دیتابیس بدون تأیید مالک تغییر نکند. Audit Log مدیریتی، فیلترهای خیابان/منطقه/تخت، اطلاعات تماس/وب/شبکه/نقشهٔ صفحهٔ هتل و FAQ پویا لازم نیستند.
+
+## FAQ (Phase 10)
+
+بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی در این فاز برای Hotel، City و Province و مالک ثابت سایت فعال است؛ Article و Landing تا ایجاد مدل‌های معتبر در Phase 11 و 12 فقط بانک مادر دارند. جاذبه و اتاق scope ندارند.
+
+- عمومی سایت: `GET /api/v1/faqs`
+- FAQ هتل و شهر در جزئیات عمومی فعلی و FAQ استان در `GET /api/v1/provinces/{province:slug}`
+- مدیریت بانک مادر: `GET/POST /api/v1/admin/faq-bank/{scope}/items`, `GET/PATCH/DELETE /api/v1/admin/faq-bank/{scope}/items/{item}`
+- مدیریت تخصیص و custom برای hotel/city/province: `/api/v1/admin/faqs/{scope}/{owner}` و زیرمسیرهای `bank-items` و `custom`
+- مدیریت عمومی سایت: `/api/v1/admin/faqs/site` و زیرمسیرهای `bank-items` و `custom`
+
+هر دو endpointهای مدیریتی Sanctum و نقش `admin` می‌خواهند. جایگزینی تخصیص‌ها اتمیک است؛ FAQ عمومی فقط فیلدهای id/source/question/answer را می‌دهد و مادرها را پیش از customها مرتب می‌کند. HTML رد می‌شود و متن ساده، emoji و newline باقی می‌ماند. سند هر route در [فهرست Routeها](routes/README.md) آمده است.

@@ -266,6 +266,39 @@ trait CreatesProjectTestSchema
             $table->index(['hotel_id', 'status', 'created_at', 'id']);
         });
 
+        Schema::create('faq_bank_items', function (Blueprint $table): void {
+            $table->id();
+            $table->string('scope', 16);
+            $table->text('question');
+            $table->text('answer');
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+            $table->index(['scope', 'is_active', 'sort_order', 'id']);
+        });
+
+        Schema::create('faq_assignments', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('faq_bank_item_id')->constrained('faq_bank_items')->cascadeOnDelete();
+            $table->string('owner_type', 16);
+            $table->unsignedBigInteger('owner_id');
+            $table->timestamps();
+            $table->unique(['faq_bank_item_id', 'owner_type', 'owner_id']);
+            $table->index(['owner_type', 'owner_id']);
+        });
+
+        Schema::create('custom_faqs', function (Blueprint $table): void {
+            $table->id();
+            $table->string('owner_type', 16);
+            $table->unsignedBigInteger('owner_id');
+            $table->text('question');
+            $table->text('answer');
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+            $table->index(['owner_type', 'owner_id', 'is_active', 'sort_order', 'id']);
+        });
+
         Schema::create('review_submission_claims', function (Blueprint $table): void {
             $table->id();
             $table->string('reviewable_type', 32);

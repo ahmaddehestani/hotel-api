@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(110, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(134, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -122,6 +122,7 @@ class SwaggerDocumentationTest extends TestCase
             'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource', 'ApiSuccessHotelReviewResource',
             'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'RoomDailyChildPriceResource', 'PriceCalendarDay', 'PriceCalendarData', 'PriceQuoteData',
             'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
+            'FaqScope', 'FaqBankItemResource', 'CustomFaqResource', 'PublicFaqResource', 'FaqContentRequest', 'FaqContentPatchRequest', 'FaqBankItemWriteRequest', 'FaqAssignmentReplaceRequest', 'ApiSuccessFaqBankItem', 'ApiSuccessFaqOwner', 'ApiArrayPublicFaqResource', 'ApiSuccessCustomFaqResource', 'ProvinceDetailResource', 'ApiSuccessProvinceDetailResource', 'ApiPaginatedFaqBankItemResource',
             'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
@@ -206,6 +207,16 @@ class SwaggerDocumentationTest extends TestCase
             'name'
         );
         $this->assertContains('status', $reviewQueryNames);
+        $this->assertArrayNotHasKey('required', $schemas['FaqContentPatchRequest']);
+        $this->assertSame(['question', 'answer'], $schemas['FaqContentRequest']['required']);
+        $this->assertSame(
+            '#/components/schemas/ApiSuccessProvinceDetailResource',
+            $spec['paths']['/api/v1/provinces/{province}']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiArrayPublicFaqResource',
+            $spec['paths']['/api/v1/faqs']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
     }
 
     public function test_success_responses_use_route_specific_resource_envelopes(): void

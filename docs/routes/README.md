@@ -1,6 +1,6 @@
 # فهرست مستند مستقل Routeهای API
 
-برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 08، سورس انتظار ۱۱۰ نام route و ۱۶۳ عملیات HTTP را دارد (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). پوشش نهایی Route Collection باید با `SwaggerDocumentationTest` تأیید شود.
+برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 10، سورس و آزمون Swagger انتظار ۱۳۴ نام route و ۱۹۷ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
 
 هر route ثبت‌شده یک صفحهٔ Markdown مستقل دارد. مسیرها از `php artisan route:list --path=api` استخراج شده‌اند. صفحهٔ هر endpoint روش، URI، احراز هویت، ورودی، handler و قالب خروجی را ثبت می‌کند. شرح envelope مشترک و نمونهٔ دقیق Resourceها در [`../API-CONVENTIONS.md`](../API-CONVENTIONS.md) است؛ فهرست کلی نیز در `../API.md` آمده است.
 
@@ -131,3 +131,21 @@
 | `api.v1.admin.hotels.child-age-ranges.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-show.md](api-v1-admin-hotels-child-age-ranges-show.md) |
 | `api.v1.admin.hotels.child-age-ranges.update` | `PUT / PATCH` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-update.md](api-v1-admin-hotels-child-age-ranges-update.md) |
 | `api.v1.admin.hotels.child-age-ranges.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-destroy.md](api-v1-admin-hotels-child-age-ranges-destroy.md) |
+
+| `api.v1.faqs.site` | `GET / HEAD` | `/api/v1/faqs` | [api-v1-faqs-site.md](api-v1-faqs-site.md) |
+| `api.v1.provinces.show` | `GET / HEAD` | `/api/v1/provinces/{province}` | [api-v1-provinces-show.md](api-v1-provinces-show.md) |
+| `api.v1.admin.faq-bank.items.index` | `GET / HEAD` | `/api/v1/admin/faq-bank/{scope}/items` | [api-v1-admin-faq-bank-items-index.md](api-v1-admin-faq-bank-items-index.md) |
+| `api.v1.admin.faq-bank.items.store` | `POST` | `/api/v1/admin/faq-bank/{scope}/items` | [api-v1-admin-faq-bank-items-store.md](api-v1-admin-faq-bank-items-store.md) |
+| `api.v1.admin.faq-bank.items.show` | `GET / HEAD` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-show.md](api-v1-admin-faq-bank-items-show.md) |
+| `api.v1.admin.faq-bank.items.update` | `PATCH` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-update.md](api-v1-admin-faq-bank-items-update.md) |
+| `api.v1.admin.faq-bank.items.destroy` | `DELETE` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-destroy.md](api-v1-admin-faq-bank-items-destroy.md) |
+| `api.v1.admin.faqs.owner.show` | `GET / HEAD` | `/api/v1/admin/faqs/{scope}/{owner}` | [api-v1-admin-faqs-owner-show.md](api-v1-admin-faqs-owner-show.md) |
+| `api.v1.admin.faqs.owner.bank-items.replace` | `PUT` | `/api/v1/admin/faqs/{scope}/{owner}/bank-items` | [api-v1-admin-faqs-owner-bank-items-replace.md](api-v1-admin-faqs-owner-bank-items-replace.md) |
+| `api.v1.admin.faqs.owner.custom.store` | `POST` | `/api/v1/admin/faqs/{scope}/{owner}/custom` | [api-v1-admin-faqs-owner-custom-store.md](api-v1-admin-faqs-owner-custom-store.md) |
+| `api.v1.admin.faqs.owner.custom.update` | `PATCH` | `/api/v1/admin/faqs/{scope}/{owner}/custom/{faq}` | [api-v1-admin-faqs-owner-custom-update.md](api-v1-admin-faqs-owner-custom-update.md) |
+| `api.v1.admin.faqs.owner.custom.destroy` | `DELETE` | `/api/v1/admin/faqs/{scope}/{owner}/custom/{faq}` | [api-v1-admin-faqs-owner-custom-destroy.md](api-v1-admin-faqs-owner-custom-destroy.md) |
+| `api.v1.admin.faqs.site.show` | `GET / HEAD` | `/api/v1/admin/faqs/site` | [api-v1-admin-faqs-site-show.md](api-v1-admin-faqs-site-show.md) |
+| `api.v1.admin.faqs.site.bank-items.replace` | `PUT` | `/api/v1/admin/faqs/site/bank-items` | [api-v1-admin-faqs-site-bank-items-replace.md](api-v1-admin-faqs-site-bank-items-replace.md) |
+| `api.v1.admin.faqs.site.custom.store` | `POST` | `/api/v1/admin/faqs/site/custom` | [api-v1-admin-faqs-site-custom-store.md](api-v1-admin-faqs-site-custom-store.md) |
+| `api.v1.admin.faqs.site.custom.update` | `PATCH` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-update.md](api-v1-admin-faqs-site-custom-update.md) |
+| `api.v1.admin.faqs.site.custom.destroy` | `DELETE` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-destroy.md](api-v1-admin-faqs-site-custom-destroy.md) |

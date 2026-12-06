@@ -6,7 +6,7 @@ L5-Swagger نسخهٔ `12.0.1` و swagger-php نسخهٔ `7.11.0` در `composer
 
 ## تطبیق قراردادها
 
-- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` ثبت کرد. Phase 08 نیز عملیات نرخ/تقویم/بازه سنی را در `Phase08PricingOperations.php` و schemaها را در `Phase08PricingSchemas.php` ثبت می‌کند. انتظار ایستای فعلی ۱۱۰ route نام‌گذاری‌شده و ۱۶۳ method/path شامل HEAD است؛ شمارش و خروجی JSON تازه باید با PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
+- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` ثبت کرد. Phase 08 نیز عملیات نرخ/تقویم/بازه سنی را در `Phase08PricingOperations.php` و schemaها را در `Phase08PricingSchemas.php` ثبت می‌کند. پس از Phase 10 انتظار ایستای فعلی ۱۳۴ route نام‌گذاری‌شده و ۱۹۷ method/path شامل HEAD است؛ شمارش و خروجی JSON تازه باید با PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
 - خروجی‌های موفق به envelope و Laravel Resource متناظر متصل‌اند؛ خروجی‌های صفحه‌بندی‌شده، collectionهای معمولی، پاسخ خالی، سلامت و ورود مدیر schemaهای جدا دارند.
 - `HEAD` پاسخ بدنه‌دار اعلام نمی‌کند. `ApiPaginatedEnvelope` از `PaginationLinks` و `PaginationMeta` با فیلدهای Laravel paginator استفاده می‌کند.
 - برای Requestهای دارای JSON، schemaهای ایجاد و ویرایش جدا هستند؛ فیلدهای اجباری ایجاد به‌عنوان required در schema و فیلدهای ویرایش اختیاری‌اند. مقدارهای nullable با نوع `null` در OpenAPI 3.1 مشخص شده‌اند. شناسه‌هایی که از route تزریق می‌شوند در body قرار نگرفته‌اند.
@@ -59,7 +59,7 @@ php artisan l5-swagger:generate
 php artisan test --filter=SwaggerDocumentationTest
 ```
 
-در Phase 08 PHP/Composer و `vendor/` در محیط موجود نبود؛ generation و Feature Test اجرا نشدند و `storage/api-docs/api-docs.json` به‌روزرسانی نشده است. شمارش ایستای عملیات جایگزین تولید و آزمون runtime نیست. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
+در Phase 10 نیز PHP، Composer و `vendor/` در محیط موجود نبود؛ generation و Feature Test اجرا نشدند و `storage/api-docs/api-docs.json` به‌روزرسانی نشده است. شمارش ایستای عملیات جایگزین تولید و آزمون runtime نیست. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
 
 
 ## تنظیمات احراز هویت و CORS
@@ -69,3 +69,9 @@ php artisan test --filter=SwaggerDocumentationTest
 ## قیمت‌گذاری Phase 08
 
 عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. عملیات و schemaهای نظرات عمومی/مدیریتی در `Phase09ReviewOperations.php` قرار دارند و `HotelReviewResource` اطلاعات تماس را افشا نمی‌کند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.
+
+## عملیات FAQ در Phase 10
+
+Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد، اما مالک‌های قابل مدیریت در این فاز فقط Hotel، City، Province و سایت ثابت‌اند. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
+
+Schemaهای جدید و تطبیق مسیرها به `SwaggerDocumentationTest` افزوده شدند؛ تولید سند و تست همچنان `NOT_RUN` هستند چون PHP/Composer در محیط موجود نیستند. فایل JSON تولیدشده عمداً بازنویسی نشده است.
