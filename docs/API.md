@@ -2,7 +2,7 @@
 
 ## وضعیت این مستند
 
-این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل و زیرساخت FAQ در API وجود دارند. FAQ به هتل، شهر و استان متصل است؛ مالک مقاله و لندینگ در فازهای بعدی اضافه می‌شود.
+این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل، FAQ و Landing Pages در API وجود دارند. FAQ به هتل، شهر، استان و لندینگ متصل است؛ اتصال مقاله در Phase 12 انجام می‌شود.
 
 برای هر route ثبت‌شده یک صفحهٔ Markdown مستقل در [docs/routes/README.md](routes/README.md) وجود دارد. Swagger UI و OpenAPI 3.1 نیز برای مرور قراردادها فراهم شده‌اند؛ روش دسترسی و تولید در [docs/SWAGGER.md](SWAGGER.md) آمده است. Markdown مستقل هر route همچنان مرجع جزئیات endpoint است.
 
@@ -484,12 +484,25 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 
 ## FAQ (Phase 10)
 
-بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی در این فاز برای Hotel، City و Province و مالک ثابت سایت فعال است؛ Article و Landing تا ایجاد مدل‌های معتبر در Phase 11 و 12 فقط بانک مادر دارند. جاذبه و اتاق scope ندارند.
+بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی برای Hotel، City، Province، Landing و مالک ثابت سایت فعال است؛ Article پس از ایجاد مدل در Phase 12 به owner whitelist افزوده می‌شود. جاذبه و اتاق scope ندارند.
 
 - عمومی سایت: `GET /api/v1/faqs`
 - FAQ هتل و شهر در جزئیات عمومی فعلی و FAQ استان در `GET /api/v1/provinces/{province:slug}`
 - مدیریت بانک مادر: `GET/POST /api/v1/admin/faq-bank/{scope}/items`, `GET/PATCH/DELETE /api/v1/admin/faq-bank/{scope}/items/{item}`
-- مدیریت تخصیص و custom برای hotel/city/province: `/api/v1/admin/faqs/{scope}/{owner}` و زیرمسیرهای `bank-items` و `custom`
+- مدیریت تخصیص و custom برای hotel/city/province/landing: `/api/v1/admin/faqs/{scope}/{owner}` و زیرمسیرهای `bank-items` و `custom`
 - مدیریت عمومی سایت: `/api/v1/admin/faqs/site` و زیرمسیرهای `bank-items` و `custom`
 
 هر دو endpointهای مدیریتی Sanctum و نقش `admin` می‌خواهند. جایگزینی تخصیص‌ها اتمیک است؛ FAQ عمومی فقط فیلدهای id/source/question/answer را می‌دهد و مادرها را پیش از customها مرتب می‌کند. HTML رد می‌شود و متن ساده، emoji و newline باقی می‌ماند. سند هر route در [فهرست Routeها](routes/README.md) آمده است.
+
+
+## صفحات لندینگ — Phase 11
+
+LandingCategory مستقل از دسته‌بندی مقاله و جاذبه است. API عمومی `GET /api/v1/landing-categories` فقط دسته‌های فعال را می‌دهد. `GET /api/v1/landings` با `q`، `category_id` و `per_page` جستجو و صفحه‌بندی می‌کند؛ جزئیات با slug در `GET /api/v1/landings/{slug}` ارائه می‌شود. فقط Landing فعال با `published_at` معتبر و دستهٔ فعال عمومی است؛ رکورد دیگر در endpoint عمومی 404 می‌شود. مرتب‌سازی فهرست انتشار نزولی و سپس شناسه است.
+
+مدیریت با Sanctum و نقش `admin` محافظت شده است: CRUD دسته‌ها و لندینگ‌ها، انتخاب/جایگزینی ترتیبی هتل‌ها در `PUT /api/v1/admin/landings/{landing}/hotels` و تصویر شاخص در مسیر `featured-image`. حذف دستهٔ در حال استفاده با 409 رد می‌شود. انتخاب هتل صرفاً دستی است؛ رابطهٔ غیرفعال در مدیریت می‌ماند اما در خروجی عمومی پنهان می‌شود. Landing بدون هتل مجاز است.
+
+`content` در زمان ذخیره با Stevebauman Purify و allowlist پروژه پاک‌سازی می‌شود؛ حفظ markup مجاز شامل پاراگراف، تیتر، فهرست، تأکید، نقل‌قول، لینک و تصویر است و script، handler، iframe، CSS و scheme ناامن حذف/رد می‌شوند. تصویر شاخص از Media Library و collection تک‌فایلی استفاده می‌کند و فایل از نظر محتوای واقعی اعتبارسنجی می‌شود.
+
+FAQ از scope موجود `landing` استفاده می‌کند: ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال با ترتیب مستقل ارائه می‌شود؛ حذف Landing فقط تخصیص و FAQهای اختصاصی همان مالک را پاک می‌کند و سؤال مادر مشترک باقی می‌ماند. تغییر slug در این فاز slug قبلی را در `landing_slug_histories` نگه می‌دارد؛ پاسخ 301 و مدل SEO مشترک متعلق به Phase 14 است. اتصال article و Homepage API نیز در Phase 12 و 17 انجام می‌شود.
+
+تمام routeهای افزوده‌شده صفحهٔ مستقل در [docs/routes/README.md](routes/README.md) دارند. اجرای PHPUnit و Swagger generation در محیط فعلی انجام نشد (PHP/Composer/vendor موجود نیستند).

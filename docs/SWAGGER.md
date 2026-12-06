@@ -70,8 +70,13 @@ php artisan test --filter=SwaggerDocumentationTest
 
 عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. عملیات و schemaهای نظرات عمومی/مدیریتی در `Phase09ReviewOperations.php` قرار دارند و `HotelReviewResource` اطلاعات تماس را افشا نمی‌کند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.
 
-## عملیات FAQ در Phase 10
+## عملیات FAQ در Phase 10 و گسترش Landing در Phase 11
 
-Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد، اما مالک‌های قابل مدیریت در این فاز فقط Hotel، City، Province و سایت ثابت‌اند. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
+Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد؛ پس از Phase 11 مالک‌های قابل مدیریت Hotel، City، Province، Landing و سایت ثابت‌اند و Article به Phase 12 موکول است. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
 
 Schemaهای جدید و تطبیق مسیرها به `SwaggerDocumentationTest` افزوده شدند؛ تولید سند و تست همچنان `NOT_RUN` هستند چون PHP/Composer در محیط موجود نیستند. فایل JSON تولیدشده عمداً بازنویسی نشده است.
+
+
+## Landing Pages — Phase 11
+
+Attributes و schemaهای Landing در `app/OpenApi/LandingOpenApiOperations.php` قرار دارند و FAQ owner scope در `FaqOpenApiOperations.php` مقدار `landing` را می‌پذیرد. شمار ایستای مورد انتظار پس از این فاز ۱۵۰ route نام‌گذاری‌شده و ۲۲۲ عملیات HTTP شامل HEAD و PUT/PATCHهای هم‌نشین است؛ Route Collection، Swagger generation و تست تطبیق در این محیط اجرا نشده‌اند. فایل JSON تولیدشده عمداً به‌صورت دستی تغییر نکرده و تا اجرای `php artisan l5-swagger:generate` stale محسوب می‌شود.
