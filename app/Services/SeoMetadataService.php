@@ -44,6 +44,9 @@ class SeoMetadataService
     {
         DB::transaction(function () use ($type, $key, $data): void {
             $owner = $this->owner($type, $key, true);
+            if ($owner instanceof SeoStaticPageOwner && array_key_exists('og_image_id', $data)) {
+                throw ValidationException::withMessages(['og_image_id' => 'Use the static page image endpoint.']);
+            }
             if (isset($data['og_image_id'])) {
                 $media = Media::query()->whereKey($data['og_image_id'])->first();
                 if (! $owner instanceof Model || ! $media || $media->model_type !== $owner->getMorphClass()
@@ -74,11 +77,15 @@ class SeoMetadataService
                 $metadata->update(['og_image_id' => $created->id]);
             }, 1);
         } catch (\Throwable $exception) {
-            if ($created) $created->delete();
+            if ($created) {
+                try { $created->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+            }
             throw $exception;
         }
         if ($old && $old->model_type === (new SeoStaticPageOwner)->getMorphClass()
-            && $old->collection_name === 'seo_og') $old->delete();
+            && $old->collection_name === 'seo_og') {
+            try { $old->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+        }
     }
 
     public function deleteStaticImage(string $key): void
@@ -92,14 +99,27 @@ class SeoMetadataService
             $metadata->update(['og_image_id' => null]);
             if ($old && ((string) $old->model_id !== (string) $owner->getKey() || $old->model_type !== $owner->getMorphClass() || $old->collection_name !== 'seo_og')) $old = null;
         }, 3);
-        if ($old) $old->delete();
+        if ($old) {
+            try { $old->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+        }
     }
 
     public function delete(string $type, string $key): void
     {
-        DB::transaction(function () use ($type, $key): void {
-            $this->owner($type, $key, true);
-            SeoMetadata::query()->where('owner_type', $type)->where('owner_key', $key)->delete();
+        $ownedImage = null;
+        DB::transaction(function () use ($type, $key, &$ownedImage): void {
+            $owner = $this->owner($type, $key, true);
+            $metadata = SeoMetadata::query()->where('owner_type', $type)->where('owner_key', $key)->first();
+            if (! $metadata) return;
+            $image = $metadata->ogImage;
+            if ($owner instanceof SeoStaticPageOwner && $image && $image->model_type === $owner->getMorphClass()
+                && (string) $image->model_id === (string) $owner->getKey() && $image->collection_name === 'seo_og') {
+                $ownedImage = $image;
+            }
+            $metadata->delete();
         }, 3);
+        if ($ownedImage) {
+            try { $ownedImage->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+        }
     }
 }

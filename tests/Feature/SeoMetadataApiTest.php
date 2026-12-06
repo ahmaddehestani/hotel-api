@@ -81,4 +81,46 @@ class SeoMetadataApiTest extends DomainApiTestCase
         $this->putJson('/api/v1/admin/seo/static_page/contact', ['og_image_id' => $id])->assertUnprocessable();
     }
 
+    public function test_non_admin_is_forbidden(): void
+    {
+        $user = \App\Models\User::query()->create(['name' => 'Viewer', 'email' => 'viewer@example.test', 'password' => 'test-password']);
+        $this->actingAs($user, 'sanctum');
+        $this->getJson('/api/v1/admin/seo/static_page/homepage')->assertForbidden();
+    }
+
+    public function test_all_six_owner_types_can_store_and_read_metadata(): void
+    {
+        $this->signInAsAdmin();
+        $city = $this->createCity();
+        $hotel = $this->createHotel($city);
+        $article = $this->createArticle($this->createArticleCategory());
+        $landingCategory = \App\Models\LandingCategory::query()->create(['name' => 'Category', 'slug' => 'seo-landing-cat']);
+        $landing = \App\Models\Landing::query()->create(['landing_category_id' => $landingCategory->id, 'title' => 'Landing', 'slug' => 'seo-landing', 'content' => '<p>Text</p>']);
+        $attractionCategory = \App\Models\AttractionCategory::query()->create(['name' => 'Category', 'slug' => 'seo-attraction-cat']);
+        $attraction = \App\Models\Attraction::query()->create(['attraction_category_id' => $attractionCategory->id, 'city_id' => $city->id, 'name' => 'Place', 'slug' => 'seo-place', 'content' => '<p>Text</p>']);
+        foreach (['hotel' => $hotel, 'article' => $article, 'landing' => $landing, 'attraction' => $attraction, 'city' => $city, 'province' => $city->province] as $type => $owner) {
+            $url = '/api/v1/admin/seo/'.$type.'/'.$owner->getKey();
+            $this->putJson($url, ['meta_title' => 'Custom '.$type])->assertOk()->assertJsonPath('data.resolved.meta_title', 'Custom '.$type);
+            $this->getJson($url)->assertOk()->assertJsonMissing(['owner_type' => $type]);
+        }
+    }
+
+    public function test_failed_image_validation_preserves_existing_image(): void
+    {
+        $this->signInAsAdmin(); Storage::fake('public');
+        $url = '/api/v1/admin/seo/static-pages/homepage/og-image';
+        $id = $this->postJson($url, ['file' => UploadedFile::fake()->image('existing.jpg')])->assertOk()->json('data.override.og_image_id');
+        $this->postJson($url, ['file' => UploadedFile::fake()->createWithContent('fake.png', 'invalid')])->assertUnprocessable();
+        $this->getJson('/api/v1/admin/seo/static_page/homepage')->assertOk()->assertJsonPath('data.override.og_image_id', $id);
+        $this->assertDatabaseHas('media', ['id' => $id]);
+    }
+
+    public function test_deleting_static_override_cleans_only_its_image(): void
+    {
+        $this->signInAsAdmin(); Storage::fake('public');
+        $id = $this->postJson('/api/v1/admin/seo/static-pages/homepage/og-image', ['file' => UploadedFile::fake()->image('page.jpg')])->assertOk()->json('data.override.og_image_id');
+        $this->deleteJson('/api/v1/admin/seo/static_page/homepage')->assertOk();
+        $this->assertDatabaseMissing('media', ['id' => $id]);
+    }
+
 }
