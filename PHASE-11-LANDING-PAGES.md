@@ -2,7 +2,7 @@
 
 ## خلاصه
 
-ماژول مستقل Landing Pages و دسته‌بندی آن، APIهای عمومی و مدیریتی، محتوای HTML پاک‌سازی‌شده، تصویر شاخص، انتخاب دستی هتل و اتصال به FAQ Phase 10 در شاخه `phase/11-landing-pages` پیاده‌سازی شد. این گزارش وضعیت همان شاخه را ثبت می‌کند؛ runtime از این محیط قابل اجرا نبود.
+ماژول مستقل Landing Pages و دسته‌بندی آن، APIهای عمومی و مدیریتی، محتوای HTML پاک‌سازی‌شده، تصویر شاخص، انتخاب دستی هتل و اتصال به FAQ Phase 10 در شاخه `phase/11-landing-pages` پیاده‌سازی شد. این گزارش وضعیت کد Phase 11 را ثبت می‌کند؛ PR شماره ۷ بعداً با squash در master ادغام شد (merge commit `20e7db99cb2398aa36e4a5b5542038d3c5994acd`). Runtime از این محیط قابل اجرا نبود.
 
 ## مبنا و محدوده
 
@@ -52,4 +52,4 @@ Migration `2026_12_06_000003_create_landing_tables.php` چهار جدول ایج
 
 شامل Migration، سه Model، چهار Controller، شش Form Request، پنج Resource، Sanitizer و LandingService، FaqScope و OpenAPI، routeها، composer.json/lock، schema و تست SQLite، تست‌های Feature و Swagger، config Purify، DECISIONS، IMPLEMENTATION-STATUS، ROADMAP، docs/API.md، docs/SWAGGER.md، فهرست routeها، مستندات پنج مسیر FAQ و ۱۶ صفحهٔ مستقل Landing.
 
-این گزارش وضعیت شاخهٔ Phase 11 است. هیچ Merge یا اجرای Migration روی Production در این محیط انجام نشده است.
+این گزارش وضعیت Phase 11 را ثبت می‌کند. PR شماره ۷ در master ادغام شد؛ هیچ Migration روی Production اجرا نشده است.
