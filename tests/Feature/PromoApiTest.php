@@ -90,4 +90,45 @@ class PromoApiTest extends DomainApiTestCase
         $this->assertDatabaseMissing('media', ['id' => $new]);
     }
 
+    public function test_link_validation_rejects_encoded_traversal_and_credentials(): void
+    {
+        $this->signInAsAdmin();
+        foreach (['//example.test', '/%2fexample.test', '/%2e%2e/admin', '/%252e%252e/admin', '/safe%5cadmin', 'javascript:alert(1)', 'data:text/html,hi', 'https://user:pass@example.test'] as $link) {
+            $this->postJson('/api/v1/admin/banners', ['title' => 'Invalid', 'placement' => 'homepage', 'link_url' => $link])->assertUnprocessable();
+        }
+        foreach (['/hotels/mashhad?source=home', 'https://example.test/offer'] as $link) {
+            $this->postJson('/api/v1/admin/banners', ['title' => 'Valid', 'placement' => 'homepage', 'link_url' => $link])->assertCreated();
+        }
+    }
+
+    public function test_display_window_is_start_inclusive_and_end_exclusive(): void
+    {
+        Storage::fake('public'); $this->signInAsAdmin();
+        $this->travelTo(\Carbon\CarbonImmutable::parse('2026-03-01T10:00:00Z'));
+        $id = $this->postJson('/api/v1/admin/banners', ['title' => 'Window', 'placement' => 'homepage', 'starts_at' => '2026-03-01T10:00:00Z', 'ends_at' => '2026-03-01T11:00:00Z'])->assertCreated()->json('data.id');
+        $this->postJson('/api/v1/admin/banners/'.$id.'/image', ['file' => UploadedFile::fake()->image('window.jpg')])->assertCreated();
+        $this->getJson('/api/v1/banners')->assertJsonCount(1, 'data');
+        $this->travelTo(\Carbon\CarbonImmutable::parse('2026-03-01T11:00:00Z'));
+        $this->getJson('/api/v1/banners')->assertJsonCount(0, 'data');
+    }
+
+    public function test_real_video_is_accepted_when_tools_are_available(): void
+    {
+        $probe = new \Symfony\Component\Process\Process(['ffprobe', '-version']);
+        $encoder = new \Symfony\Component\Process\Process(['ffmpeg', '-version']);
+        try { $probe->run(); $encoder->run(); } catch (\Throwable) { $this->markTestSkipped('ffmpeg and ffprobe are required.'); }
+        if (! $probe->isSuccessful() || ! $encoder->isSuccessful()) $this->markTestSkipped('ffmpeg and ffprobe are required.');
+        $path = tempnam(sys_get_temp_dir(), 'promo-video-');
+        try {
+            $process = new \Symfony\Component\Process\Process(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=5', '-t', '1', '-c:v', 'mpeg4', '-f', 'mp4', '-y', $path]);
+            $process->run();
+            if (! $process->isSuccessful()) $this->markTestSkipped('The test video encoder is unavailable.');
+            Storage::fake('public'); $this->signInAsAdmin();
+            $group = StoryGroup::query()->create(['title' => 'Video']);
+            $id = $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items', ['media_type' => 'video'])->assertCreated()->json('data.id');
+            $file = new UploadedFile($path, 'clip.mp4', 'video/mp4', null, true);
+            $this->postJson('/api/v1/admin/story-groups/'.$group->id.'/items/'.$id.'/media', ['file' => $file])->assertCreated();
+        } finally { if (is_file($path)) unlink($path); }
+    }
+
 }

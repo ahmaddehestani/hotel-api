@@ -27,11 +27,17 @@ class ValidStoryVideo implements ValidationRule
         $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($path);
         if (! isset($types[$ext]) || ! in_array($mime, $types[$ext], true)) return false;
         try {
-            $process = new Process(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_type', '-of', 'json', $path]);
+            $process = new Process(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_type:format=format_name', '-of', 'json', $path]);
             $process->setTimeout(15);
             $process->run();
             $output = json_decode($process->getOutput(), true);
-            return $process->isSuccessful() && ($output['streams'][0]['codec_type'] ?? null) === 'video';
+            $formats = explode(',', (string) ($output['format']['format_name'] ?? ''));
+            if (! $process->isSuccessful() || ($output['streams'][0]['codec_type'] ?? null) !== 'video'
+                || ! in_array($ext === 'mp4' ? 'mp4' : 'webm', $formats, true)) return false;
+            $decode = new Process(['ffmpeg', '-v', 'error', '-xerror', '-i', $path, '-map', '0:v:0', '-f', 'null', '-']);
+            $decode->setTimeout(30);
+            $decode->run();
+            return $decode->isSuccessful();
         } catch (\Throwable) {
             return false;
         }

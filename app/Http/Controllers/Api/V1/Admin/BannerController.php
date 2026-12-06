@@ -34,8 +34,8 @@ class BannerController extends ApiBaseController
 
     public function update(BannerRequest $request, Banner $banner): JsonResponse
     {
-        $banner->update($request->validated());
-        return $this->successResponse(AdminBannerResource::make($banner->refresh()->load('imageMedia')), 'Banner updated successfully.');
+        $banner = app(\App\Services\PromoScheduleService::class)->update($banner, $request->validated());
+        return $this->successResponse(AdminBannerResource::make($banner->load('imageMedia')), 'Banner updated successfully.');
     }
 
     public function destroy(Banner $banner): JsonResponse

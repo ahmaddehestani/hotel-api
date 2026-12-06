@@ -33,8 +33,8 @@ class StoryGroupController extends ApiBaseController
 
     public function update(StoryGroupRequest $request, StoryGroup $story_group): JsonResponse
     {
-        $story_group->update($request->validated());
-        return $this->successResponse(AdminStoryGroupResource::make($story_group->refresh()->load('coverMedia')), 'Story group updated successfully.');
+        $story_group = app(\App\Services\PromoScheduleService::class)->update($story_group, $request->validated());
+        return $this->successResponse(AdminStoryGroupResource::make($story_group->load('coverMedia')), 'Story group updated successfully.');
     }
 
     public function destroy(StoryGroup $story_group): JsonResponse

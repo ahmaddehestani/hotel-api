@@ -27,7 +27,16 @@ class PromoMediaService
                 if (! $valid) throw ValidationException::withMessages(['file' => 'The uploaded file does not match the permitted media type.']);
                 $extension = $image['extension'] ?? strtolower($file->getClientOriginalExtension());
                 $old = $owner->media()->where('collection_name', $collection)->get();
-                $new = $owner->addMedia($file)->usingFileName(Str::uuid().'.'.$extension)->toMediaCollection($collection, 'public');
+                try {
+                    $new = $owner->addMedia($file)->usingFileName(Str::uuid().'.'.$extension)->toMediaCollection($collection, 'public');
+                } catch (\Throwable $uploadFailure) {
+                    $added = $owner->media()->where('collection_name', $collection)->whereNotIn('id', $old->modelKeys())->get();
+                    foreach ($added as $media) {
+                        try { app(\Spatie\MediaLibrary\MediaCollections\Filesystem::class)->removeAllFiles($media); }
+                        catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+                    }
+                    throw $uploadFailure;
+                }
             }, 1);
         } catch (\Throwable $error) {
             if ($new) {
@@ -50,7 +59,8 @@ class PromoMediaService
             if ($old->isNotEmpty()) DB::table('media')->whereIn('id', $old->modelKeys())->delete();
         }, 1);
         foreach ($old as $media) {
-            try { $media->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+            try { app(\Spatie\MediaLibrary\MediaCollections\Filesystem::class)->removeAllFiles($media); }
+            catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
         }
     }
 }
