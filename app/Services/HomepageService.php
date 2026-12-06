@@ -44,7 +44,7 @@ class HomepageService
 
     public function featuredHotels(HotelPriceQuery $prices, int $limit = 10): AnonymousResourceCollection
     {
-        $hotels = \App\Models\Hotel::query()->where('is_active', true)->where('is_published', true)->where('is_hunt', true)
+        $hotels = \App\Models\Hotel::query()->select('hotels.*')->where('is_active', true)->where('is_published', true)->where('is_hunt', true)
             ->with(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType' => fn ($query) => $query->where('is_active', true), 'featuredImageMedia'])
             ->withAvg('approvedReviews', 'rating')->withCount('approvedReviews')
             ->selectSub($prices->basePrice([], false), 'display_price_raw')

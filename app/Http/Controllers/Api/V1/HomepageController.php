@@ -12,6 +12,12 @@ class HomepageController extends ApiBaseController
 {
     public function show(HomepageService $homepage, HotelPriceQuery $prices, FaqService $faqs, PublicSeoService $seo): JsonResponse
     {
-        return $this->successResponse($homepage->response($prices, $faqs, $seo), 'Homepage retrieved successfully.');
+        $data = $homepage->response($prices, $faqs, $seo);
+        foreach ($data as $key => $value) {
+            if ($value instanceof \Illuminate\Http\Resources\Json\AnonymousResourceCollection) {
+                $data[$key] = $value->resolve(request());
+            }
+        }
+        return $this->successResponse($data, 'Homepage retrieved successfully.');
     }
 }
