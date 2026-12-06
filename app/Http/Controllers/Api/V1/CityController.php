@@ -36,7 +36,7 @@ class CityController extends ApiBaseController
 
     public function show(City $city, FaqService $faqs): JsonResponse
     {
-        $city->load(['province.featuredImageMedia', 'featuredImageMedia']);
+        $city->load(['province.featuredImageMedia', 'featuredImageMedia', 'seoMetadata.ogImage']);
         $city->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::City, (int) $city->getKey()));
         return $this->successResponse(\App\Http\Resources\CityDetailResource::make($city), 'City retrieved successfully.');
     }

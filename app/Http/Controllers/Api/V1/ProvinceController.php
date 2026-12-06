@@ -26,7 +26,7 @@ class ProvinceController extends ApiBaseController
 
     public function show(Province $province, FaqService $faqs): JsonResponse
     {
-        $province->load('featuredImageMedia');
+        $province->load(['featuredImageMedia', 'seoMetadata.ogImage']);
         $province->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Province, (int) $province->getKey()));
 
         return $this->successResponse(ProvinceDetailResource::make($province), 'Province retrieved successfully.');

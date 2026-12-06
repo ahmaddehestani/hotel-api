@@ -15,9 +15,13 @@ class SeoFallbackService
         $title = $this->nonEmpty($seo?->meta_title) ?? $this->nonEmpty($title);
         $description = $this->nonEmpty($seo?->meta_description) ?? $this->nonEmpty($description);
         $image = $seo?->ogImage;
+        if ($image && (! $owner instanceof Model || $image->model_type !== $owner->getMorphClass()
+            || (string) $image->model_id !== (string) $owner->getKey()
+            || ! in_array($image->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true))) $image = null;
         if (! $image && $owner instanceof Model && method_exists($owner, 'featuredImageMedia')) {
             $image = $owner->relationLoaded('featuredImageMedia') ? $owner->getRelation('featuredImageMedia') : $owner->featuredImageMedia()->first();
         }
+        if ($image && ! in_array($image->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true)) $image = null;
         return [
             'meta_title' => $title, 'meta_description' => $description,
             'canonical_url' => $seo?->canonical_url, 'is_indexable' => $seo?->is_indexable ?? true,

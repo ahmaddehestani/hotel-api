@@ -106,6 +106,7 @@ class HotelController extends ApiBaseController
             'city.province.featuredImageMedia',
             'hotelType' => fn ($query) => $query->where('is_active', true),
             'featuredImageMedia',
+            'seoMetadata.ogImage',
             'introVideoMedia',
             'street',
             'amenities.category',
@@ -116,7 +117,7 @@ class HotelController extends ApiBaseController
             'galleryMedia.galleryCategory',
             'attractions' => fn ($query) => $query->publiclyAvailable()->with(['category', 'featuredImageMedia']),
             'policies' => fn ($query) => $query->orderBy('sort_order'),
-        ])->loadAvg('approvedReviews', 'rating');
+        ])->loadAvg('approvedReviews', 'rating')->loadCount('approvedReviews');
         $hotel->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Hotel, (int) $hotel->getKey()));
 
         return $this->successResponse(HotelResource::make($hotel), 'Hotel retrieved successfully.');

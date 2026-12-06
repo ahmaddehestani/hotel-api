@@ -11,7 +11,11 @@ class HotelResource extends JsonResource
     {
         $averageRating = $this->approved_reviews_avg_rating;
 
+        $seo = $this->resource->relationLoaded('seoMetadata') ? app(\App\Services\PublicSeoService::class)->entity($this->resource) : null;
+
         return [
+            'seo' => $this->when($seo !== null, $seo),
+            'structured_data' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->schema($this->resource, $seo)),
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,

@@ -41,6 +41,7 @@ class ArticleController extends ApiBaseController
     {
         abort_unless(Article::query()->publiclyAvailable()->whereKey($article->getKey())->exists(), 404);
         $article->load([
+            'seoMetadata.ogImage',
             'category', 'author:id,name', 'featuredImageMedia', 'contentMedia',
             'hotels' => fn ($query) => $query->where('is_active', true)->where('is_published', true)
                 ->with(['city.province.featuredImageMedia', 'city.featuredImageMedia', 'featuredImageMedia'])

@@ -10,7 +10,11 @@ class ArticleResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $seo = $this->resource->relationLoaded('seoMetadata') ? app(\App\Services\PublicSeoService::class)->entity($this->resource) : null;
+
         return [
+            'seo' => $this->when($seo !== null, $seo),
+            'structured_data' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->schema($this->resource, $seo)),
             'id' => $this->id, 'title' => $this->title, 'slug' => $this->slug, 'excerpt' => $this->excerpt,
             'content' => app(ArticleContentSanitizer::class)->sanitize($this->resource, (string) $this->content),
             'featured_image' => MediaResource::make($this->whenLoaded('featuredImageMedia')),

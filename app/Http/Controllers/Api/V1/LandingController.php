@@ -40,7 +40,7 @@ class LandingController extends ApiBaseController
     public function show(Landing $landing, FaqService $faqs, LandingService $landings): JsonResponse
     {
         abort_unless(Landing::query()->publiclyAvailable()->whereKey($landing->getKey())->exists(), 404);
-        $landing->load(['category', 'featuredImageMedia', ...$landings->hotelRelations()]);
+        $landing->load(['category', 'featuredImageMedia', 'seoMetadata.ogImage', ...$landings->hotelRelations()]);
         $landing->setRelation('faqEntries', $faqs->publicItems(FaqScope::Landing, (int) $landing->getKey()));
 
         return $this->successResponse(LandingResource::make($landing), 'Landing retrieved successfully.');
