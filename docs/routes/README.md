@@ -1,10 +1,10 @@
 # فهرست مستند مستقل Routeهای API
 
-برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. پیش از Phase 07، کاتالوگ ۹۸ نام route و ۱۴۵ عملیات HTTP داشت؛ یک route مدیریتی `PATCH` در Phase 07 افزوده شده است، بنابراین انتظار ایستا ۹۹ نام route و ۱۴۶ عملیات است. پوشش واقعی Route Collection با `SwaggerDocumentationTest` باید در محیط پروژه تأیید شود.
+برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 11، سورس و آزمون Swagger انتظار ۱۷۷ نام route و ۲۶۲ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
 
 هر route ثبت‌شده یک صفحهٔ Markdown مستقل دارد. مسیرها از `php artisan route:list --path=api` استخراج شده‌اند. صفحهٔ هر endpoint روش، URI، احراز هویت، ورودی، handler و قالب خروجی را ثبت می‌کند. شرح envelope مشترک و نمونهٔ دقیق Resourceها در [`../API-CONVENTIONS.md`](../API-CONVENTIONS.md) است؛ فهرست کلی نیز در `../API.md` آمده است.
 
-در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل، Phase 06 و route دستهٔ رسانه Phase 07، این کاتالوگ ۹۹ route `/api/v1` دارد. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
+در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده، Phase 10 پنج و Phase 11 شانزده و Phase 12 بیست‌وهفت route نام‌گذاری‌شده افزوده‌اند. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
 
 | Route name | روش | URI | مستند مستقل |
 |---|---|---|---|
@@ -47,7 +47,6 @@
 | `api.v1.admin.hotels.gallery.categories.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/categories/{category}` | [api-v1-admin-hotels-gallery-categories-destroy.md](api-v1-admin-hotels-gallery-categories-destroy.md) |
 | `api.v1.admin.hotels.gallery.media.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/gallery/media` | [api-v1-admin-hotels-gallery-media-index.md](api-v1-admin-hotels-gallery-media-index.md) |
 | `api.v1.admin.hotels.gallery.media.store` | `POST` | `/api/v1/admin/hotels/{hotel}/gallery/media` | [api-v1-admin-hotels-gallery-media-store.md](api-v1-admin-hotels-gallery-media-store.md) |
-| `api.v1.admin.hotels.gallery.media.category.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/gallery/media/{media}/category` | [api-v1-admin-hotels-gallery-media-category-update.md](api-v1-admin-hotels-gallery-media-category-update.md) |
 | `api.v1.admin.hotels.gallery.media.reorder` | `PUT` | `/api/v1/admin/hotels/{hotel}/gallery/media/order` | [api-v1-admin-hotels-gallery-media-reorder.md](api-v1-admin-hotels-gallery-media-reorder.md) |
 | `api.v1.admin.hotels.gallery.media.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/media/{media}` | [api-v1-admin-hotels-gallery-media-destroy.md](api-v1-admin-hotels-gallery-media-destroy.md) |
 | `api.v1.admin.hotels.policies.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/policies` | [api-v1-admin-hotels-policies-index.md](api-v1-admin-hotels-policies-index.md) |
@@ -58,14 +57,20 @@
 | `api.v1.admin.hotels.policies.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | [api-v1-admin-hotels-policies-destroy.md](api-v1-admin-hotels-policies-destroy.md) |
 | `api.v1.admin.hotels.reviews.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/reviews` | [api-v1-admin-hotels-reviews-index.md](api-v1-admin-hotels-reviews-index.md) |
 | `api.v1.admin.hotels.reviews.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | [api-v1-admin-hotels-reviews-update.md](api-v1-admin-hotels-reviews-update.md) |
+| `api.v1.admin.hotel-reviews.index` | `GET / HEAD` | `/api/v1/admin/hotel-reviews` | [api-v1-admin-hotel-reviews-index.md](api-v1-admin-hotel-reviews-index.md) |
+| `api.v1.admin.hotel-reviews.show` | `GET / HEAD` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-show.md](api-v1-admin-hotel-reviews-show.md) |
+| `api.v1.admin.hotel-reviews.update` | `PATCH` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-update.md](api-v1-admin-hotel-reviews-update.md) |
+| `api.v1.admin.hotel-reviews.destroy` | `DELETE` | `/api/v1/admin/hotel-reviews/{review}` | [api-v1-admin-hotel-reviews-destroy.md](api-v1-admin-hotel-reviews-destroy.md) |
+| `api.v1.rooms.show` | `GET / HEAD` | `/api/v1/rooms/{room}` | [api-v1-rooms-show.md](api-v1-rooms-show.md) |
+| `api.v1.admin.meal-plan-types.index` | `GET / HEAD` | `/api/v1/admin/meal-plan-types` | [api-v1-admin-meal-plan-types-index.md](api-v1-admin-meal-plan-types-index.md) |
+| `api.v1.admin.hotels.rooms.featured-image.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | [api-v1-admin-hotels-rooms-featured-image-store.md](api-v1-admin-hotels-rooms-featured-image-store.md) |
+| `api.v1.admin.hotels.rooms.featured-image.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | [api-v1-admin-hotels-rooms-featured-image-destroy.md](api-v1-admin-hotels-rooms-featured-image-destroy.md) |
 | `api.v1.admin.hotels.rooms.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms` | [api-v1-admin-hotels-rooms-index.md](api-v1-admin-hotels-rooms-index.md) |
 | `api.v1.admin.hotels.rooms.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms` | [api-v1-admin-hotels-rooms-store.md](api-v1-admin-hotels-rooms-store.md) |
 | `api.v1.admin.hotels.rooms.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-show.md](api-v1-admin-hotels-rooms-show.md) |
 | `api.v1.admin.hotels.rooms.update` | `PUT` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-update.md](api-v1-admin-hotels-rooms-update.md) |
 | `api.v1.admin.hotels.rooms.patch` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-patch.md](api-v1-admin-hotels-rooms-patch.md) |
 | `api.v1.admin.hotels.rooms.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | [api-v1-admin-hotels-rooms-destroy.md](api-v1-admin-hotels-rooms-destroy.md) |
-| `api.v1.admin.hotels.rooms.amenities.attach` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | [api-v1-admin-hotels-rooms-amenities-attach.md](api-v1-admin-hotels-rooms-amenities-attach.md) |
-| `api.v1.admin.hotels.rooms.amenities.detach` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | [api-v1-admin-hotels-rooms-amenities-detach.md](api-v1-admin-hotels-rooms-amenities-detach.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | [api-v1-admin-hotels-rooms-meal-plans-index.md](api-v1-admin-hotels-rooms-meal-plans-index.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.store` | `POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | [api-v1-admin-hotels-rooms-meal-plans-store.md](api-v1-admin-hotels-rooms-meal-plans-store.md) |
 | `api.v1.admin.hotels.rooms.meal-plans.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}` | [api-v1-admin-hotels-rooms-meal-plans-show.md](api-v1-admin-hotels-rooms-meal-plans-show.md) |
@@ -85,6 +90,7 @@
 | `api.v1.hotels.index` | `GET / HEAD` | `/api/v1/hotels` | [api-v1-hotels-index.md](api-v1-hotels-index.md) |
 | `api.v1.hotels.show` | `GET / HEAD` | `/api/v1/hotels/{hotel:slug}` | [api-v1-hotels-show.md](api-v1-hotels-show.md) |
 | `api.v1.hotels.reviews.index` | `GET / HEAD` | `/api/v1/hotels/{hotel:slug}/reviews` | [api-v1-hotels-reviews-index.md](api-v1-hotels-reviews-index.md) |
+| `api.v1.hotels.reviews.store` | `POST` | `/api/v1/hotels/{hotel:slug}/reviews` | [api-v1-hotels-reviews-store.md](api-v1-hotels-reviews-store.md) |
 | `api.v1.cities.show` | `GET / HEAD` | `/api/v1/cities/{city:slug}` | [api-v1-cities-show.md](api-v1-cities-show.md) |
 | `api.v1.provinces.index` | `GET / HEAD` | `/api/v1/provinces` | [api-v1-provinces-index.md](api-v1-provinces-index.md) |
 | `api.v1.provinces.cities.index` | `GET / HEAD` | `/api/v1/provinces/{province:slug}/cities` | [api-v1-provinces-cities-index.md](api-v1-provinces-cities-index.md) |
@@ -108,23 +114,143 @@
 | `api.v1.admin.hotels.intro-video.store` | `POST` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-store.md](api-v1-admin-hotels-intro-video-store.md) |
 | `api.v1.admin.hotels.intro-video.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-destroy.md](api-v1-admin-hotels-intro-video-destroy.md) |
 
-## مسیرهای مدیریتی جاذبه — Phase 07-D
 
-- [attraction-types / index](api-v1-admin-attraction-types-index.md)
-- [attraction-types / store](api-v1-admin-attraction-types-store.md)
-- [attraction-types / show](api-v1-admin-attraction-types-show.md)
-- [attraction-types / update](api-v1-admin-attraction-types-update.md)
-- [attraction-types / destroy](api-v1-admin-attraction-types-destroy.md)
-- [attractions / index](api-v1-admin-attractions-index.md)
-- [attractions / store](api-v1-admin-attractions-store.md)
-- [attractions / show](api-v1-admin-attractions-show.md)
-- [attractions / update](api-v1-admin-attractions-update.md)
-- [attractions / destroy](api-v1-admin-attractions-destroy.md)
+## Routeهای Phase 08 — قیمت‌گذاری و تقویم
 
-## ارتباط هتل و جاذبه — Phase 07-E
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.meal-plans.calendar` | `GET / HEAD` | `/api/v1/meal-plans/{mealPlan}/calendar` | [api-v1-meal-plans-calendar.md](api-v1-meal-plans-calendar.md) |
+| `api.v1.meal-plans.quote` | `GET / HEAD` | `/api/v1/meal-plans/{mealPlan}/quote` | [api-v1-meal-plans-quote.md](api-v1-meal-plans-quote.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-index.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-index.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.bulk-update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-update.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-update.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.bulk-destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-destroy.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-destroy.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-update.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-update.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-destroy.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-destroy.md) |
+| `api.v1.admin.hotels.child-age-ranges.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/child-age-ranges` | [api-v1-admin-hotels-child-age-ranges-index.md](api-v1-admin-hotels-child-age-ranges-index.md) |
+| `api.v1.admin.hotels.child-age-ranges.store` | `POST` | `/api/v1/admin/hotels/{hotel}/child-age-ranges` | [api-v1-admin-hotels-child-age-ranges-store.md](api-v1-admin-hotels-child-age-ranges-store.md) |
+| `api.v1.admin.hotels.child-age-ranges.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-show.md](api-v1-admin-hotels-child-age-ranges-show.md) |
+| `api.v1.admin.hotels.child-age-ranges.update` | `PUT / PATCH` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-update.md](api-v1-admin-hotels-child-age-ranges-update.md) |
+| `api.v1.admin.hotels.child-age-ranges.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-destroy.md](api-v1-admin-hotels-child-age-ranges-destroy.md) |
 
-- [hotels attractions / index](api-v1-admin-hotels-attractions-index.md)
-- [hotels attractions / store](api-v1-admin-hotels-attractions-store.md)
-- [hotels attractions / update](api-v1-admin-hotels-attractions-update.md)
-- [hotels attractions / patch](api-v1-admin-hotels-attractions-patch.md)
-- [hotels attractions / destroy](api-v1-admin-hotels-attractions-destroy.md)
+| `api.v1.faqs.site` | `GET / HEAD` | `/api/v1/faqs` | [api-v1-faqs-site.md](api-v1-faqs-site.md) |
+| `api.v1.provinces.show` | `GET / HEAD` | `/api/v1/provinces/{province}` | [api-v1-provinces-show.md](api-v1-provinces-show.md) |
+| `api.v1.admin.faq-bank.items.index` | `GET / HEAD` | `/api/v1/admin/faq-bank/{scope}/items` | [api-v1-admin-faq-bank-items-index.md](api-v1-admin-faq-bank-items-index.md) |
+| `api.v1.admin.faq-bank.items.store` | `POST` | `/api/v1/admin/faq-bank/{scope}/items` | [api-v1-admin-faq-bank-items-store.md](api-v1-admin-faq-bank-items-store.md) |
+| `api.v1.admin.faq-bank.items.show` | `GET / HEAD` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-show.md](api-v1-admin-faq-bank-items-show.md) |
+| `api.v1.admin.faq-bank.items.update` | `PATCH` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-update.md](api-v1-admin-faq-bank-items-update.md) |
+| `api.v1.admin.faq-bank.items.destroy` | `DELETE` | `/api/v1/admin/faq-bank/{scope}/items/{item}` | [api-v1-admin-faq-bank-items-destroy.md](api-v1-admin-faq-bank-items-destroy.md) |
+| `api.v1.admin.faqs.owner.show` | `GET / HEAD` | `/api/v1/admin/faqs/{scope}/{owner}` | [api-v1-admin-faqs-owner-show.md](api-v1-admin-faqs-owner-show.md) |
+| `api.v1.admin.faqs.owner.bank-items.replace` | `PUT` | `/api/v1/admin/faqs/{scope}/{owner}/bank-items` | [api-v1-admin-faqs-owner-bank-items-replace.md](api-v1-admin-faqs-owner-bank-items-replace.md) |
+| `api.v1.admin.faqs.owner.custom.store` | `POST` | `/api/v1/admin/faqs/{scope}/{owner}/custom` | [api-v1-admin-faqs-owner-custom-store.md](api-v1-admin-faqs-owner-custom-store.md) |
+| `api.v1.admin.faqs.owner.custom.update` | `PATCH` | `/api/v1/admin/faqs/{scope}/{owner}/custom/{faq}` | [api-v1-admin-faqs-owner-custom-update.md](api-v1-admin-faqs-owner-custom-update.md) |
+| `api.v1.admin.faqs.owner.custom.destroy` | `DELETE` | `/api/v1/admin/faqs/{scope}/{owner}/custom/{faq}` | [api-v1-admin-faqs-owner-custom-destroy.md](api-v1-admin-faqs-owner-custom-destroy.md) |
+| `api.v1.admin.faqs.site.show` | `GET / HEAD` | `/api/v1/admin/faqs/site` | [api-v1-admin-faqs-site-show.md](api-v1-admin-faqs-site-show.md) |
+| `api.v1.admin.faqs.site.bank-items.replace` | `PUT` | `/api/v1/admin/faqs/site/bank-items` | [api-v1-admin-faqs-site-bank-items-replace.md](api-v1-admin-faqs-site-bank-items-replace.md) |
+| `api.v1.admin.faqs.site.custom.store` | `POST` | `/api/v1/admin/faqs/site/custom` | [api-v1-admin-faqs-site-custom-store.md](api-v1-admin-faqs-site-custom-store.md) |
+| `api.v1.admin.faqs.site.custom.update` | `PATCH` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-update.md](api-v1-admin-faqs-site-custom-update.md) |
+| `api.v1.admin.faqs.site.custom.destroy` | `DELETE` | `/api/v1/admin/faqs/site/custom/{faq}` | [api-v1-admin-faqs-site-custom-destroy.md](api-v1-admin-faqs-site-custom-destroy.md) |
+
+
+## Routeهای Phase 11 — Landing Pages
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.landing-categories.index` | `GET / HEAD` | `/api/v1/landing-categories` | [api-v1-landing-categories-index.md](api-v1-landing-categories-index.md) |
+| `api.v1.landings.index` | `GET / HEAD` | `/api/v1/landings` | [api-v1-landings-index.md](api-v1-landings-index.md) |
+| `api.v1.landings.show` | `GET / HEAD` | `/api/v1/landings/{slug}` | [api-v1-landings-show.md](api-v1-landings-show.md) |
+| `api.v1.admin.landing-categories.index` | `GET / HEAD` | `/api/v1/admin/landing-categories` | [api-v1-admin-landing-categories-index.md](api-v1-admin-landing-categories-index.md) |
+| `api.v1.admin.landing-categories.store` | `POST` | `/api/v1/admin/landing-categories` | [api-v1-admin-landing-categories-store.md](api-v1-admin-landing-categories-store.md) |
+| `api.v1.admin.landing-categories.show` | `GET / HEAD` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-show.md](api-v1-admin-landing-categories-show.md) |
+| `api.v1.admin.landing-categories.update` | `PUT / PATCH` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-update.md](api-v1-admin-landing-categories-update.md) |
+| `api.v1.admin.landing-categories.destroy` | `DELETE` | `/api/v1/admin/landing-categories/{landing_category}` | [api-v1-admin-landing-categories-destroy.md](api-v1-admin-landing-categories-destroy.md) |
+| `api.v1.admin.landings.index` | `GET / HEAD` | `/api/v1/admin/landings` | [api-v1-admin-landings-index.md](api-v1-admin-landings-index.md) |
+| `api.v1.admin.landings.store` | `POST` | `/api/v1/admin/landings` | [api-v1-admin-landings-store.md](api-v1-admin-landings-store.md) |
+| `api.v1.admin.landings.show` | `GET / HEAD` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-show.md](api-v1-admin-landings-show.md) |
+| `api.v1.admin.landings.update` | `PUT / PATCH` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-update.md](api-v1-admin-landings-update.md) |
+| `api.v1.admin.landings.destroy` | `DELETE` | `/api/v1/admin/landings/{landing}` | [api-v1-admin-landings-destroy.md](api-v1-admin-landings-destroy.md) |
+| `api.v1.admin.landings.hotels.replace` | `PUT` | `/api/v1/admin/landings/{landing}/hotels` | [api-v1-admin-landings-hotels-replace.md](api-v1-admin-landings-hotels-replace.md) |
+| `api.v1.admin.landings.featured-image.store` | `POST` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-store.md](api-v1-admin-landings-featured-image-store.md) |
+| `api.v1.admin.landings.featured-image.destroy` | `DELETE` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-destroy.md](api-v1-admin-landings-featured-image-destroy.md) |
+
+## Article و Article Reviews — Phase 12
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.article-categories.index` | `GET / HEAD` | `/api/v1/article-categories` | [api-v1-api-v1-article-categories-index.md](api-v1-api-v1-article-categories-index.md) |
+| `api.v1.articles.index` | `GET / HEAD` | `/api/v1/articles` | [api-v1-api-v1-articles-index.md](api-v1-api-v1-articles-index.md) |
+| `api.v1.articles.show` | `GET / HEAD` | `/api/v1/articles/{article}` | [api-v1-api-v1-articles-show.md](api-v1-api-v1-articles-show.md) |
+| `api.v1.articles.reviews.index` | `GET / HEAD` | `/api/v1/articles/{article}/reviews` | [api-v1-api-v1-articles-reviews-index.md](api-v1-api-v1-articles-reviews-index.md) |
+| `api.v1.articles.reviews.store` | `POST` | `/api/v1/articles/{article}/reviews` | [api-v1-api-v1-articles-reviews-store.md](api-v1-api-v1-articles-reviews-store.md) |
+| `api.v1.admin.article-categories.index` | `GET / HEAD` | `/api/v1/admin/article-categories` | [api-v1-api-v1-admin-article-categories-index.md](api-v1-api-v1-admin-article-categories-index.md) |
+| `api.v1.admin.article-categories.store` | `POST` | `/api/v1/admin/article-categories` | [api-v1-api-v1-admin-article-categories-store.md](api-v1-api-v1-admin-article-categories-store.md) |
+| `api.v1.admin.article-categories.show` | `GET / HEAD` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-show.md](api-v1-api-v1-admin-article-categories-show.md) |
+| `api.v1.admin.article-categories.update` | `PUT / PATCH` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-update.md](api-v1-api-v1-admin-article-categories-update.md) |
+| `api.v1.admin.article-categories.destroy` | `DELETE` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-destroy.md](api-v1-api-v1-admin-article-categories-destroy.md) |
+| `api.v1.admin.articles.index` | `GET / HEAD` | `/api/v1/admin/articles` | [api-v1-api-v1-admin-articles-index.md](api-v1-api-v1-admin-articles-index.md) |
+| `api.v1.admin.articles.store` | `POST` | `/api/v1/admin/articles` | [api-v1-api-v1-admin-articles-store.md](api-v1-api-v1-admin-articles-store.md) |
+| `api.v1.admin.articles.show` | `GET / HEAD` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-show.md](api-v1-api-v1-admin-articles-show.md) |
+| `api.v1.admin.articles.update` | `PUT / PATCH` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-update.md](api-v1-api-v1-admin-articles-update.md) |
+| `api.v1.admin.articles.destroy` | `DELETE` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-destroy.md](api-v1-api-v1-admin-articles-destroy.md) |
+| `api.v1.admin.articles.hotels.replace` | `PUT` | `/api/v1/admin/articles/{article}/hotels` | [api-v1-api-v1-admin-articles-hotels-replace.md](api-v1-api-v1-admin-articles-hotels-replace.md) |
+| `api.v1.admin.articles.landings.replace` | `PUT` | `/api/v1/admin/articles/{article}/landings` | [api-v1-api-v1-admin-articles-landings-replace.md](api-v1-api-v1-admin-articles-landings-replace.md) |
+| `api.v1.admin.articles.featured-image.store` | `POST` | `/api/v1/admin/articles/{article}/featured-image` | [api-v1-api-v1-admin-articles-featured-image-store.md](api-v1-api-v1-admin-articles-featured-image-store.md) |
+| `api.v1.admin.articles.featured-image.destroy` | `DELETE` | `/api/v1/admin/articles/{article}/featured-image` | [api-v1-api-v1-admin-articles-featured-image-destroy.md](api-v1-api-v1-admin-articles-featured-image-destroy.md) |
+| `api.v1.admin.articles.content-media.store` | `POST` | `/api/v1/admin/articles/{article}/content-media` | [api-v1-api-v1-admin-articles-content-media-store.md](api-v1-api-v1-admin-articles-content-media-store.md) |
+| `api.v1.admin.articles.content-media.destroy` | `DELETE` | `/api/v1/admin/articles/{article}/content-media/{media}` | [api-v1-api-v1-admin-articles-content-media-destroy.md](api-v1-api-v1-admin-articles-content-media-destroy.md) |
+| `api.v1.admin.article-reviews.index` | `GET / HEAD` | `/api/v1/admin/article-reviews` | [api-v1-api-v1-admin-article-reviews-index.md](api-v1-api-v1-admin-article-reviews-index.md) |
+| `api.v1.admin.article-reviews.show` | `GET / HEAD` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-show.md](api-v1-api-v1-admin-article-reviews-show.md) |
+| `api.v1.admin.article-reviews.update` | `PATCH` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-update.md](api-v1-api-v1-admin-article-reviews-update.md) |
+| `api.v1.admin.article-reviews.destroy` | `DELETE` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-destroy.md](api-v1-api-v1-admin-article-reviews-destroy.md) |
+| `api.v1.admin.articles.reviews.index` | `GET / HEAD` | `/api/v1/admin/articles/{article}/reviews` | [api-v1-api-v1-admin-articles-reviews-index.md](api-v1-api-v1-admin-articles-reviews-index.md) |
+| `api.v1.admin.articles.reviews.update` | `PATCH` | `/api/v1/admin/articles/{article}/reviews/{review}` | [api-v1-api-v1-admin-articles-reviews-update.md](api-v1-api-v1-admin-articles-reviews-update.md) |
+
+
+## جاذبه‌های گردشگری — Phase 13
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.attraction-categories.index` | `GET / HEAD` | `/api/v1/attraction-categories` | [api-v1-attraction-categories-index.md](api-v1-attraction-categories-index.md) |
+| `api.v1.attractions.index` | `GET / HEAD` | `/api/v1/attractions` | [api-v1-attractions-index.md](api-v1-attractions-index.md) |
+| `api.v1.attractions.show` | `GET / HEAD` | `/api/v1/attractions/{attraction:slug}` | [api-v1-attractions-show.md](api-v1-attractions-show.md) |
+| `api.v1.admin.attraction-categories.index` | `GET / HEAD` | `/api/v1/admin/attraction-categories` | [api-v1-admin-attraction-categories-index.md](api-v1-admin-attraction-categories-index.md) |
+| `api.v1.admin.attraction-categories.store` | `POST` | `/api/v1/admin/attraction-categories` | [api-v1-admin-attraction-categories-store.md](api-v1-admin-attraction-categories-store.md) |
+| `api.v1.admin.attraction-categories.show` | `GET / HEAD` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-show.md](api-v1-admin-attraction-categories-show.md) |
+| `api.v1.admin.attraction-categories.update` | `PUT / PATCH` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-update.md](api-v1-admin-attraction-categories-update.md) |
+| `api.v1.admin.attraction-categories.destroy` | `DELETE` | `/api/v1/admin/attraction-categories/{attraction_category}` | [api-v1-admin-attraction-categories-destroy.md](api-v1-admin-attraction-categories-destroy.md) |
+| `api.v1.admin.attractions.index` | `GET / HEAD` | `/api/v1/admin/attractions` | [api-v1-admin-attractions-index.md](api-v1-admin-attractions-index.md) |
+| `api.v1.admin.attractions.store` | `POST` | `/api/v1/admin/attractions` | [api-v1-admin-attractions-store.md](api-v1-admin-attractions-store.md) |
+| `api.v1.admin.attractions.show` | `GET / HEAD` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-show.md](api-v1-admin-attractions-show.md) |
+| `api.v1.admin.attractions.update` | `PUT / PATCH` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-update.md](api-v1-admin-attractions-update.md) |
+| `api.v1.admin.attractions.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}` | [api-v1-admin-attractions-destroy.md](api-v1-admin-attractions-destroy.md) |
+| `api.v1.admin.attractions.featured-image.store` | `POST` | `/api/v1/admin/attractions/{attraction}/featured-image` | [api-v1-admin-attractions-featured-image-store.md](api-v1-admin-attractions-featured-image-store.md) |
+| `api.v1.admin.attractions.featured-image.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}/featured-image` | [api-v1-admin-attractions-featured-image-destroy.md](api-v1-admin-attractions-featured-image-destroy.md) |
+| `api.v1.admin.attractions.gallery.store` | `POST` | `/api/v1/admin/attractions/{attraction}/gallery` | [api-v1-admin-attractions-gallery-store.md](api-v1-admin-attractions-gallery-store.md) |
+| `api.v1.admin.attractions.gallery.reorder` | `PUT` | `/api/v1/admin/attractions/{attraction}/gallery/order` | [api-v1-admin-attractions-gallery-reorder.md](api-v1-admin-attractions-gallery-reorder.md) |
+| `api.v1.admin.attractions.gallery.destroy` | `DELETE` | `/api/v1/admin/attractions/{attraction}/gallery/{media}` | [api-v1-admin-attractions-gallery-destroy.md](api-v1-admin-attractions-gallery-destroy.md) |
+| `api.v1.admin.hotels.attractions.replace` | `PUT` | `/api/v1/admin/hotels/{hotel}/attractions` | [api-v1-admin-hotels-attractions-replace.md](api-v1-admin-hotels-attractions-replace.md) |
+
+## Phase 15 — بنر و استوری
+
+- [api-v1-admin-banners-destroy.md](api-v1-admin-banners-destroy.md)
+- [api-v1-admin-banners-image-destroy.md](api-v1-admin-banners-image-destroy.md)
+- [api-v1-admin-banners-image-store.md](api-v1-admin-banners-image-store.md)
+- [api-v1-admin-banners-index.md](api-v1-admin-banners-index.md)
+- [api-v1-admin-banners-show.md](api-v1-admin-banners-show.md)
+- [api-v1-admin-banners-store.md](api-v1-admin-banners-store.md)
+- [api-v1-admin-banners-update.md](api-v1-admin-banners-update.md)
+- [api-v1-admin-story-groups-cover-destroy.md](api-v1-admin-story-groups-cover-destroy.md)
+- [api-v1-admin-story-groups-cover-store.md](api-v1-admin-story-groups-cover-store.md)
+- [api-v1-admin-story-groups-destroy.md](api-v1-admin-story-groups-destroy.md)
+- [api-v1-admin-story-groups-index.md](api-v1-admin-story-groups-index.md)
+- [api-v1-admin-story-groups-items-destroy.md](api-v1-admin-story-groups-items-destroy.md)
+- [api-v1-admin-story-groups-items-index.md](api-v1-admin-story-groups-items-index.md)
+- [api-v1-admin-story-groups-items-media-destroy.md](api-v1-admin-story-groups-items-media-destroy.md)
+- [api-v1-admin-story-groups-items-media-store.md](api-v1-admin-story-groups-items-media-store.md)
+- [api-v1-admin-story-groups-items-show.md](api-v1-admin-story-groups-items-show.md)
+- [api-v1-admin-story-groups-items-store.md](api-v1-admin-story-groups-items-store.md)
+- [api-v1-admin-story-groups-items-update.md](api-v1-admin-story-groups-items-update.md)
+- [api-v1-admin-story-groups-show.md](api-v1-admin-story-groups-show.md)
+- [api-v1-admin-story-groups-store.md](api-v1-admin-story-groups-store.md)
+- [api-v1-admin-story-groups-update.md](api-v1-admin-story-groups-update.md)
+- [api-v1-banners-index.md](api-v1-banners-index.md)
+- [api-v1-stories-index.md](api-v1-stories-index.md)

@@ -85,13 +85,16 @@
 | `AdminStreetResource` | `id`, `name`, `city` (`CityResource` در صورت بارگذاری) |
 | `AmenityCategoryResource` | `id`, `name`, `slug`, `sort_order` |
 | `AmenityResource` | `id`, `name`, `slug`, `category` (`AmenityCategoryResource` در صورت بارگذاری) |
-| `HotelListResource` عمومی | کارت فهرست: `id`, `name`, `slug`, `city`, `province`, `hotel_type`, `star_rating`, `address`, `short_description`, `featured_image`, `is_hunt`, `average_rating`, `reviews_count`; description کامل و وضعیت مدیریتی ندارد |
+| `HotelListResource` عمومی | کارت فهرست: `id`, `name`, `slug`, `city`, `province`, `hotel_type`, `star_rating`, `address`, `short_description`, `featured_image`, `is_hunt`, `average_rating`, `reviews_count`, `display_price`, `price_basis`, `total_price`, `room_meal_plan_id`; description کامل و وضعیت مدیریتی ندارد |
 | `HotelResource` عمومی | `id`, `name`, `full_name`, `slug`, `description`, `short_description`, `star_rating`, `address`, ساختمان/ظرفیت کل، `check_in_time`, `check_out_time`, `is_hunt`, `average_rating`, `city`, `province`, `hotel_type`, mediaهای شاخص/ویدیو و روابط بارگذاری‌شدهٔ `street`, `amenities`, `rooms`, `gallery`, `policies`; وضعیت‌های مدیریتی برگردانده نمی‌شوند |
 | `AdminHotelResource` | Resource مدیریتی هتل شامل فیلدهای هویت، نوع، نشانی، ساختمان، زمان، sort_order، `is_hunt`, `is_active`, `is_published`, میانگین امتیاز، روابط شهر/استان/نوع/خیابان و mediaهای شاخص |
 | `MediaResource` | `id`, `name`, `mime_type`, `size`, `url`; مسیر ذخیره‌سازی داخلی برگردانده نمی‌شود |
-| `RoomResource` | `id`, `name`, `description`, `base_capacity`, `extra_capacity`, `amenities`, `meal_plans` (در صورت بارگذاری) |
-| `RoomMealPlanResource` عمومی | `name`, `description` |
-| `AdminRoomMealPlanResource` | `id`, `name`, `description` |
+| `RoomResource` | `id`, `name`, `description`, `base_capacity`, `extra_capacity`, `bed_count`, `is_active`, `sort_order`, `featured_image`, `meal_plans` (در صورت بارگذاری)؛ امکانات اختصاصی اتاق در API حذف شده‌اند. |
+| `RoomMealPlanResource` عمومی | `id`, `meal_plan_type`, `meal_plan_label`, `base_price`, `is_active`, `sort_order` |
+| `AdminRoomMealPlanResource` | فیلدهای عمومی پلن به‌علاوهٔ فیلدهای مدیریتی همان Resource؛ قیمت پایه فقط نمایشی است. |
+| `RoomDailyPriceResource` | `id`, `date`, `original_price`, `final_price`, `discount_percent`, `extra_person_price`, `child_prices` |
+| `HotelChildAgeRangeResource` | `id`, `hotel_id`, `min_age`, `max_age` |
+| `PriceQuote` | `room_id`, `room_meal_plan_id`, بازه اقامت، `nights`, `currency`, `total_price`, `average_nightly_price`, `is_complete`, `daily_prices` |
 | `HotelPolicyResource` عمومی | `title`, `body`, `sort_order` |
 | `AdminHotelPolicyResource` | `id`, `title`, `body`, `sort_order` |
 | `HotelReviewResource` عمومی | `author_name`, `rating`, `body`, `manager_reply`, `created_at` |
@@ -171,7 +174,7 @@
 - شناسه، ظرفیت، امتیاز، `sort_order`، شمارنده و `per_page` عدد JSON هستند؛ `is_hunt`, `is_active`, `is_published`, `is_approved`, و `active` مقدار boolean واقعی `true/false` دارند.
 - `average_rating` عدد گرد شده تا دو رقم یا `null` است. JSON client باید آن را number بخواند، نه رشتهٔ قالب‌بندی‌شده.
 - نظر عمومی `created_at` را به‌صورت تاریخ `YYYY-MM-DD` تولید می‌کند. Resource مدیریت تاریخ‌های مدل را به serialization پیش‌فرض Laravel/Carbon واگذار می‌کند. قرارداد timezone یا تاریخ دامنه‌ای دیگری در پروژه تصویب نشده است؛ فرانت‌اند نباید از این سند timezone تازه‌ای استنباط کند.
-- تاریخ تقویمی قیمت/رزرو هنوز در API پیاده‌سازی نشده است.
+- تاریخ‌های قیمت‌گذاری روزانه در API میلادی (`YYYY-MM-DD`) هستند؛ تقویم شمسی در مسئولیت مصرف‌کنندهٔ API است. این API قیمت‌گذاری می‌کند و قابلیت رزرو/پرداخت ایجاد نمی‌کند.
 
 ## نمونهٔ درخواست و پاسخ معتبر
 

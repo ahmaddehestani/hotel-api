@@ -24,7 +24,8 @@ class AuthController extends ApiBaseController
             return $this->errorResponse('Invalid email or password.', 401);
         }
 
-        $token = $user->createToken($credentials['device_name'] ?? 'admin-dashboard')->plainTextToken;
+        $expiresAt = now()->addMinutes((int) config('sanctum.expiration', 43200));
+        $token = $user->createToken($credentials['device_name'] ?? 'admin-dashboard', ['*'], $expiresAt)->plainTextToken;
 
         return $this->successResponse([
             'token' => $token,

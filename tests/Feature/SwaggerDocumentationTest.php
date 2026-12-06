@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertNotEmpty($apiRoutes);
+        $this->assertCount(226, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -101,29 +101,6 @@ class SwaggerDocumentationTest extends TestCase
         $this->assertSame($expectedOperations, $actualOperations, 'OpenAPI operations must match the complete named v1 Route Collection in both directions.');
     }
 
-    public function test_attraction_management_contract_is_documented(): void
-    {
-        $spec = $this->generatedSpecification();
-        foreach (['AttractionTypeCreateRequest', 'AttractionTypeUpdateRequest', 'AttractionCreateRequest', 'AttractionUpdateRequest', 'AdminAttractionTypeResource', 'AdminAttractionResource', 'ApiPaginatedAdminAttractionResource'] as $schema) {
-            $this->assertArrayHasKey($schema, $spec['components']['schemas']);
-        }
-        $this->assertArrayHasKey('409', $spec['paths']['/api/v1/admin/attraction-types/{attraction_type}']['delete']['responses']);
-        $this->assertSame(['name', 'city_id', 'attraction_type_id'], $spec['components']['schemas']['AttractionCreateRequest']['required']);
-    }
-
-    public function test_hotel_attraction_operations_are_documented(): void
-    {
-        $spec = $this->generatedSpecification();
-        $path = '/api/v1/admin/hotels/{hotel}/attractions/{attraction}';
-        foreach (['post', 'put', 'patch', 'delete'] as $method) {
-            $this->assertArrayHasKey($method, $spec['paths'][$path]);
-            $this->assertSame('sanctumBearer', array_key_first($spec['paths'][$path][$method]['security'][0]));
-        }
-        $this->assertArrayHasKey('409', $spec['paths'][$path]['post']['responses']);
-        $this->assertArrayHasKey('HotelAttractionResource', $spec['components']['schemas']);
-        $this->assertArrayHasKey('HotelAttractionWriteRequest', $spec['components']['schemas']);
-    }
-
     public function test_request_and_resource_schema_components_exist_and_are_used(): void
     {
         $spec = $this->generatedSpecification();
@@ -136,13 +113,30 @@ class SwaggerDocumentationTest extends TestCase
             'AmenityCategoryWriteRequest', 'AmenityCategoryUpdateRequest', 'AmenityWriteRequest', 'AmenityUpdateRequest',
             'GalleryCategoryWriteRequest', 'GalleryCategoryUpdateRequest', 'HotelWriteRequest', 'HotelUpdateRequest',
             'RoomWriteRequest', 'RoomUpdateRequest', 'MealPlanWriteRequest', 'MealPlanUpdateRequest',
-            'HotelPolicyWriteRequest', 'HotelPolicyUpdateRequest', 'HotelReviewUpdateRequest', 'GalleryReorderRequest',
+            'HotelPolicyWriteRequest', 'HotelPolicyUpdateRequest', 'HotelReviewStoreRequest', 'HotelReviewUpdateRequest', 'GalleryReorderRequest',
             'AmenityCategoryResource', 'AmenityResource', 'CityResource', 'CityDetailResource', 'AdminCityResource', 'ProvinceResource',
             'AdminProvinceResource', 'HotelTypeResource', 'AdminHotelTypeResource', 'StreetResource', 'AdminStreetResource',
             'MediaResource', 'GalleryCategoryResource', 'AdminGalleryCategoryResource', 'GalleryMediaResource',
             'HotelPolicyResource', 'AdminHotelPolicyResource', 'RoomMealPlanResource', 'AdminRoomMealPlanResource',
             'RoomResource', 'HotelListResource', 'HotelResource', 'AdminHotelResource', 'HotelReviewResource',
-            'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource',
+            'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource', 'ApiSuccessHotelReviewResource',
+            'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'RoomDailyChildPriceResource', 'PriceCalendarDay', 'PriceCalendarData', 'PriceQuoteData',
+            'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
+            'FaqScope', 'FaqBankItemResource', 'CustomFaqResource', 'PublicFaqResource', 'FaqContentRequest', 'FaqContentPatchRequest', 'FaqBankItemWriteRequest', 'FaqAssignmentReplaceRequest', 'ApiSuccessFaqBankItem', 'ApiSuccessFaqOwner', 'ApiArrayPublicFaqResource', 'ApiSuccessCustomFaqResource', 'ProvinceDetailResource', 'ApiSuccessProvinceDetailResource', 'ApiPaginatedFaqBankItemResource',
+            'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
+            'LandingCategoryResource', 'LandingHotelResource', 'AdminLandingHotelResource', 'LandingResource', 'AdminLandingResource',
+            'LandingCategoryWriteRequest', 'LandingCategoryUpdateRequest', 'LandingWriteRequest', 'LandingUpdateRequest', 'LandingHotelsReplaceRequest',
+            'ApiArrayLandingCategoryResource', 'ApiPaginatedLandingCategoryResource', 'ApiSuccessLandingCategoryResource',
+            'ApiPaginatedLandingResource', 'ApiPaginatedAdminLandingResource', 'ApiSuccessLandingResource', 'ApiSuccessAdminLandingResource',
+            'ArticleCategoryResource', 'ArticleAuthorResource', 'ArticleLandingResource', 'ArticleListResource', 'ArticleResource', 'AdminArticleResource',
+            'ArticleReviewResource', 'AdminArticleReviewResource', 'ArticleCategoryWriteRequest', 'ArticleCategoryUpdateRequest',
+            'ArticleWriteRequest', 'ArticleUpdateRequest', 'ArticleReviewStoreRequest', 'ArticleReviewUpdateRequest',
+            'ArticleHotelReplaceRequest', 'ArticleLandingReplaceRequest', 'ApiArrayArticleCategoryResource',
+            'ApiPaginatedArticleCategoryResource', 'ApiSuccessArticleCategoryResource', 'ApiPaginatedArticleListResource',
+            'ApiPaginatedAdminArticleResource', 'ApiSuccessArticleResource', 'ApiSuccessAdminArticleResource',
+            'ApiPaginatedArticleReviewResource', 'ApiPaginatedAdminArticleReviewResource', 'ApiSuccessArticleReviewResource',
+            'AttractionCategoryResource', 'AdminAttractionCategoryResource', 'AttractionHotelResource', 'HotelAttractionResource', 'AttractionListResource', 'AttractionResource', 'AdminAttractionResource', 'AttractionWriteRequest', 'AttractionUpdateRequest', 'AttractionCategoryWriteRequest', 'AttractionCategoryUpdateRequest', 'AttractionHotelReplaceRequest', 'ApiSuccessAttractionResource', 'ApiSuccessAdminAttractionResource', 'ApiPaginatedAttractionResource', 'ApiPaginatedAdminAttractionResource', 'ApiArrayAttractionCategoryResource', 'ApiSuccessAdminAttractionCategoryResource', 'ApiPaginatedAdminAttractionCategoryResource',
+            'ApiSuccessEmptyResource', 'ApiSuccessMediaResource', 'ApiSuccessArrayMediaResource', 'ApiSuccessArrayAttractionHotelResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
         }
@@ -159,6 +153,8 @@ class SwaggerDocumentationTest extends TestCase
                     'api_v1_admin_hotel_types_destroy_delete',
                     'api_v1_admin_streets_destroy_delete',
                     'api_v1_admin_amenity_categories_destroy_delete',
+                    'api_v1_admin_article_categories_destroy_delete',
+                    'api_v1_admin_attraction_categories_destroy_delete',
                 ], true)) {
                     $this->assertArrayHasKey('409', $operation['responses']);
                 }
@@ -167,8 +163,8 @@ class SwaggerDocumentationTest extends TestCase
                     $operation['parameters'] ?? [],
                     fn (array $parameter): bool => $parameter['in'] === 'query'
                         && in_array($parameter['name'], [
-                            'q', 'per_page', 'is_approved', 'is_hunt', 'is_active', 'is_published',
-                            'city_id', 'hotel_type_id', 'meal_plan', 'category_id',
+                            'q', 'per_page', 'status', 'rating', 'mobile', 'date_from', 'date_to', 'is_hunt', 'is_active', 'is_published',
+                            'city_id', 'hotel_type_id', 'meal_plan', 'category_id', 'star_rating', 'min_price', 'max_price', 'check_in', 'check_out', 'sort_by', 'from', 'to',
                             'is_featured_homepage', 'is_featured_blog',
                         ], true)
                 );
@@ -225,7 +221,28 @@ class SwaggerDocumentationTest extends TestCase
             array_filter($spec['paths']['/api/v1/admin/hotels/{hotel}/reviews']['get']['parameters'], fn (array $parameter): bool => $parameter['in'] === 'query'),
             'name'
         );
-        $this->assertContains('is_approved', $reviewQueryNames);
+        $this->assertContains('status', $reviewQueryNames);
+        $this->assertArrayNotHasKey('required', $schemas['FaqContentPatchRequest']);
+        $this->assertSame(['question', 'answer'], $schemas['FaqContentRequest']['required']);
+        $this->assertSame(
+            '#/components/schemas/ApiSuccessProvinceDetailResource',
+            $spec['paths']['/api/v1/provinces/{province}']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiArrayPublicFaqResource',
+            $spec['paths']['/api/v1/faqs']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiPaginatedLandingResource',
+            $spec['paths']['/api/v1/landings']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame(
+            '#/components/schemas/ApiSuccessLandingResource',
+            $spec['paths']['/api/v1/landings/{landing}']['get']['responses']['200']['content']['application/json']['schema']['$ref']
+        );
+        $this->assertSame('#/components/schemas/ApiPaginatedAttractionResource', $spec['paths']['/api/v1/attractions']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
+        $this->assertSame('#/components/schemas/ApiSuccessAttractionResource', $spec['paths']['/api/v1/attractions/{attraction}']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
+        $this->assertArrayHasKey('nearby_attractions', $schemas['HotelResource']['allOf'][1]['properties']);
     }
 
     public function test_success_responses_use_route_specific_resource_envelopes(): void

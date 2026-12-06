@@ -10,13 +10,15 @@ class ValidMediaUpload implements ValidationRule
 {
     private const IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 
-    private const VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+    // Preserve the effective pre-Phase 15 Media Library limit for legacy videos.
+    private const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
 
     /** @var array<string, array{type: string, mime: string, extensions: array<int, string>}> */
     private const MIME_TYPES = [
         'image/jpeg' => ['type' => 'image', 'mime' => 'image/jpeg', 'extensions' => ['jpg', 'jpeg']],
         'image/png' => ['type' => 'image', 'mime' => 'image/png', 'extensions' => ['png']],
         'image/webp' => ['type' => 'image', 'mime' => 'image/webp', 'extensions' => ['webp']],
+        'image/gif' => ['type' => 'image', 'mime' => 'image/gif', 'extensions' => ['gif']],
         'video/mp4' => ['type' => 'video', 'mime' => 'video/mp4', 'extensions' => ['mp4']],
         'application/mp4' => ['type' => 'video', 'mime' => 'video/mp4', 'extensions' => ['mp4']],
         'video/webm' => ['type' => 'video', 'mime' => 'video/webm', 'extensions' => ['webm']],
@@ -25,13 +27,13 @@ class ValidMediaUpload implements ValidationRule
         'audio/ogg' => ['type' => 'video', 'mime' => 'video/ogg', 'extensions' => ['ogg']],
     ];
 
-    public function __construct(private readonly ?string $expectedType = null)
+    public function __construct(private readonly ?string $expectedType = null, private readonly bool $allowGif = false)
     {
     }
 
     public function validate(string $attribute, mixed $value, \Closure $fail): void
     {
-        $details = $value instanceof UploadedFile && $value->isValid() ? self::inspect($value) : null;
+        $details = $value instanceof UploadedFile && $value->isValid() ? self::inspect($value, $this->allowGif) : null;
 
         if ($details === null || ($this->expectedType !== null && $details['type'] !== $this->expectedType)) {
             $fail('فایل باید رسانهٔ معتبر و مجاز با پسوند سازگار باشد و از سقف حجم همان نوع بیشتر نباشد.');
@@ -44,7 +46,7 @@ class ValidMediaUpload implements ValidationRule
      *
      * @return array{type: string, mime: string, extension: string}|null
      */
-    public static function inspect(UploadedFile $file): ?array
+    public static function inspect(UploadedFile $file, bool $allowGif = false): ?array
     {
         $path = $file->getRealPath();
         $size = $file->getSize();
@@ -57,7 +59,7 @@ class ValidMediaUpload implements ValidationRule
         $mime = $finfo->file($path);
         $definition = is_string($mime) ? (self::MIME_TYPES[$mime] ?? null) : null;
 
-        if ($definition === null) {
+        if ($definition === null || ($mime === 'image/gif' && ! $allowGif)) {
             return null;
         }
 

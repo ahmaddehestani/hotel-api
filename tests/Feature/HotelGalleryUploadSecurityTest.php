@@ -8,6 +8,7 @@ use App\Models\HotelType;
 use App\Models\GalleryCategory;
 use App\Models\GalleryMedia;
 use App\Models\Hotel;
+use App\Models\Room;
 use App\Models\User;
 use App\Rules\ValidMediaUpload;
 use Illuminate\Database\Schema\Blueprint;
@@ -61,6 +62,26 @@ class HotelGalleryUploadSecurityTest extends TestCase
         File::deleteDirectory($this->storageRoot);
 
         parent::tearDown();
+    }
+
+    public function test_room_featured_image_can_be_uploaded_replaced_and_deleted_only_in_its_hotel_scope(): void
+    {
+        $hotel = $this->hotel();
+        $room = Room::query()->create(['hotel_id' => $hotel->getKey(), 'name' => 'Room Image', 'base_capacity' => 2]);
+        $room->mealPlans()->create(['name' => 'room_only', 'meal_plan_type' => 'room_only']);
+        $path = '/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/featured-image';
+
+        $this->admin();
+        $this->withHeader('Accept', 'application/json')->post($path, ['file' => $this->imageUpload('png', 'room.png')])
+            ->assertCreated()->assertJsonPath('data.mime_type', 'image/png');
+        $firstId = $room->fresh()->getMedia('featured_image')->sole()->getKey();
+        $this->withHeader('Accept', 'application/json')->post($path, ['file' => $this->imageUpload('png', 'replacement.png')])->assertCreated();
+        $this->assertDatabaseMissing('media', ['id' => $firstId]);
+
+        $otherHotel = Hotel::query()->create(['city_id' => $hotel->city_id, 'hotel_type_id' => $hotel->hotel_type_id, 'name' => 'Other Hotel', 'slug' => 'other-hotel']);
+        $this->withHeader('Accept', 'application/json')->delete('/api/v1/admin/hotels/'.$otherHotel->getKey().'/rooms/'.$room->getKey().'/featured-image')->assertNotFound();
+        $this->withHeader('Accept', 'application/json')->delete($path)->assertOk();
+        $this->assertSame(0, $room->fresh()->getMedia('featured_image')->count());
     }
 
     public function test_a_valid_small_png_is_accepted_and_stored_with_a_generated_filename(): void

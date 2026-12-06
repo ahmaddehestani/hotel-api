@@ -9,13 +9,19 @@ class AdminAttractionResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return [
-            'id' => $this->id, 'name' => $this->name, 'city_id' => $this->city_id,
-            'attraction_type_id' => $this->attraction_type_id, 'address' => $this->address,
-            'description' => $this->description, 'is_active' => $this->is_active,
-            'sort_order' => $this->sort_order, 'created_at' => $this->created_at, 'updated_at' => $this->updated_at,
+        $data = [
+            'id' => $this->id, 'attraction_category_id' => $this->attraction_category_id, 'city_id' => $this->city_id,
+            'name' => $this->name, 'slug' => $this->slug, 'excerpt' => $this->excerpt, 'content' => $this->content,
+            'address' => $this->address, 'is_active' => (bool) $this->is_active, 'published_at' => $this->published_at?->toIso8601String(),
+            'category' => AttractionCategoryResource::make($this->whenLoaded('category')),
             'city' => CityResource::make($this->whenLoaded('city')),
-            'type' => AdminAttractionTypeResource::make($this->whenLoaded('type')),
+            'province' => ProvinceResource::make($this->whenLoaded('city', fn () => $this->city->province)),
+            'featured_image' => MediaResource::make($this->whenLoaded('featuredImageMedia')),
+            'gallery' => MediaResource::collection($this->whenLoaded('galleryMedia')),
+            'hotels' => AttractionHotelResource::collection($this->whenLoaded('hotels')),
+            'created_at' => $this->created_at?->toIso8601String(), 'updated_at' => $this->updated_at?->toIso8601String(),
         ];
+        if ($this->relationLoaded('slugHistory')) $data['previous_slugs'] = $this->slugHistory->pluck('slug')->values();
+        return $data;
     }
 }

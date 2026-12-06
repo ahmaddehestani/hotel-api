@@ -1,14 +1,24 @@
-# مدیریت جاذبه: store
+# api.v1.admin.attractions.store
 
-- روش: `POST`
-- مسیر: `/api/v1/admin/attractions`
-- دسترسی: Bearer Token معتبر Sanctum و نقش admin.
-- فیلترهای فهرست: q, city_id, attraction_type_id, is_active, page, per_page. صفحه‌بندی پیش‌فرض ۲۰ و سقف ۱۰۰ است.
-- فیلدهای ورودی: name, city_id, attraction_type_id, address, description, is_active, sort_order. در ایجاد، نام و کلیدهای وابستگی الزامی‌اند؛ برای نوع، slug نیز الزامی و یکتا است. در ویرایش فقط فیلدهای ارسالی تغییر می‌کنند. address و description جاذبه nullable هستند.
-- ترتیب و وضعیت با sort_order و is_active مدیریت می‌شوند. city_id و attraction_type_id باید به رکورد موجود اشاره کنند.
-- پاسخ موفق شامل data و message است؛ فهرست علاوه بر آن links و meta دارد. کد ایجاد ۲۰۱ و سایر موفقیت‌ها ۲۰۰ است.
-- خطاها: ۴۰۱ بدون احراز هویت، ۴۰۳ بدون نقش، ۴۰۴ رکورد ناموجود، ۴۲۲ ورودی نامعتبر. حذف نوع در حال استفاده ۴۰۹ برمی‌گرداند.
+- **روش:** `POST`
+- **URI:** `/api/v1/admin/attractions`
+- **Route name:** `api.v1.admin.attractions.store`
+- **Handler:** `App\Http\Controllers\Api\V1\Admin\AttractionController@store`
+- **احراز هویت:** Sanctum + role:admin
+- **اعتبارسنجی:** Form Request مرتبط در `app/Http/Requests/`؛ routeهای خواندنی عمومی فقط queryهای ذکرشده را می‌پذیرند.
 
-نمونه درخواست ایجاد: `{"name":"Museum","city_id":1,"attraction_type_id":1}`.
+## رفتار
 
-جزئیات قرارداد مشترک در [API.md](../API.md) و Resource/Request متناظر در سورس آمده است. آزمون‌های این مرحله نوشته شده‌اند ولی اجرا نشده‌اند.
+ایجاد پیش‌نویس یا انتشار زمان‌بندی‌شده؛ city_id استان را تعیین می‌کند و province_id ممنوع است.
+
+## پاسخ
+
+از envelope مشترک API استفاده می‌شود: پاسخ موفق `{data, message}` و پاسخ صفحه‌بندی `{data, links, meta, message}`. Resourceها مطابق جزئیات `docs/API.md` هستند. خطای اعتبارسنجی `422` با `errors`، احراز هویت/نقش `401/403`، منبع ناموجود `404` و تعارض حذف دستهٔ درحال‌استفاده `409` است.
+
+## کنترل امنیت
+
+ورودی با Form Request اعتبارسنجی می‌شود. رسانه و رابطه‌ها با scope جاذبه/هتل مالکیت‌سنجی می‌شوند؛ هیچ فاصله‌ای به‌طور خودکار محاسبه نمی‌شود.
+
+## وضعیت آزمون
+
+تست‌های Feature مرتبط در `tests/Feature/AttractionApiTest.php` و `tests/Feature/SwaggerDocumentationTest.php` تعریف شده‌اند. اجرای PHPUnit و تولید زندهٔ Swagger در این محیط انجام نشده است (`NOT_RUN`).

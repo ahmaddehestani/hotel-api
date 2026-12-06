@@ -8,6 +8,7 @@ use App\Http\Requests\PublicIndexRequest;
 use App\Http\Resources\AdminCityResource;
 use App\Models\City;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class CityController extends ApiBaseController
 {
@@ -26,7 +27,7 @@ class CityController extends ApiBaseController
 
     public function store(CityRequest $request): JsonResponse
     {
-        $city = City::query()->create($request->validated());
+        $city = app(\App\Services\SlugReservationService::class)->create('city', City::class, $request->validated());
         $city->load('province.featuredImageMedia', 'featuredImageMedia');
 
         return $this->successResponse(AdminCityResource::make($city), 'City created successfully.', 201);
@@ -43,7 +44,7 @@ class CityController extends ApiBaseController
         if (isset($data['province_id']) && (int) $data['province_id'] !== (int) $city->province_id && $city->hotels()->exists()) {
             return $this->errorResponse('A city with hotels cannot be moved to another province.', 409);
         }
-        $city->update($data);
+        app(\App\Services\GeoHotelSlugService::class)->update($city, $data, 'city');
 
         return $this->successResponse(AdminCityResource::make($city->refresh()->load('province.featuredImageMedia', 'featuredImageMedia')), 'City updated successfully.');
     }
@@ -54,7 +55,7 @@ class CityController extends ApiBaseController
             return $this->errorResponse('City is in use and cannot be deleted.', 409);
         }
 
-        $city->delete();
+        DB::transaction(fn () => $city->delete());
 
         return $this->successResponse([], 'City deleted successfully.');
     }

@@ -1,24 +1,8 @@
 # راهنمای API پروژه
 
-`DELETE /api/v1/admin/gallery/media/{media}` برای حذف صریح رسانهٔ مستقل و بدون ارتباط گالری اضافه شده است؛ رسانهٔ در حال استفاده پاسخ ۴۰۹ می‌دهد. حذف ارتباط گالری هتل فایل را حذف نمی‌کند. این بخش همچنان ناقص و در runtime تأییدنشده است.
-
-**وضعیت رسانهٔ مشترک:** پیاده‌سازی مالک مستقل در حال تکمیل است؛ مسیرهای گالری فعلی هنوز از مالک هتل استفاده می‌کنند و حذف موجود فایل را حذف می‌کند. API رسانهٔ مشترک هنوز آماده نیست و migration مالک مستقل نباید تا تکمیل یکپارچه‌سازی اجرا شود.
-
-## ارتباط هتل و جاذبه — Phase 07-E
-
-`GET /api/v1/admin/hotels/{hotel}/attractions` فهرست صفحه‌بندی‌شدهٔ ارتباط‌هاست؛ `POST`, `PUT`, `PATCH`, `DELETE` در مسیر `/api/v1/admin/hotels/{hotel}/attractions/{attraction}` اتصال، ویرایش یا جداسازی را انجام می‌دهند. این مسیرها نیازمند Sanctum Bearer و نقش admin هستند. جست‌وجو و فیلتر جاذبه از فهرست مدیریتی جاذبهٔ موجود انجام می‌شود. اتصال تکراری ۴۰۹ و ارتباط ناموجود برای همان هتل ۴۰۴ است.
-
-فاصلهٔ nullable برحسب متر و زمان‌های nullable برحسب دقیقه اعداد صحیح غیرمنفی هستند؛ `sort_order` ترتیب نمایش است. جزئیات عمومی هتل آرایهٔ `attractions` را با فاصلهٔ متر و کیلومتر و فقط جاذبه‌ها و نوع‌های فعال برمی‌گرداند. برای جزئیات و مثال‌ها به مستندات مستقل مسیر مراجعه کنید. cache اختصاصی هتل فعلاً وجود ندارد و invalidation به Phase 16 مربوط است.
-
-## مدیریت جاذبه و نوع جاذبه — Phase 07-D
-
-مسیرهای مدیریتی `attraction-types` و `attractions` در `/api/v1/admin` با Sanctum Bearer و نقش `admin` محافظت می‌شوند. هر کدام `GET/POST` فهرست و ایجاد، و `GET/PUT/PATCH/DELETE` برای شناسه دارند. فهرست‌ها `q`, `is_active`, `page`, `per_page` و جاذبه‌ها علاوه بر آن `city_id` و `attraction_type_id` می‌پذیرند. جزئیات هر مسیر در `docs/routes/` است.
-
-ایجاد نوع `name`, `slug` می‌خواهد و `is_active`, `sort_order` اختیاری‌اند. ایجاد جاذبه `name`, `city_id`, `attraction_type_id` می‌خواهد؛ `address` و `description` اختیاری و nullable و وضعیت و ترتیب اختیاری‌اند. `PUT/PATCH` فقط فیلدهای ارسالی را تغییر می‌دهد. حذف نوع دارای جاذبه با ۴۰۹ رد می‌شود. Attributes مستندات OpenAPI برای این مسیرها اضافه شده‌اند؛ تولید JSON، migration و تست‌ها در این محیط اجرا نشده‌اند.
-
 ## وضعیت این مستند
 
-این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی و API مدیریت احراز هویت‌شدهٔ شهر، خیابان، امکانات، هتل و بخش‌های وابسته به هتل آماده‌اند.
+این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل، FAQ، Landing Pages و Articles/Article Reviews در API وجود دارند. FAQ به هتل، شهر، استان، لندینگ و مقاله متصل است.
 
 برای هر route ثبت‌شده یک صفحهٔ Markdown مستقل در [docs/routes/README.md](routes/README.md) وجود دارد. Swagger UI و OpenAPI 3.1 نیز برای مرور قراردادها فراهم شده‌اند؛ روش دسترسی و تولید در [docs/SWAGGER.md](SWAGGER.md) آمده است. Markdown مستقل هر route همچنان مرجع جزئیات endpoint است.
 
@@ -26,9 +10,9 @@
 
 ## وضعیت پوشش OpenAPI
 
-Source Attributes فعلی ۱۴۵ عملیات HTTP از ۹۸ نام route نسخهٔ v1 را پوشش می‌دهند. ورودی‌های JSON به schema مشخص Form Request وصل شده‌اند؛ عملیات ایجاد و ویرایش schemaهای مجزا دارند. پاسخ هر عملیات نیز envelope نوع‌دار و Resource متناظر، شامل حالت صفحه‌بندی، مجموعه، خروجی خالی، سلامت و ورود را ارجاع می‌دهد. schemaهای دقیق در `app/OpenApi/` و فهرست صفحات Markdown route در [README](routes/README.md) نگهداری می‌شوند.
+Source Attributes برای Phase 10 شامل ۱۹۷ عملیات HTTP از ۱۳۴ نام route نسخهٔ v1 هستند؛ این شمارش هنوز با اجرای runtime تأیید نشده است. ورودی‌های JSON به schema مشخص Form Request وصل شده‌اند؛ عملیات ایجاد و ویرایش schemaهای مجزا دارند. پاسخ هر عملیات نیز envelope نوع‌دار و Resource متناظر، شامل حالت صفحه‌بندی، مجموعه، خروجی خالی، سلامت و ورود را ارجاع می‌دهد. schemaهای دقیق در `app/OpenApi/` و فهرست صفحات Markdown route در [README](routes/README.md) نگهداری می‌شوند.
 
-تست `SwaggerDocumentationTest` تطبیق دوطرفهٔ route/method و OpenAPI، Security، schemaهای ورودی/خروجی و pagination را انجام می‌دهد. چون PHP در محیط Codex در دسترس نبود، این تست و تولید دوبارهٔ سند از این محیط اجرا نشده‌اند؛ ابتدا در ریشهٔ پروژه `php artisan l5-swagger:generate` و سپس `php artisan test --filter=SwaggerDocumentationTest` را اجرا کنید. فایل `storage/api-docs/api-docs.json` تا بازتولید پس از این تغییرات stale است.
+تست `SwaggerDocumentationTest` تطبیق دوطرفهٔ route/method و OpenAPI، Security، schemaهای FAQ، ورودی/خروجی و pagination را انجام می‌دهد. چون PHP در محیط Codex در دسترس نبود، این تست و تولید دوبارهٔ سند از این محیط اجرا نشده‌اند؛ ابتدا در ریشهٔ پروژه `php artisan l5-swagger:generate` و سپس `php artisan test --filter=SwaggerDocumentationTest` را اجرا کنید. فایل `storage/api-docs/api-docs.json` تا بازتولید پس از این تغییرات stale است.
 
 ## نیازمندی‌ها و راه‌اندازی
 
@@ -64,7 +48,7 @@ php artisan serve
 php artisan migrate
 ```
 
-این migrationها جدول‌های شهر، خیابان، امکانات، هتل، اتاق، پلن وعدهٔ غذایی، دسته‌بندی گالری، قوانین و نظرات را ایجاد می‌کنند. جدول عمومی `media` موجود در پروژه با شناسهٔ دسته‌بندی گالری تکمیل می‌شود. قیمت‌گذاری تقویمی، رزرو، پرداخت و جداول محتوا در این مرحله وجود ندارند. اتصال واقعی به MySQL تا زمانی که تنظیمات محلی انجام و دستور بالا اجرا نشده باشد تأییدشده محسوب نمی‌شود.
+این migrationها جدول‌های شهر، خیابان، امکانات، هتل، اتاق، پلن وعدهٔ غذایی، دسته‌بندی گالری، قوانین و نظرات را ایجاد می‌کنند. جدول عمومی `media` موجود در پروژه با شناسهٔ دسته‌بندی گالری تکمیل می‌شود. Phase 08 مدل و Migration قیمت‌گذاری تقویمی را اضافه می‌کند؛ Migration روی MySQL/Production در این محیط اجرا نشده و وجود فایل Migration به معنی آماده‌بودن دیتابیس واقعی نیست. رزرو و پرداخت خارج از محدوده‌اند.
 
 ## مدل‌ها و روابط پیاده‌سازی‌شده
 
@@ -74,19 +58,24 @@ php artisan migrate
 | `cities` | شهر؛ province_id برای داده‌های قدیمی nullable است، ولی ایجاد شهر جدید استان می‌خواهد. شهر چند خیابان و هتل دارد و پرچم/ترتیب مستقل صفحهٔ اصلی و مقاله دارد. |
 | `streets` | خیابان متعلق به یک شهر؛ هتل می‌تواند خیابان نداشته باشد. کلید خارجی مرکب مانع اتصال هتل به خیابانی از شهر دیگر می‌شود. |
 | `amenity_categories` | دسته‌بندی امکانات با ترتیب نمایش. |
-| `amenities` | امکان متعلق به یک دسته؛ امکان می‌تواند به چند هتل و اتاق وصل شود. |
+| `amenities` | امکان متعلق به یک دسته؛ اتصال عمومی/مدیریتی آن در این پروژه برای هتل است. |
 | `hotel_types` | نوع قابل مدیریت هتل؛ غیرفعال‌سازی نوع وابسته مجاز است، حذف نوع متصل به هتل با `409` رد می‌شود. |
 | `hotels` | هتل متعلق به شهر، با نوع اختیاری برای نگاشت داده‌های قدیمی و خیابان اختیاری. `is_hunt` همان گزینهٔ هتل ویژه است. `is_active` و `is_published` باید هر دو true باشند تا عمومی شود. |
-| `rooms` | اتاق متعلق به هتل، با `base_capacity` و `extra_capacity`. تعداد و نوع تخت در schema فعلی نیست و باید در مرحلهٔ تکمیل اتاق اضافه شود؛ فیلتر هتل بر تعداد تخت لازم نیست. |
-| `room_meal_plans` | پلن وعدهٔ غذایی متعلق به اتاق؛ نرخ روزانه/تقویمی هنوز مدل نشده است. |
+| `rooms` | اتاق متعلق به هتل، دارای ظرفیت نمایشی، تعداد تخت اختیاری، وضعیت/ترتیب و تصویر شاخص؛ جزئیات قرارداد پس از Phase 07 آمده است. |
+| `room_meal_plans` | پلن وعدهٔ غذایی متعلق به اتاق؛ دارای base_price اختیاری نمایشی و first_priced_at دائمی. |
+| `room_daily_prices` | نرخ شبانهٔ یک پلن با original/final price، تاریخ میلادی و قیمت اختیاری نفر اضافه؛ یکتایی پلن/تاریخ. |
+| `hotel_child_age_ranges` | بازه‌های سنی inclusive و بدون هم‌پوشانی در سطح هتل. |
+| `room_daily_child_prices` | مبلغ کودک به‌ازای نرخ و snapshot min/max سن؛ حذف بازهٔ اصلی Snapshot را تغییر نمی‌دهد. |
 | `gallery_categories` | دسته‌بندی مشترک رسانه‌های گالری. |
 | `media` | جدول polymorphic موجود Spatie؛ دسته‌بندی گالری حفظ شده است. مجموعه‌های `featured_image` (استان/شهر/هتل) و `intro_video` (فقط هتل) تک‌فایلی و جدا از گالری هستند. |
 | `hotel_policies` | قانون متعلق به هتل، با ترتیب نمایش. |
-| `hotel_reviews` | نظر متعلق به هتل با امتیاز ۱ تا ۵، نام نویسنده، متن، وضعیت تأیید و پاسخ مدیر. |
+| `hotel_reviews` | نظر مهمان با نام، موبایل الزامی، ایمیل اختیاری، امتیاز ۱ تا ۵، متن، وضعیت canonical سه‌گانه و پاسخ مدیر؛ ستون قدیمی `is_approved` فقط projection سازگاری است. |
+| `review_submission_claims` | HMAC موبایل/محتوا با انقضا برای محدودیت ۲۴ساعته؛ شماره خام در این جدول ذخیره نمی‌شود و حذف نظر claim را حذف نمی‌کند. |
+| `review_submission_rate_limits` | شمارندهٔ HMAC شدهٔ IP در پنجرهٔ ساعتی؛ IP خام ذخیره نمی‌شود و دادهٔ منقضی با Scheduler پاک می‌شود. |
 
 روابط Eloquent متناظر در مدل‌ها تعریف شده‌اند. `Hotel::average_rating` فقط از نظرهای تأییدشده میانگین می‌گیرد؛ اگر نظر تأییدشده‌ای وجود نداشته باشد مقدار آن `null` است و مقدار میانگین تا دو رقم اعشار گرد می‌شود.
 
-Form Requestهای مدل‌ها داده‌های ایجاد و ویرایش را اعتبارسنجی می‌کنند. ثبت عمومی نظر در سورس route ندارد، اما نیاز قطعی بعدی است: API ثبت نظر بدون عضویت باید در مرحلهٔ نظرات اضافه شود. `UpdateHotelReviewRequest` اکنون فقط در مدیریت برای تغییر تأیید و پاسخ مدیر استفاده می‌شود.
+Form Requestها داده‌های ایجاد و ویرایش را اعتبارسنجی می‌کنند. ثبت مهمان بدون عضویت در `POST /api/v1/hotels/{hotel:slug}/reviews` در وضعیت pending ذخیره می‌شود؛ متن plain text است و newline/emoji حفظ می‌شود. هر IP حداکثر سه ارسال معتبر در ساعت دارد و برای هر هتل/موبایل claim اتمیک ۲۴ساعته ثبت می‌شود. فقط وضعیت approved عمومی است. موبایل و ایمیل فقط در Resource مدیریتی دیده می‌شوند.
 
 ## آدرس پایه و اتصال فرانت‌اند
 
@@ -98,7 +87,7 @@ http://127.0.0.1:8000/api/v1
 
 در محیط‌های دیگر، بخش دامنه را با URL محیط API جایگزین کنید. فرانت‌اند درخواست HTTP به همین آدرس می‌فرستد؛ endpoint سلامت با `GET /health` قابل فراخوانی است. برای دریافت JSON، هدر `Accept: application/json` را ارسال کنید.
 
-تنظیمات CORS در `config/cors.php` قرار دارد. پیش از اتصال محیط واقعی فرانت‌اند، مبدأهای مجاز را به دامنه‌های همان محیط محدود کنید. API مدیریت از توکن Bearer در هدر Authorization استفاده می‌کند؛ جریان cookie در این مرحله فعال نشده است.
+تنظیمات CORS در `config/cors.php` قرار دارد. در Production، `CORS_ALLOWED_ORIGINS` را با مبدأهای دقیق و جداشده با کاما تنظیم کنید؛ اگر خالی باشد هیچ Origin مجاز نیست. در محیط غیر Production و بدون فهرست، wildcard توسعه فعال می‌ماند. API مدیریت از توکن Bearer در هدر Authorization استفاده می‌کند؛ جریان cookie در این مرحله فعال نشده است.
 
 ## ورود و مجوزهای مدیریت
 
@@ -110,7 +99,7 @@ php artisan admin:create
 
 فرمان نام، ایمیل و گذرواژه را از اپراتور می‌گیرد؛ فیلد گذرواژه به‌صورت مخفی دریافت می‌شود، حداقل ۱۲ نویسه می‌خواهد و در کد یا خروجی چاپ نمی‌شود. فرمان فقط وقتی هیچ کاربری با نقش `admin` وجود ندارد، نخستین مدیر را می‌سازد. ثبت‌نام عمومی وجود ندارد. این مرحله فقط نقش `admin` را به کار می‌برد و نقش دیگری ایجاد نمی‌کند.
 
-ورود از `POST /api/v1/admin/auth/login` با `email` و `password` انجام می‌شود. `device_name` اختیاری و برای نام‌گذاری توکن است. پاسخ، توکن را فقط هنگام ورود برمی‌گرداند؛ آن را محرمانه نگه دارید و در درخواست‌های محافظت‌شده بفرستید:
+ورود از `POST /api/v1/admin/auth/login` با `email` و `password` انجام می‌شود. `device_name` اختیاری و برای نام‌گذاری توکن است. توکن جدید به‌طور پیش‌فرض پس از ۳۰ روز منقضی می‌شود؛ مقدار دقیقه‌ای با `SANCTUM_EXPIRATION` قابل تنظیم است و سقف سراسری برای توکن‌های قدیمی نیز اعمال می‌شود. پاسخ، توکن را فقط هنگام ورود برمی‌گرداند؛ آن را محرمانه نگه دارید و در درخواست‌های محافظت‌شده بفرستید:
 
 ```http
 Authorization: Bearer <token>
@@ -196,20 +185,21 @@ Content-Type: application/json
 
 | بخش | routeهای آماده | ورودی اصلی |
 |---|---|---|
-| اتاق | `GET/POST /rooms`، `GET/PUT/PATCH/DELETE /rooms/{room}` | `name`, `description`, `base_capacity`, `extra_capacity`, اختیاری `amenity_ids` |
-| پلن وعدهٔ اتاق | `GET/POST /rooms/{room}/meal-plans`، `GET/PUT/PATCH/DELETE /rooms/{room}/meal-plans/{mealPlan}` | `name`, `description` |
+| اتاق | `GET/POST /rooms`، `GET/PUT/PATCH/DELETE /rooms/{room}` | ایجاد: `name`, `description`, `base_capacity`, `extra_capacity`, اختیاری `bed_count`, `is_active`, `sort_order` و حداقل یک `meal_plans[]` |
+| پلن وعدهٔ اتاق | `GET/POST /rooms/{room}/meal-plans`، `GET/PUT/PATCH/DELETE /rooms/{room}/meal-plans/{mealPlan}` | `meal_plan_type` از Enum ثابت، `is_active`, `sort_order`؛ نام/توضیح آزاد ندارد |
+| انواع پلن وعده | `GET /api/v1/admin/meal-plan-types` | مقادیر ثابت PHP Enum و بدون CRUD |
+| جزئیات عمومی اتاق | `GET /api/v1/rooms/{room}` | اتاق فعال در هتل منتشرشده با پلن فعال؛ در غیر این صورت 404 |
+| تصویر شاخص اتاق | `POST/DELETE /hotels/{hotel}/rooms/{room}/featured-image` | آپلود `multipart/form-data` با `file`؛ JPG/PNG/WebP حداکثر ۴ MiB |
 | امکانات هتل | `POST/DELETE /amenities/{amenity}` | شناسهٔ امکان در مسیر |
-| امکانات اتاق | `POST/DELETE /rooms/{room}/amenities/{amenity}` | شناسهٔ امکان در مسیر |
 | قوانین | `GET/POST /policies`، `GET/PUT/PATCH/DELETE /policies/{policy}` | `title`, `body`, `sort_order` |
 | دسته‌بندی گالری | `GET/POST /gallery/categories`، `GET/PUT/PATCH/DELETE /gallery/categories/{category}` | `name`, `slug`, `sort_order` |
-| رسانهٔ هتل | `GET/POST /gallery/media`, `PATCH /gallery/media/{media}/category`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | بارگذاری چندبخشی: `file` قدیمی برای یک تصویر/ویدیو یا `files[]` برای چند تصویر، همراه `gallery_category_id`; تغییر دسته با `gallery_category_id` یا `null`; ترتیب: آرایهٔ `media` با `id` و `sort_order` |
-| نظرهای هتل | `GET /reviews`, `PATCH /reviews/{review}` | فهرست اختیاری `is_approved`; ویرایش `is_approved`, `manager_reply` |
+| رسانهٔ هتل | `GET/POST /gallery/media`, `PUT /gallery/media/order`, `DELETE /gallery/media/{media}` | `file`, `gallery_category_id`; ترتیب با `id`, `sort_order` |
+| نظرهای هتل | `GET /reviews`, `POST /reviews`, `PATCH /reviews/{review}` | فهرست با `status`, `rating`, `date_from`, `date_to`, `q`, `mobile`, `page`, `per_page`; ویرایش `author_name`, `rating`, `body`, `status`, `manager_reply` |
+| مدیریت سراسری نظر | `GET /hotel-reviews`, `GET /hotel-reviews/{review}`, `PATCH /hotel-reviews/{review}`, `DELETE /hotel-reviews/{review}` | فهرست با فیلترهای هتل/وضعیت/امتیاز/تاریخ/جست‌وجو؛ تماس فقط مدیریتی؛ حذف نظر، claim ضدتکرار را نگه می‌دارد. |
 
-اتاق‌ها اکنون ظرفیت پایه و ظرفیت نفر اضافه دارند؛ تعداد و نوع تخت هنوز به schema و Resource افزوده نشده است. قیمت‌های پایه، کودک و نفر اضافه نیز در سورس نیستند. تصمیم محصول این است که قیمت کودک/نفر اضافه مدیریت و نمایش داده شود، اما در محاسبهٔ نرخ براساس تعداد نفرات دخالت نکند؛ قیمت پایه فقط برای نمایش است و جای نرخ روزانه را نمی‌گیرد. امکانات از دسته‌بندی‌ها و امکانات موجود استفاده می‌کنند. `POST` اتصال و `DELETE` جداسازی امکان از pivot را انجام می‌دهند.
+ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. وضعیت نظرها `pending`, `approved`, `rejected` است؛ `status` منبع اصلی است و flag قدیمی فقط برای سازگاری نگه داشته می‌شود. پاسخ plain text با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز یا هنگام حذف پاسخ پاک می‌شود. فهرست عمومی فقط نظرهای approved را با ترتیب پایدار می‌دهد؛ فیلتر rating و sort امتیاز نیز موجود است.
 
-ترتیب قوانین با `sort_order` تنظیم و فهرست بر اساس آن مرتب می‌شود. فهرست نظر مدیریت همهٔ نظرها را شامل می‌شود؛ فیلتر `is_approved=true/false` در دسترس است. schema فعلی فقط وضعیت تأیید دودویی دارد. پاسخ مدیر با `manager_reply` ثبت می‌شود و `manager_replied_at` خودکار به‌روز می‌شود. API عمومی فقط نظرهای تأییدشده را ارائه می‌کند. ثبت عمومی نظر بدون عضویت لازم است اما route آن هنوز پیاده نشده است.
-
-دسته‌بندی گالری در schema فعلی سراسری است (به هتل وابسته نیست)؛ routeهای مدیریت آن برای دسترسی از مسیر هتل قرار دارند، ولی ساخت/ویرایش دسته روی همین فهرست مشترک اعمال می‌شود. رسانه از رابطهٔ polymorphic هتل به جدول `media` وصل و به یک دستهٔ گالری تخصیص داده می‌شود. دسته‌بندی با `gallery_category_id` انجام می‌شود و route تغییر دسته، آن را به یک دستهٔ دیگر یا `null` می‌برد. حذف دسته، مطابق کلید خارجی فعلی، رسانه‌های آن را بدون دسته باقی می‌گذارد. برای upload دسته‌ای همهٔ فایل‌ها پیش از ذخیره اعتبارسنجی می‌شوند؛ ورودی نامعتبر باعث ذخیره‌نشدن کل دسته می‌شود. حذف موجود در `DELETE /gallery/media/{media}` رکورد Media Library و فایل را حذف می‌کند؛ اتصال چندمنبعی و جداسازی بدون حذف فعلاً توسط schema polymorphic فعلی پشتیبانی نمی‌شود.
+دسته‌بندی گالری در schema فعلی سراسری است (به هتل وابسته نیست)؛ routeهای مدیریت آن برای دسترسی از مسیر هتل قرار دارند، ولی ساخت/ویرایش دسته روی همین فهرست مشترک اعمال می‌شود. رسانه از رابطهٔ polymorphic هتل به جدول `media` وصل و به یک دستهٔ گالری تخصیص داده می‌شود. دسته‌بندی با `gallery_category_id` انجام می‌شود. حذف دسته، مطابق کلید خارجی فعلی، رسانه‌های آن را بدون دسته باقی می‌گذارد.
 
 بارگذاری با `multipart/form-data` و disk موجود `public` در Media Library انجام می‌شود. نوع فایل با `fileinfo` از بایت‌های آپلودشده تشخیص داده می‌شود؛ تصویر decode می‌شود و ساختار container/track ویدیویی بررسی می‌شود. `Content-Type` کلاینت نادیده گرفته می‌شود، و پسوند اصلی باید با نوع واقعی سازگار باشد. پسوند ناسازگار، تصویر خراب/خالی، فایل فاقد ساختار رسانهٔ مجاز، فرمت غیرمجاز، فایل اجرایی و OGG صوتی رد می‌شوند. فایل نامعتبر پیش از ذخیره‌سازی در Media Library رد می‌شود. ویدیو در این پیاده‌سازی با decoder کامل رمزگشایی نمی‌شود؛ سناریوهای fixture واقعی ویدیویی در محیط حاضر قابل اجرا نبودند و پیش از بهره‌برداری باید با نمونه‌های واقعی راستی‌آزمایی شوند. نام ذخیره‌شده UUID تصادفی با پسوند canonical دارد؛ مسیر را Media Library می‌سازد.
 
@@ -256,7 +246,7 @@ Accept: application/json
 Content-Type: multipart/form-data
 ```
 
-فیلدهای فرم: `gallery_category_id` (شناسهٔ دسته‌بندی) و یکی از `file` (یک تصویر/ویدیوی موجود در قرارداد قبلی) یا `files[]` (یک یا چند تصویر). فایل‌ها باید از فرمت، محتوای واقعی و سقف‌های حجم مستندشده در صفحهٔ مستقل route پیروی کنند؛ ترکیب هم‌زمان دو فیلد مجاز نیست.
+فیلدهای فرم: `file` (فایل تصویر/ویدیو) و `gallery_category_id` (شناسهٔ دسته‌بندی).
 
 نمونهٔ ترتیب‌دهی:
 
@@ -279,8 +269,9 @@ Content-Type: multipart/form-data
     "description": null,
     "base_capacity": 2,
     "extra_capacity": 1,
-    "amenities": [],
-    "meal_plans": []
+    "meal_plans": [
+      {"id": 9, "meal_plan_type": "breakfast", "meal_plan_label": "صبحانه", "is_active": true, "sort_order": 0}
+    ]
   },
   "message": "Room updated successfully."
 }
@@ -292,9 +283,10 @@ Content-Type: multipart/form-data
 
 | روش و مسیر | پارامترها | توضیح |
 |---|---|---|
-| `GET /api/v1/hotels` | `q`, `city_id`, `hotel_type_id`, `is_hunt`, `meal_plan`, `page`, `per_page` | فهرست کارت هتل؛ جست‌وجو در نام/توضیح، ترتیب هتل ویژه سپس sort_order و نام؛ description کامل در کارت نیست. |
+| `GET /api/v1/hotels` | `q`, `city_id`, `hotel_type_id`, `star_rating`, `is_hunt`, `meal_plan`, `min_price`, `max_price`, `check_in`, `check_out`, `sort_by`, `page`, `per_page` | قیمت پایه یا میانگین یک پلن کامل؛ فیلتر وعده/قیمت روی یک پلن واحد و null در مرتب‌سازی همیشه انتهاست. |
 | `GET /api/v1/hotels/{slug}` | — | جزئیات کامل هتل فعال و منتشرشده، شامل مشخصات ساختمان/اقامت و رسانهٔ ویژه. |
-| `GET /api/v1/hotels/{slug}/reviews` | `page`, `per_page` | فقط نظرهای تأییدشدهٔ هتل فعال و منتشرشده. |
+| `GET /api/v1/hotels/{slug}/reviews` | `page`, `per_page`, `rating`, `sort` | فقط نظرهای approved هتل فعال/منتشرشده؛ `sort` یکی از `newest`, `rating_asc`, `rating_desc` و سقف page size برابر ۵۰ است. |
+| `POST /api/v1/hotels/{slug}/reviews` | `author_name`, `mobile`, `email?`, `rating`, `body` | نظر مهمان pending؛ موبایل E.164؛ پاسخ عمومی PII یا وضعیت moderation ندارد؛ 422 برای تکرار ۲۴ساعته و 429 برای سقف IP. |
 | `GET /api/v1/cities` | `q`, `page`, `per_page` | فهرست شهرها؛ `q` در نام شهر جست‌وجو می‌کند. |
 | `GET /api/v1/cities/{city_slug}` | — | جزئیات شهر با توضیح، استان و تصویر شاخص. |
 | `GET /api/v1/provinces` | `q`, `page`, `per_page` | فهرست استان‌ها و تصویر شاخص. |
@@ -332,12 +324,59 @@ Content-Type: multipart/form-data
 
 فهرست‌ها پاسخ صفحه‌بندی‌شده با `data`، `links` و `meta` می‌دهند و `message` در همان سطح قرار دارد. نمونهٔ `meta` شامل شماره و اندازهٔ صفحه، تعداد کل و آخرین صفحه است.
 
+
+## قیمت‌گذاری عمومی (Phase 08)
+
+تمام مبالغ تومان صحیح و تاریخ‌ها میلادی `YYYY-MM-DD` هستند. صفر قیمت معتبر است و با null/نبود نرخ تفاوت دارد. Migrationهای این فاز نوشته شده‌اند اما روی MySQL واقعی اجرا نشده‌اند؛ ابتدا روی محیط تأییدشده بررسی شوند.
+
+| روش | مسیر | ورودی | رفتار |
+|---|---|---|---|
+| `GET` | `/api/v1/meal-plans/{mealPlan}/calendar` | `from`, `to` | فقط پلن/اتاق فعال و هتل فعال و منتشرشده؛ حداکثر ۳۶۶ روز؛ روز بدون نرخ با فیلدهای قیمت null؛ بدون fallback به base_price. |
+| `GET` | `/api/v1/meal-plans/{mealPlan}/quote` | `check_in`, `check_out` | حداکثر ۶۰ شب، روز خروج خارج از جمع؛ حتی یک شب بدون نرخ، total و average را null می‌کند؛ کودک و نفر اضافه فقط نمایشی‌اند. |
+
+در فهرست هتل بدون تاریخ، `display_price` کمترین base_price پلن‌های فعال است. با تاریخ، `display_price` میانگین شبانهٔ ارزان‌ترین پلنی است که تمام شب‌ها را پوشش دهد؛ `total_price` و `room_meal_plan_id` همان پلن جداگانه می‌آیند. `price_basis` برابر `base_price` یا `stay_average` است.
+
+نمونه quote کامل:
+
+```json
+{
+  "data": {
+    "room_id": 12,
+    "room_meal_plan_id": 25,
+    "check_in": "2027-01-10",
+    "check_out": "2027-01-12",
+    "nights": 2,
+    "currency": "TOMAN",
+    "total_price": 2400000,
+    "average_nightly_price": 1200000,
+    "is_complete": true,
+    "daily_prices": []
+  },
+  "message": "Price quote retrieved successfully."
+}
+```
+
+## مدیریت قیمت‌گذاری (Phase 08)
+
+تمام مسیرهای مدیریت زیر به `auth:sanctum` و نقش `admin` نیاز دارند. شناسه‌های hotel/room/mealPlan و بازهٔ سنی در محدودهٔ والد کنترل می‌شوند؛ تلاش برای استفاده از فرزند والد دیگر 404 است.
+
+| روش | مسیر | ورودی/رفتار |
+|---|---|---|
+| `GET` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices` | `from`, `to`؛ حداکثر ۳۶۶ روز، تاریخچه نیز قابل مشاهده است. |
+| `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | ثبت/ویرایش جزئی یک روز؛ نرخ جدید باید `original_price` و `final_price` داشته باشد؛ omitted حفظ و null صریح `extra_person_price` پاک می‌کند. |
+| `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | `from`, `to`, اختیاری `weekdays` با ISO 1–7 و فیلدهای نرخ؛ بازهٔ شامل از ۳۶۵ روز بیشتر نیست؛ عملیات اتمیک. |
+| `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | حذف یک نرخ امروز یا آینده. |
+| `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | حذف گروهی روزهای بازه با فیلتر اختیاری هفته. |
+| `GET/POST/GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/child-age-ranges[/{ageRange}]` | CRUD بازه‌های سن؛ هم‌پوشانی ممنوع و Snapshot قیمت‌های قبلی پس از ویرایش/حذف حفظ می‌شود. |
+
+ثبت/ویرایش/حذف نرخ گذشته ممنوع و امروز مجاز است (Asia/Tehran). `discount_percent` از original/final به نزدیک‌ترین درصد صحیح محاسبه می‌شود؛ اگر original برابر صفر باشد صفر است. مبلغ هر نرخ حداکثر ۹٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰ تومان پذیرفته می‌شود تا محاسبات integer ایمن بمانند.
+
 ## فیلترهای هتل
 
-- پشتیبانی می‌شوند: جست‌وجوی `q` در نام و توضیح هتل، `city_id`، `is_hunt` و تطبیق دقیق نام `meal_plan` در پلن‌های اتاق.
-- فیلتر نوع (`hotel_type_id`) پشتیبانی می‌شود. فیلتر ستاره فعلاً پیاده‌سازی نشده و در مرحلهٔ تکمیل جست‌وجو/فیلتر اضافه می‌شود. نوع غیرفعال در فهرست عمومی نیست و برای فیلتر نیز پذیرفته نمی‌شود.
-- فیلتر خیابان، محدوده/منطقه و تعداد تخت نیاز نیست و نباید اضافه شود. تعداد و نوع تخت مشخصهٔ نمایشی اتاق است و هنوز در schema موجود نیست.
-- هنوز پشتیبانی نمی‌شود: بازهٔ قیمت؛ جدول قیمت روزانه/تقویمی هنوز ساخته نشده است و این فیلتر به مرحلهٔ قیمت‌گذاری وابسته است.
+- پشتیبانی می‌شوند: جست‌وجوی `q` در نام و توضیح هتل، `city_id`، `is_hunt` و فیلتر Enum `meal_plan` در پلن‌های فعال اتاق.
+- فیلتر نوع (`hotel_type_id`) و ستاره (`star_rating` از ۱ تا ۵) پشتیبانی می‌شوند. نوع غیرفعال در فهرست عمومی نیست و برای فیلتر نیز پذیرفته نمی‌شود.
+- فیلتر خیابان، محدوده/منطقه و تعداد تخت نیاز نیست و نباید اضافه شود. تعداد تخت مشخصهٔ نمایشی اختیاری اتاق است و در API فیلتر نمی‌شود.
+- پشتیبانی می‌شود: فیلتر دقیق ستاره، بازهٔ قیمت تومان، تاریخ ورود/خروج، وعده و مرتب‌سازی قیمت؛ بازه قیمت و وعده همیشه روی یک پلن واجد شرایط اعمال می‌شوند. هتلی که برای پلن‌های واجد شرایطش قیمت معلوم ندارد با قیمت null باقی می‌ماند؛ قیمت معلوم خارج از بازه حذف می‌شود و پلن بی‌قیمت آن را نجات نمی‌دهد. قیمت صفر معتبر است.
 
 ## تکمیل Phase 06: جغرافیا و دادهٔ پایهٔ هتل
 
@@ -379,7 +418,8 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET` | `/api/v1/health` | بررسی دسترس‌پذیری API؛ پاسخ `200` در صورت پاسخ‌گو بودن سرویس |
 | `GET` | `/api/v1/hotels` | فهرست هتل‌های عمومی |
 | `GET` | `/api/v1/hotels/{slug}` | جزئیات هتل عمومی |
-| `GET` | `/api/v1/hotels/{slug}/reviews` | نظرهای تأییدشده |
+| `GET` | `/api/v1/hotels/{slug}/reviews` | نظرهای approved |
+| `POST` | `/api/v1/hotels/{slug}/reviews` | ثبت نظر مهمان با وضعیت اولیه pending |
 | `GET` | `/api/v1/cities` | فهرست شهرها |
 | `GET` | `/api/v1/cities/{city_slug}/streets` | خیابان‌های یک شهر |
 | `GET` | `/api/v1/amenity-categories` | دسته‌بندی امکانات |
@@ -404,12 +444,14 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/amenities/{amenity}` | جزئیات، ویرایش و حذف امکان |
 | `GET/POST` | `/api/v1/admin/hotels` | فهرست مدیریت و ایجاد هتل |
 | `GET/PUT/PATCH` | `/api/v1/admin/hotels/{hotel}` | جزئیات و ویرایش هتل |
-| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms` | فهرست صفحه‌بندی‌شده و ایجاد اتاق |
+| `GET` | `/api/v1/rooms/{room}` | جزئیات عمومی اتاق فعال و پلن‌های فعال |
+| `GET` | `/api/v1/admin/meal-plan-types` | مقادیر Enum ثابت وعده |
+| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/featured-image` | آپلود، جایگزینی و حذف تصویر شاخص اتاق |
+| `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms` | فهرست صفحه‌بندی‌شده و ایجاد اتاق همراه حداقل یک پلن غذایی |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}` | جزئیات، ویرایش و حذف اتاق |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans` | فهرست و ایجاد پلن وعده |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}` | جزئیات، ویرایش و حذف پلن |
 | `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/amenities/{amenity}` | اتصال و جداسازی امکان هتل |
-| `POST/DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/amenities/{amenity}` | اتصال و جداسازی امکان اتاق |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/policies` | فهرست صفحه‌بندی‌شده و ایجاد قانون |
 | `GET/PUT/PATCH/DELETE` | `/api/v1/admin/hotels/{hotel}/policies/{policy}` | جزئیات، ویرایش و حذف قانون |
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/categories` | فهرست دسته‌های مشترک و ایجاد دسته |
@@ -417,17 +459,20 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 | `GET/POST` | `/api/v1/admin/hotels/{hotel}/gallery/media` | فهرست صفحه‌بندی‌شده و بارگذاری رسانه |
 | `PUT` | `/api/v1/admin/hotels/{hotel}/gallery/media/order` | ترتیب‌دهی رسانه‌های همین هتل |
 | `DELETE` | `/api/v1/admin/hotels/{hotel}/gallery/media/{media}` | حذف رسانهٔ همین هتل |
-| `GET` | `/api/v1/admin/hotels/{hotel}/reviews` | فهرست صفحه‌بندی‌شدهٔ نظرهای هتل |
-| `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | تأیید/عدم تأیید و پاسخ مدیر |
+| `GET` | `/api/v1/admin/hotels/{hotel}/reviews` | فهرست scoped با فیلتر status |
+| `PATCH` | `/api/v1/admin/hotels/{hotel}/reviews/{review}` | ویرایش/moderation scoped و پاسخ مدیر |
+| `GET` | `/api/v1/admin/hotel-reviews` | فهرست سراسری با جست‌وجو و فیلترها |
+| `GET` | `/api/v1/admin/hotel-reviews/{review}` | جزئیات مدیریتی شامل موبایل/ایمیل |
+| `PATCH` | `/api/v1/admin/hotel-reviews/{review}` | ویرایش متن، امتیاز، وضعیت و پاسخ؛ تماس تغییر نمی‌کند |
+| `DELETE` | `/api/v1/admin/hotel-reviews/{review}` | حذف دائمی؛ claim ۲۴ساعته باقی می‌ماند |
 
 ## Routeهای آینده (پیاده‌سازی‌نشده)
 
 این قابلیت‌ها در roadmap هستند و route یا منبع اجرایی آن‌ها در این نسخه موجود نیست:
 
-- ثبت نظر عمومی بدون عضویت؛ تأیید مدیر برای نمایش عمومی و میانگین لازم است.
 - مدیریت استان‌ها و انواع هتل؛ تعداد و نوع تخت اتاق (برای مدیریت/نمایش، نه فیلتر هتل).
-- قیمت پایهٔ نمایشی و قیمت کودک/نفر اضافه برای مدیریت و نمایش؛ نرخ تقویمی مستقل است. قیمت پایه جای نرخ روزانه نیست و قیمت کودک/نفر اضافه در محاسبه بر اساس تعداد نفرات دخالت نمی‌کند.
-- قیمت‌گذاری تقویمی و بازهٔ قیمت.
+- قیمت پایهٔ نمایشی و قیمت کودک/نفر اضافه برای مدیریت و نمایش؛ قیمت پایه جای نرخ روزانه نیست و قیمت کودک/نفر اضافه در محاسبهٔ quote دخالت نمی‌کنند.
+- نرخ‌های روزانه، تقویم، quote و فیلتر/مرتب‌سازی قیمت در Phase 08 پیاده‌سازی شده‌اند؛ Migration و اجرای runtime هنوز در محیط واقعی تأیید نشده است.
 - FAQ هتل، فقط از سؤال مادر ثابت و سؤال اختصاصی هر هتل؛ بدون سؤال مادر متغیر، placeholder یا template engine.
 - مقاله، چند هتل و چند لندینگ منتخب برای هر مقاله، جاذبه، لندینگ و SEO.
 - Banner و استوری تصویری/ویدیویی صفحهٔ اصلی.
@@ -436,3 +481,104 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 - رزرو آنلاین، پرداخت و حساب/ورود مهمان خارج از محدوده‌اند.
 
 برای تمام routeهای فعلی، صفحهٔ مستقل Markdown در [docs/routes/README.md](routes/README.md) موجود است. routeهای جدید نیز باید هم‌زمان با پیاده‌سازی، صفحهٔ مستقل Markdown و Attributes متناظر OpenAPI بگیرند. Swagger جایگزین Markdown نیست و Postman Collection فعلاً ایجاد نمی‌شود. دسته‌بندی گالری فعلی حفظ و تکمیل می‌شود؛ سیستم موازی ایجاد نکنید. ساختار Role & Permission و schema دیتابیس بدون تأیید مالک تغییر نکند. Audit Log مدیریتی، فیلترهای خیابان/منطقه/تخت، اطلاعات تماس/وب/شبکه/نقشهٔ صفحهٔ هتل و FAQ پویا لازم نیستند.
+
+## FAQ (Phase 10)
+
+بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی برای Hotel، City، Province، Landing، Article و مالک ثابت سایت فعال است. جاذبه و اتاق scope ندارند.
+
+- عمومی سایت: `GET /api/v1/faqs`
+- FAQ هتل و شهر در جزئیات عمومی فعلی و FAQ استان در `GET /api/v1/provinces/{province:slug}`
+- مدیریت بانک مادر: `GET/POST /api/v1/admin/faq-bank/{scope}/items`, `GET/PATCH/DELETE /api/v1/admin/faq-bank/{scope}/items/{item}`
+- مدیریت تخصیص و custom برای hotel/city/province/landing: `/api/v1/admin/faqs/{scope}/{owner}` و زیرمسیرهای `bank-items` و `custom`
+- مدیریت عمومی سایت: `/api/v1/admin/faqs/site` و زیرمسیرهای `bank-items` و `custom`
+
+هر دو endpointهای مدیریتی Sanctum و نقش `admin` می‌خواهند. جایگزینی تخصیص‌ها اتمیک است؛ FAQ عمومی فقط فیلدهای id/source/question/answer را می‌دهد و مادرها را پیش از customها مرتب می‌کند. HTML رد می‌شود و متن ساده، emoji و newline باقی می‌ماند. سند هر route در [فهرست Routeها](routes/README.md) آمده است.
+
+
+## صفحات لندینگ — Phase 11
+
+LandingCategory مستقل از دسته‌بندی مقاله و جاذبه است. API عمومی `GET /api/v1/landing-categories` فقط دسته‌های فعال را می‌دهد. `GET /api/v1/landings` با `q`، `category_id` و `per_page` جستجو و صفحه‌بندی می‌کند؛ جزئیات با slug در `GET /api/v1/landings/{slug}` ارائه می‌شود. فقط Landing فعال با `published_at` معتبر و دستهٔ فعال عمومی است؛ رکورد دیگر در endpoint عمومی 404 می‌شود. مرتب‌سازی فهرست انتشار نزولی و سپس شناسه است.
+
+مدیریت با Sanctum و نقش `admin` محافظت شده است: CRUD دسته‌ها و لندینگ‌ها، انتخاب/جایگزینی ترتیبی هتل‌ها در `PUT /api/v1/admin/landings/{landing}/hotels` و تصویر شاخص در مسیر `featured-image`. حذف دستهٔ در حال استفاده با 409 رد می‌شود. انتخاب هتل صرفاً دستی است؛ رابطهٔ غیرفعال در مدیریت می‌ماند اما در خروجی عمومی پنهان می‌شود. Landing بدون هتل مجاز است.
+
+`content` در زمان ذخیره با Stevebauman Purify و allowlist پروژه پاک‌سازی می‌شود؛ حفظ markup مجاز شامل پاراگراف، تیتر، فهرست، تأکید، نقل‌قول، لینک و تصویر است و script، handler، iframe، CSS و scheme ناامن حذف/رد می‌شوند. تصویر شاخص از Media Library و collection تک‌فایلی استفاده می‌کند و فایل از نظر محتوای واقعی اعتبارسنجی می‌شود.
+
+FAQ از scope موجود `landing` استفاده می‌کند: ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال با ترتیب مستقل ارائه می‌شود؛ حذف Landing فقط تخصیص و FAQهای اختصاصی همان مالک را پاک می‌کند و سؤال مادر مشترک باقی می‌ماند. تغییر slug در این فاز slug قبلی را در `landing_slug_histories` نگه می‌دارد؛ پاسخ 301 و مدل SEO مشترک متعلق به Phase 14 است. اتصال مقاله به Landing در Phase 12 انجام شده و Homepage API در Phase 17 ساخته می‌شود.
+
+تمام routeهای افزوده‌شده صفحهٔ مستقل در [docs/routes/README.md](routes/README.md) دارند. اجرای PHPUnit و Swagger generation در محیط فعلی انجام نشد (PHP/Composer/vendor موجود نیستند).
+
+
+## مقالات و نظرات مقاله — Phase 12
+
+API عمومی دسته‌بندی‌های فعال را از `GET /api/v1/article-categories` و فهرست منتشرشده را از `GET /api/v1/articles` ارائه می‌کند. فهرست از `category_id`, `q`, `title`, `excerpt`, `page` و `per_page` پشتیبانی می‌کند؛ `title` و `excerpt` فیلترهای جداگانه‌اند و `q` فقط عنوان یا excerpt را جست‌وجو می‌کند. جزئیات با `GET /api/v1/articles/{slug}` است؛ مقاله باید فعال، زمان انتشارش رسیده و دسته‌اش فعال باشد. پیش‌نویس یا محتوای غیرعمومی 404 می‌دهد.
+
+مدیریت دسته‌بندی و مقاله زیر `/api/v1/admin/article-categories` و `/api/v1/admin/articles` با Sanctum و نقش `admin` انجام می‌شود. دسته‌بندی مقاله مستقل از LandingCategory است و حذف دستهٔ دارای مقاله با 409 رد می‌شود. هر Article یک دسته و User نویسنده دارد، Tag ندارد و تغییر slug، مقدار قبلی را در `article_slug_histories` ذخیره می‌کند؛ Redirect واقعی و schema کامل SEO در Phase 14 است. نویسندهٔ عمومی فقط `id` و `name` دارد.
+
+HTML مقاله با Purify پاک‌سازی می‌شود. imageهای محتوا فقط وقتی در خروجی باقی می‌مانند که URL متعلق به رسانهٔ collection `content` همان Article باشد؛ endpointهای مدیریت رسانه درون‌محتوا GIF معتبر را هم می‌پذیرند. سقف فعلی فنی برابر ۴ MiB است و از سقف عمومی تصویر پروژه استفاده می‌کند؛ این یک تصمیم تجاری جدید نیست. تصویر شاخص GIF نمی‌پذیرد. مقالهٔ عمومی هتل‌های منتخب فعال/منتشرشده و Landingهای منتخب قابل انتشار را با ترتیب دستی ارائه می‌کند؛ انتخاب‌های پنهان در API مدیریت باقی می‌مانند. API کامل Homepage، embed template و آمار views اضافه نشده‌اند.
+
+FAQ مقاله از owner scope موجود `article` استفاده می‌کند؛ جدول FAQ جدیدی ایجاد نشده است. خروجی جزئیات ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال را طبق ترتیب FAQ برمی‌گرداند.
+
+### Article Reviews
+
+`GET /api/v1/articles/{slug}/reviews` فقط نظرهای approved را صفحه‌بندی می‌کند (پیش‌فرض ۲۰ و سقف ۵۰). `POST` عمومی بدون عضویت، نام، موبایل E.164، rating صحیح ۱..۵ و body plain text می‌گیرد؛ email اختیاری و نظر جدید pending است. `average_rating` و `review_count` فقط از approvedها محاسبه می‌شوند؛ بدون نظر تأییدشده مقدار average برابر null و count برابر صفر است. موبایل و email هیچ‌گاه در API عمومی برگردانده نمی‌شوند.
+
+مدیریت سراسری در `/api/v1/admin/article-reviews` و مدیریت nested در `/api/v1/admin/articles/{article}/reviews` است. مدیر می‌تواند نام، امتیاز، متن، وضعیت سه‌گانه و پاسخ متن ساده را مدیریت یا نظر را حذف کند؛ mobile/email در ورودی تغییر مدیر وجود ندارند. ثبت مقاله از `ReviewSubmissionService` Phase 09 استفاده می‌کند؛ کلید deduplication با `reviewable_type=article` از hotel مستقل است، HMAC می‌شود و claim پس از حذف نظر تا پایان TTL باقی می‌ماند. محدودیت IP موجود مشترک است و IP خام ذخیره نمی‌شود.
+
+فهرست دقیق routeها در `docs/routes/README.md` و صفحات مستقل Article و ArticleReview قرار دارد؛ رفتار تست اجرا‌نشده در گزارش `PHASE-12-ARTICLES-REVIEWS.md` ثبت شده است.
+
+
+## جاذبه‌های گردشگری — Phase 13
+
+### انتشار عمومی
+
+- `GET /api/v1/attraction-categories`: دسته‌های فعال با ترتیب `sort_order`, `id`.
+- `GET /api/v1/attractions`: فهرست صفحه‌بندی‌شدهٔ موارد عمومی. فیلترها: `category_id`, `city_id`, `province_id`, `q`, `page`, `per_page`. جست‌وجوی `q` فقط در نام و excerpt است. ترتیب پیش‌فرض انتشار جدیدتر، سپس نام و شناسه است.
+- `GET /api/v1/attractions/{attraction:slug}`: جزئیات عمومی. موارد غیرفعال، پیش‌نویس، زمان‌بندی آینده یا با دسته غیرفعال 404 هستند.
+- استان از `city.province` استخراج می‌شود. درخواست مدیریتی `province_id` نمی‌پذیرد.
+- فهرست عمومی `AttractionListResource` را می‌دهد و محتوای کامل را بارگذاری نمی‌کند؛ جزئیات با `AttractionResource` شامل HTML پاک‌شده، دسته، شهر، استان، تصویر شاخص، گالری مرتب و `related_hotels` است.
+
+### مدیریت
+
+تمام endpointهای زیر `auth:sanctum` و `role:admin` لازم دارند:
+
+| قابلیت | مسیر |
+|---|---|
+| CRUD دسته‌ها | `/api/v1/admin/attraction-categories` و `/{attraction_category}` |
+| CRUD جاذبه | `/api/v1/admin/attractions` و `/{attraction}` |
+| تصویر شاخص | `POST/DELETE /api/v1/admin/attractions/{attraction}/featured-image` |
+| گالری | `POST /api/v1/admin/attractions/{attraction}/gallery`، `PUT .../gallery/order`، `DELETE .../gallery/{media}` |
+| جایگزینی ارتباط هتل و جاذبه | `PUT /api/v1/admin/hotels/{hotel}/attractions` |
+
+ایجاد دسته نام و slug اجباری دارد. حذف دستهٔ دارای جاذبه `409` برمی‌گرداند. ایجاد/ویرایش جاذبه فیلدهای اجباری `attraction_category_id`, `city_id`, `name`, `slug` را الزامی می‌داند و `content` اختیاری است؛ `province_id` با Rule ممنوع است. slug پیشین در `attraction_slug_histories` ذخیره می‌شود. Redirect واقعی به Phase 14 واگذار شده است.
+
+فاصلهٔ رابطه `distance_meters` یک عدد صحیح نامنفی است. درخواست جایگزینی کامل به‌شکل `{"attractions":[{"attraction_id":12,"distance_meters":850}]}` دریافت می‌شود؛ ترتیب آرایه در `sort_order` ذخیره و عملیات در تراکنش اجرا می‌شود. فاصله فقط مقدار ثبت‌شدهٔ مدیر است.
+
+### HTML و رسانه
+
+HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/ویژگی اجرایی، iframe، style و تصاویر درون محتوا حذف می‌شوند. تصاویر فقط از Media Library و فایل‌های واقعی JPEG/PNG/WebP با سقف مشترک ۴ MiB پذیرفته می‌شوند؛ نام فایل UUID است. Featured image از collection تک‌تصویری و gallery از collection چندتصویری استفاده می‌کند. حذف/مرتب‌سازی رسانه به رکوردهای collection و مدل همین جاذبه scope شده است.
+
+### گسترش جزئیات عمومی هتل
+
+`GET /api/v1/hotels/{hotel:slug}` فیلد `nearby_attractions` را با موارد منتشرشدهٔ متصل، دسته، تصویر، فاصلهٔ ثبت‌شده و ترتیب دستی برمی‌گرداند. موارد نامرتبط یا نامنتشرشده نمایش داده نمی‌شوند. جاذبه‌های مرتبط در جزئیات جاذبه نیز فقط هتل فعال و منتشرشده را نشان می‌دهند.
+
+### موارد خارج از محدوده
+
+در این فاز مختصات/نقشه/مسیریابی/محاسبهٔ خودکار فاصله، FAQ، Review، SEO و Redirect کامل، Sitemap، بازدید جاذبه و Frontend ایجاد نشده‌اند. سؤال `OPEN-010` دربارهٔ مختصات/نقشه همچنان باز است.
+
+### مستندات مستقل
+
+فهرست route docs مربوط در [docs/routes/README.md](routes/README.md) آمده است. قرارداد OpenAPI در `app/OpenApi/AttractionOpenApiOperations.php` و `AttractionOpenApiSchemas.php` ثبت شده؛ تولید زندهٔ Swagger در این فاز اجرا نشده است.
+
+## SEO عمومی — Phase 14.3 در شاخه توسعه
+
+جزئیات عمومی هتل، مقاله، لندینگ، جاذبه، شهر و استان حاوی `seo` است؛ `canonical_path` مستقل از دامنه و `canonical_url` فقط از override معتبر یا `FRONTEND_URL` معتبر ساخته می‌شود. صفحات ثابت از `GET /api/v1/seo/static-pages/{key}` خوانده می‌شوند. داده ساخت‌یافته هتل، مقاله و جاذبه از فیلدهای واقعی تولید می‌شود و AggregateRating فقط با نظر تأییدشده وجود دارد. اجرا و تست runtime هنوز NOT_RUN است.
+
+### قرارداد Breadcrumb
+
+فیلد `breadcrumbs` در جزئیات هتل و جاذبه از `structured_data` مستقل است. در صورت وجود دامنه معتبر Frontend و شهر معتبر، یک `BreadcrumbList` شامل نام و مسیرهای جغرافیایی واقعی و صفحه مقصد ارائه می‌شود؛ در غیر این صورت null است. Frontend مسئول درج JSON-LD در HTML است.
+
+## بنر و استوری — Phase 15 در حال توسعه
+
+بنرهای عمومی از `GET /api/v1/banners` و استوری‌های صفحه اصلی از `GET /api/v1/stories` دریافت می‌شوند. مسیرهای مدیریتی زیر Sanctum و نقش admin هستند. شروع بازه شامل و پایان غیرشامل است. ویدیوی استوری MP4/WebM تا ۵۰ MiB با ffprobe بررسی می‌شود؛ در نبود ffprobe فایل ویدیو پذیرفته نمی‌شود. تصویر JPEG/PNG/WebP با محدودیت موجود تصویر بررسی می‌شود. تراکنش دیتابیس rollback کامل filesystem را تضمین نمی‌کند. وضعیت runtime: NOT_RUN.
+
+سقف سراسری Media Library در کد ۵۰ MiB است. تصویرهای قبلی و تصویر استوری حداکثر ۴ MiB و ویدیوهای مسیرهای قدیمی حداکثر ۱۰ MiB هستند؛ این مقدار، سقف مؤثر قبلی پکیج را حفظ می‌کند. ویدیوی استوری MP4/WebM حداکثر ۵۰ MiB است و ffprobe و ffmpeg را برای بررسی stream و decode نیاز دارد. مقادیر `upload_max_filesize`، `post_max_size`، سقف وب‌سرور، فضای ذخیره و زمان پردازش محیط واقعی مستقل‌اند و اینجا تأیید نشده‌اند.

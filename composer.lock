@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "08fa659eec5e90a0783e318c35711ebe",
+    "content-hash": "35fb4d88884ebb25933c10baaf98264a",
     "packages": [
         {
             "name": "brick/math",
@@ -667,6 +667,67 @@
                 }
             ],
             "time": "2026-11-22T16:52:20+00:00"
+        },
+        {
+            "name": "ezyang/htmlpurifier",
+            "description": "Standards compliant HTML filter written in PHP",
+            "keywords": [
+                "html"
+            ],
+            "homepage": "http://htmlpurifier.org/",
+            "version": "v4.19.1",
+            "license": [
+                "LGPL-2.1-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Edward Z. Yang",
+                    "email": "admin@htmlpurifier.org",
+                    "homepage": "http://ezyang.com"
+                }
+            ],
+            "source": {
+                "url": "https://github.com/ezyang/htmlpurifier.git",
+                "type": "git",
+                "reference": "5e0539132d934f936fbae2c88b55d58f9438623f"
+            },
+            "dist": {
+                "url": "https://api.github.com/repos/ezyang/htmlpurifier/zipball/5e0539132d934f936fbae2c88b55d58f9438623f",
+                "type": "zip",
+                "shasum": "",
+                "reference": "5e0539132d934f936fbae2c88b55d58f9438623f"
+            },
+            "type": "library",
+            "support": {
+                "issues": "https://github.com/ezyang/htmlpurifier/issues",
+                "source": "https://github.com/ezyang/htmlpurifier/tree/v4.19.1"
+            },
+            "funding": [],
+            "time": "2026-09-15T15:42:51+00:00",
+            "autoload": {
+                "files": [
+                    "library/HTMLPurifier.composer.php"
+                ],
+                "psr-0": {
+                    "HTMLPurifier": "library/"
+                },
+                "exclude-from-classmap": [
+                    "/library/HTMLPurifier/Language/"
+                ]
+            },
+            "require": {
+                "php": "~5.6.0 || ~7.0.0 || ~7.1.0 || ~7.2.0 || ~7.3.0 || ~7.4.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+            },
+            "require-dev": {
+                "cerdic/css-tidy": "^1.7 || ^2.0",
+                "simpletest/simpletest": "dev-master"
+            },
+            "suggest": {
+                "cerdic/css-tidy": "If you want to use the filter 'Filter.ExtractStyleBlocks'.",
+                "ext-iconv": "Converts text to and from non-UTF-8 encodings",
+                "ext-bcmath": "Used for unit conversion and imagecrash protection",
+                "ext-tidy": "Used for pretty-printing HTML"
+            }
         },
         {
             "name": "fruitcake/php-cors",
@@ -4249,6 +4310,73 @@
                 }
             ],
             "time": "2026-06-22T07:55:44+00:00"
+        },
+        {
+            "name": "stevebauman/purify",
+            "description": "An HTML Purifier / Sanitizer for Laravel",
+            "keywords": [
+                "html",
+                "laravel",
+                "clean",
+                "Purifier",
+                "purify",
+                "cleaner",
+                "purification"
+            ],
+            "homepage": "",
+            "version": "v6.3.2",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Steve Bauman",
+                    "email": "steven_bauman@outlook.com"
+                }
+            ],
+            "source": {
+                "url": "https://github.com/stevebauman/purify.git",
+                "type": "git",
+                "reference": "deba4aa55a45a7593c369b52d481c87b545a5bf8"
+            },
+            "dist": {
+                "url": "https://api.github.com/repos/stevebauman/purify/zipball/deba4aa55a45a7593c369b52d481c87b545a5bf8",
+                "type": "zip",
+                "shasum": "",
+                "reference": "deba4aa55a45a7593c369b52d481c87b545a5bf8"
+            },
+            "type": "library",
+            "support": {
+                "issues": "https://github.com/stevebauman/purify/issues",
+                "source": "https://github.com/stevebauman/purify/tree/v6.3.2"
+            },
+            "funding": [],
+            "time": "2026-03-18T16:42:42+00:00",
+            "autoload": {
+                "psr-4": {
+                    "Stevebauman\\Purify\\": "src/"
+                }
+            },
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Purify": "Stevebauman\\Purify\\Facades\\Purify"
+                    },
+                    "providers": [
+                        "Stevebauman\\Purify\\PurifyServiceProvider"
+                    ]
+                }
+            },
+            "require": {
+                "php": ">=7.4",
+                "ezyang/htmlpurifier": "^4.17",
+                "illuminate/contracts": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+                "illuminate/support": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^8.0|^9.0|^10.0|^11.5.3|^12.5.12",
+                "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0"
+            }
         },
         {
             "name": "swagger-api/swagger-ui",

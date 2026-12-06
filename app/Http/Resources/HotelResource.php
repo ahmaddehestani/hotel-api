@@ -11,7 +11,12 @@ class HotelResource extends JsonResource
     {
         $averageRating = $this->approved_reviews_avg_rating;
 
+        $seo = $this->resource->relationLoaded('seoMetadata') ? app(\App\Services\PublicSeoService::class)->entity($this->resource) : null;
+
         return [
+            'seo' => $this->when($seo !== null, $seo),
+            'structured_data' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->schema($this->resource, $seo)),
+            'breadcrumbs' => $this->when($seo !== null, fn () => app(\App\Services\PublicSeoService::class)->breadcrumbs($this->resource, $seo)),
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
@@ -35,10 +40,11 @@ class HotelResource extends JsonResource
             'intro_video' => MediaResource::make($this->whenLoaded('introVideoMedia')),
             'street' => StreetResource::make($this->whenLoaded('street')),
             'amenities' => AmenityResource::collection($this->whenLoaded('amenities')),
-            'rooms' => RoomResource::collection($this->whenLoaded('rooms')),
-            'gallery' => GalleryMediaResource::collection($this->whenLoaded('sharedGalleryMedia')),
+            'rooms' => $this->whenLoaded('rooms', fn () => RoomOptionResource::collection($this->rooms->flatMap(fn ($room) => $room->mealPlans->map(fn ($plan) => ['room' => $room, 'meal_plan' => $plan])))),
+            'gallery' => GalleryMediaResource::collection($this->whenLoaded('galleryMedia')),
+            'nearby_attractions' => HotelAttractionResource::collection($this->whenLoaded('attractions')),
             'policies' => HotelPolicyResource::collection($this->whenLoaded('policies')),
-            'attractions' => AttractionResource::collection($this->whenLoaded('attractions')),
+            'faqs' => PublicFaqResource::collection($this->whenLoaded('faqEntries')),
         ];
     }
 }

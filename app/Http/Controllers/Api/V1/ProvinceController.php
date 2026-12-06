@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Requests\PublicIndexRequest;
 use App\Http\Resources\CityResource;
 use App\Http\Resources\ProvinceResource;
+use App\Http\Resources\ProvinceDetailResource;
 use App\Models\Province;
+use App\Services\FaqService;
 use Illuminate\Http\JsonResponse;
 
 class ProvinceController extends ApiBaseController
@@ -20,6 +22,14 @@ class ProvinceController extends ApiBaseController
         }
 
         return $this->paginatedResponse(ProvinceResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Provinces retrieved successfully.');
+    }
+
+    public function show(Province $province, FaqService $faqs): JsonResponse
+    {
+        $province->load(['featuredImageMedia', 'seoMetadata.ogImage']);
+        $province->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Province, (int) $province->getKey()));
+
+        return $this->successResponse(ProvinceDetailResource::make($province), 'Province retrieved successfully.');
     }
 
     public function cities(PublicIndexRequest $request, Province $province): JsonResponse

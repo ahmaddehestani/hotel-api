@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasFaqs;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,14 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Hotel extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia;
+    use HasFactory, HasFaqs, InteractsWithMedia;
+
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'hotel';
+    }
 
     protected $fillable = [
         'city_id',
@@ -66,6 +74,11 @@ class Hotel extends Model implements HasMedia
         return $this->belongsTo(Street::class);
     }
 
+    public function attractions(): BelongsToMany
+    {
+        return $this->belongsToMany(Attraction::class)->withPivot(['distance_meters', 'sort_order'])->orderByPivot('sort_order')->orderBy('attractions.id');
+    }
+
     public function amenities(): BelongsToMany
     {
         return $this->belongsToMany(Amenity::class, 'amenity_hotel');
@@ -79,6 +92,11 @@ class Hotel extends Model implements HasMedia
     public function rooms(): HasMany
     {
         return $this->hasMany(Room::class);
+    }
+
+    public function childAgeRanges(): HasMany
+    {
+        return $this->hasMany(HotelChildAgeRange::class)->orderBy('min_age')->orderBy('id');
     }
 
     public function galleryMedia(): MorphMany
@@ -122,7 +140,7 @@ class Hotel extends Model implements HasMedia
 
     public function approvedReviews(): HasMany
     {
-        return $this->reviews()->where('is_approved', true);
+        return $this->reviews()->where('status', \App\Enums\ReviewStatus::Approved->value);
     }
 
     public function getAverageRatingAttribute(): ?float

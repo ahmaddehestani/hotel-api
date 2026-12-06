@@ -3,6 +3,9 @@
 namespace Tests\Support;
 
 use App\Models\Amenity;
+use App\Models\Article;
+use App\Models\ArticleCategory;
+use App\Models\ArticleReview;
 use App\Models\AmenityCategory;
 use App\Models\City;
 use App\Models\Hotel;
@@ -115,12 +118,12 @@ abstract class DomainApiTestCase extends TestCase
 
     protected function createRoom(Hotel $hotel, array $attributes = []): Room
     {
-        return Room::query()->create(array_merge([
-            'hotel_id' => $hotel->getKey(),
-            'name' => 'Test Room',
-            'base_capacity' => 2,
-            'extra_capacity' => 0,
+        $room = Room::query()->create(array_merge([
+            'hotel_id' => $hotel->getKey(), 'name' => 'Test Room', 'base_capacity' => 2, 'extra_capacity' => 0,
+            'is_active' => true, 'sort_order' => 0,
         ], $attributes));
+        $room->mealPlans()->create(['name' => 'room_only', 'meal_plan_type' => 'room_only', 'is_active' => true, 'sort_order' => 0]);
+        return $room;
     }
 
     protected function createMealPlan(Room $room, array $attributes = []): RoomMealPlan
@@ -130,7 +133,7 @@ abstract class DomainApiTestCase extends TestCase
 
         return RoomMealPlan::query()->create(array_merge([
             'room_id' => $room->getKey(),
-            'name' => 'Test Plan '.$sequence,
+            'name' => 'breakfast', 'meal_plan_type' => 'breakfast', 'is_active' => true, 'sort_order' => $sequence,
         ], $attributes));
     }
 
@@ -155,9 +158,58 @@ abstract class DomainApiTestCase extends TestCase
         return HotelReview::query()->create(array_merge([
             'hotel_id' => $hotel->getKey(),
             'author_name' => 'Test Reviewer '.$sequence,
+            'mobile' => '+31612345678',
             'rating' => 5,
             'body' => 'Test review',
             'is_approved' => true,
+        ], $attributes));
+    }
+
+    protected function createArticleCategory(array $attributes = []): ArticleCategory
+    {
+        static $sequence = 0;
+        $sequence++;
+
+        return ArticleCategory::query()->create(array_merge([
+            'name' => 'Article Category '.$sequence,
+            'slug' => 'article-category-'.$sequence,
+            'is_active' => true,
+            'sort_order' => 0,
+        ], $attributes));
+    }
+
+    protected function createArticle(ArticleCategory $category, array $attributes = []): Article
+    {
+        static $sequence = 0;
+        $sequence++;
+        $author = User::query()->firstOrCreate(['email' => 'article-author@example.test'], [
+            'name' => 'Article Author', 'password' => 'test-password',
+        ]);
+
+        return Article::query()->create(array_merge([
+            'article_category_id' => $category->getKey(),
+            'author_id' => $author->getKey(),
+            'title' => 'Test Article '.$sequence,
+            'slug' => 'test-article-'.$sequence,
+            'excerpt' => 'Test article excerpt',
+            'content' => '<p>Test article content</p>',
+            'is_active' => true,
+            'published_at' => now()->subMinute(),
+        ], $attributes));
+    }
+
+    protected function createArticleReview(Article $article, array $attributes = []): ArticleReview
+    {
+        static $sequence = 0;
+        $sequence++;
+
+        return ArticleReview::query()->create(array_merge([
+            'article_id' => $article->getKey(),
+            'author_name' => 'Article Reviewer '.$sequence,
+            'mobile' => '+31612345678',
+            'rating' => 5,
+            'body' => 'Article review body',
+            'status' => \App\Enums\ReviewStatus::Approved,
         ], $attributes));
     }
 }

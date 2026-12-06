@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasFaqs;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,7 +13,14 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class City extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia;
+    use HasFactory, HasFaqs, InteractsWithMedia;
+
+    use \App\Models\Concerns\HasSeoMetadata;
+
+    public function seoOwnerType(): string
+    {
+        return 'city';
+    }
 
     protected $fillable = ['province_id', 'name', 'slug', 'description', 'short_description', 'is_featured_homepage', 'is_featured_blog', 'homepage_sort_order', 'blog_sort_order'];
 

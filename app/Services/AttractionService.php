@@ -3,26 +3,34 @@
 namespace App\Services;
 
 use App\Models\Attraction;
-use App\Models\AttractionType;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\Hotel;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 
 class AttractionService
 {
-    public function types(array $filters): Builder
+    public function create(array $data): Attraction
     {
-        $query = AttractionType::query()->orderBy('sort_order')->orderBy('name')->orderBy('id');
-        if (isset($filters['q'])) $query->where('name', 'like', '%'.$filters['q'].'%');
-        if (array_key_exists('is_active', $filters)) $query->where('is_active', (bool) $filters['is_active']);
-        return $query;
+        if (isset($data['published_at'])) $data['published_at'] = CarbonImmutable::parse($data['published_at'])->utc();
+        return app(SlugReservationService::class)->create('attraction', Attraction::class, $data)->refresh();
     }
 
-    public function attractions(array $filters): Builder
+    public function update(Attraction $attraction, array $data): Attraction
     {
-        $query = Attraction::query()->with(['city', 'type'])->orderBy('sort_order')->orderBy('name')->orderBy('id');
-        if (isset($filters['q'])) $query->where('name', 'like', '%'.$filters['q'].'%');
-        foreach (['city_id', 'attraction_type_id', 'is_active'] as $key) {
-            if (array_key_exists($key, $filters)) $query->where($key, $key === 'is_active' ? (bool) $filters[$key] : $filters[$key]);
-        }
-        return $query;
+        if (isset($data['published_at'])) $data['published_at'] = CarbonImmutable::parse($data['published_at'])->utc();
+        return app(SlugReservationService::class)->update('attraction', $attraction, $data);
+    }
+
+    /** @param array<int, array{attraction_id:int,distance_meters:int}> $items */
+    public function replaceHotelAttractions(Hotel $hotel, array $items): void
+    {
+        DB::transaction(function () use ($hotel, $items): void {
+            $hotel = Hotel::query()->lockForUpdate()->findOrFail($hotel->getKey());
+            $sync = [];
+            foreach (array_values($items) as $order => $item) {
+                $sync[(int) $item['attraction_id']] = ['distance_meters' => (int) $item['distance_meters'], 'sort_order' => $order];
+            }
+            $hotel->attractions()->sync($sync);
+        }, 3);
     }
 }

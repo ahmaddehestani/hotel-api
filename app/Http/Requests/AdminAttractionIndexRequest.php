@@ -7,9 +7,10 @@ class AdminAttractionIndexRequest extends PublicIndexRequest
     public function rules(): array
     {
         return array_merge(parent::rules(), [
-            'city_id' => ['sometimes', 'integer', 'min:1'],
-            'attraction_type_id' => ['sometimes', 'integer', 'min:1'],
+            'attraction_category_id' => ['sometimes', 'integer', 'exists:attraction_categories,id'],
+            'city_id' => ['sometimes', 'integer', 'exists:cities,id'],
             'is_active' => ['sometimes', 'boolean'],
+            'is_published' => ['sometimes', 'boolean'],
         ]);
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Resources\AdminProvinceResource;
 use App\Models\Province;
 use App\Http\Requests\PublicIndexRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class ProvinceController extends ApiBaseController
 {
@@ -21,7 +22,7 @@ class ProvinceController extends ApiBaseController
 
     public function store(ProvinceRequest $request): JsonResponse
     {
-        $province = Province::query()->create($request->validated());
+        $province = app(\App\Services\SlugReservationService::class)->create('province', Province::class, $request->validated());
         $province->load('featuredImageMedia');
 
         return $this->successResponse(AdminProvinceResource::make($province), 'Province created successfully.', 201);
@@ -34,14 +35,14 @@ class ProvinceController extends ApiBaseController
 
     public function update(ProvinceRequest $request, Province $province): JsonResponse
     {
-        $province->update($request->validated());
+        app(\App\Services\GeoHotelSlugService::class)->update($province, $request->validated(), 'province');
         return $this->successResponse(AdminProvinceResource::make($province->refresh()->load('featuredImageMedia')), 'Province updated successfully.');
     }
 
     public function destroy(Province $province): JsonResponse
     {
         if ($province->cities()->exists()) return $this->errorResponse('Province is in use and cannot be deleted.', 409);
-        $province->delete();
+        DB::transaction(fn () => $province->delete());
         return $this->successResponse([], 'Province deleted successfully.');
     }
 }
