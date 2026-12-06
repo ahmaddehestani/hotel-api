@@ -29,7 +29,13 @@ class AutocompleteService
         // Identifiers are constant, never derived from user input. Repeated REPLACE
         // collapses runs of ordinary spaces without changing stored names.
         $column = $query->getModel()->getTable().'.name';
-        $normalized = "TRIM(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE($column, 'ي', 'ی'), 'ك', 'ک'), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '))";
+        $normalized = "REPLACE(REPLACE($column, 'ي', 'ی'), 'ك', 'ک')";
+        foreach (["\t", "\n", "\r", "\u{00A0}", "\u{200B}", "\u{200C}", "\u{200D}", "\u{FEFF}"] as $space) {
+            $normalized = "REPLACE($normalized, '".$space."', ' ')";
+        }
+        // Four passes collapse runs up to sixteen spaces.
+        for ($i = 0; $i < 4; $i++) $normalized = "REPLACE($normalized, '  ', ' ')";
+        $normalized = "TRIM($normalized)";
         return $query->whereRaw("$normalized LIKE ? ESCAPE '!'", ['%'.$escaped.'%'])
             ->orderByRaw("CASE WHEN $normalized = ? THEN 0 WHEN $normalized LIKE ? ESCAPE '!' THEN 1 ELSE 2 END", [$term, $escaped.'%'])
             ->orderBy($column)->orderBy($query->getModel()->getTable().'.id')->limit($limit)->get();
