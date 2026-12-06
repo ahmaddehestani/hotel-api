@@ -35,8 +35,14 @@ use App\Http\Controllers\Api\V1\Admin\FaqBankItemController;
 use App\Http\Controllers\Api\V1\Admin\FaqOwnerController;
 use App\Http\Controllers\Api\V1\LandingCategoryController;
 use App\Http\Controllers\Api\V1\LandingController;
+use App\Http\Controllers\Api\V1\ArticleCategoryController;
+use App\Http\Controllers\Api\V1\ArticleController;
+use App\Http\Controllers\Api\V1\ArticleReviewController;
 use App\Http\Controllers\Api\V1\Admin\LandingCategoryController as AdminLandingCategoryController;
 use App\Http\Controllers\Api\V1\Admin\LandingController as AdminLandingController;
+use App\Http\Controllers\Api\V1\Admin\ArticleCategoryController as AdminArticleCategoryController;
+use App\Http\Controllers\Api\V1\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Api\V1\Admin\ArticleReviewController as AdminArticleReviewController;
 
 Route::get('/health', static function (): JsonResponse {
     return response()->json([
@@ -57,6 +63,11 @@ Route::get('/faqs', [FaqController::class, 'site'])->name('api.v1.faqs.site');
 Route::get('/landing-categories', [LandingCategoryController::class, 'index'])->name('api.v1.landing-categories.index');
 Route::get('/landings', [LandingController::class, 'index'])->name('api.v1.landings.index');
 Route::get('/landings/{landing:slug}', [LandingController::class, 'show'])->name('api.v1.landings.show');
+Route::get('/article-categories', [ArticleCategoryController::class, 'index'])->name('api.v1.article-categories.index');
+Route::get('/articles', [ArticleController::class, 'index'])->name('api.v1.articles.index');
+Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('api.v1.articles.show');
+Route::get('/articles/{article:slug}/reviews', [ArticleReviewController::class, 'index'])->name('api.v1.articles.reviews.index');
+Route::post('/articles/{article:slug}/reviews', [ArticleReviewController::class, 'store'])->name('api.v1.articles.reviews.store');
 Route::get('/hotel-types', [HotelTypeController::class, 'index'])->name('api.v1.hotel-types.index');
 Route::get('/amenity-categories', [AmenityCategoryController::class, 'index'])->name('api.v1.amenity-categories.index');
 Route::get('/amenities', [AmenityController::class, 'index'])->name('api.v1.amenities.index');
@@ -93,11 +104,11 @@ Route::prefix('admin')
         Route::post('/faqs/site/custom', [FaqOwnerController::class, 'storeSiteCustom'])->name('faqs.site.custom.store');
         Route::patch('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'updateSiteCustom'])->name('faqs.site.custom.update');
         Route::delete('/faqs/site/custom/{faq}', [FaqOwnerController::class, 'destroySiteCustom'])->name('faqs.site.custom.destroy');
-        Route::get('/faqs/{scope}/{owner}', [FaqOwnerController::class, 'show'])->where('scope', 'hotel|city|province|landing')->name('faqs.owner.show');
-        Route::put('/faqs/{scope}/{owner}/bank-items', [FaqOwnerController::class, 'replaceBankItems'])->where('scope', 'hotel|city|province|landing')->name('faqs.owner.bank-items.replace');
-        Route::post('/faqs/{scope}/{owner}/custom', [FaqOwnerController::class, 'storeCustom'])->where('scope', 'hotel|city|province|landing')->name('faqs.owner.custom.store');
-        Route::patch('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'updateCustom'])->where('scope', 'hotel|city|province|landing')->name('faqs.owner.custom.update');
-        Route::delete('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'destroyCustom'])->where('scope', 'hotel|city|province|landing')->name('faqs.owner.custom.destroy');
+        Route::get('/faqs/{scope}/{owner}', [FaqOwnerController::class, 'show'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.show');
+        Route::put('/faqs/{scope}/{owner}/bank-items', [FaqOwnerController::class, 'replaceBankItems'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.bank-items.replace');
+        Route::post('/faqs/{scope}/{owner}/custom', [FaqOwnerController::class, 'storeCustom'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.custom.store');
+        Route::patch('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'updateCustom'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.custom.update');
+        Route::delete('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'destroyCustom'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.custom.destroy');
 
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
@@ -112,6 +123,20 @@ Route::prefix('admin')
         Route::apiResource('amenities', AdminAmenityController::class);
         Route::apiResource('landing-categories', AdminLandingCategoryController::class);
         Route::apiResource('landings', AdminLandingController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+        Route::apiResource('article-categories', AdminArticleCategoryController::class);
+        Route::apiResource('articles', AdminArticleController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+        Route::put('/articles/{article}/hotels', [AdminArticleController::class, 'replaceHotels'])->name('articles.hotels.replace');
+        Route::put('/articles/{article}/landings', [AdminArticleController::class, 'replaceLandings'])->name('articles.landings.replace');
+        Route::post('/articles/{article}/featured-image', [AdminArticleController::class, 'storeFeaturedImage'])->name('articles.featured-image.store');
+        Route::delete('/articles/{article}/featured-image', [AdminArticleController::class, 'deleteFeaturedImage'])->name('articles.featured-image.destroy');
+        Route::post('/articles/{article}/content-media', [AdminArticleController::class, 'storeContentMedia'])->name('articles.content-media.store');
+        Route::delete('/articles/{article}/content-media/{media}', [AdminArticleController::class, 'deleteContentMedia'])->name('articles.content-media.destroy');
+        Route::get('/article-reviews', [AdminArticleReviewController::class, 'all'])->name('article-reviews.index');
+        Route::get('/article-reviews/{review}', [AdminArticleReviewController::class, 'show'])->name('article-reviews.show');
+        Route::patch('/article-reviews/{review}', [AdminArticleReviewController::class, 'update'])->name('article-reviews.update');
+        Route::delete('/article-reviews/{review}', [AdminArticleReviewController::class, 'destroy'])->name('article-reviews.destroy');
+        Route::get('/articles/{article}/reviews', [AdminArticleReviewController::class, 'index'])->name('articles.reviews.index');
+        Route::patch('/articles/{article}/reviews/{review}', [AdminArticleReviewController::class, 'updateForArticle'])->name('articles.reviews.update');
         Route::put('/landings/{landing}/hotels', [AdminLandingController::class, 'replaceHotels'])->name('landings.hotels.replace');
         Route::post('/landings/{landing}/featured-image', [AdminLandingController::class, 'storeFeaturedImage'])->name('landings.featured-image.store');
         Route::delete('/landings/{landing}/featured-image', [AdminLandingController::class, 'deleteFeaturedImage'])->name('landings.featured-image.destroy');

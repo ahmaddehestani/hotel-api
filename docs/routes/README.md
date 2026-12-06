@@ -1,10 +1,10 @@
 # فهرست مستند مستقل Routeهای API
 
-برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 11، سورس و آزمون Swagger انتظار ۱۵۰ نام route و ۲۲۲ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
+برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot تاریخی مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 11، سورس و آزمون Swagger انتظار ۱۷۷ نام route و ۲۶۲ عملیات HTTP را دارند (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). این شمارش ایستا است؛ اجرای `SwaggerDocumentationTest` و تولید OpenAPI در این محیط انجام نشده است.
 
 هر route ثبت‌شده یک صفحهٔ Markdown مستقل دارد. مسیرها از `php artisan route:list --path=api` استخراج شده‌اند. صفحهٔ هر endpoint روش، URI، احراز هویت، ورودی، handler و قالب خروجی را ثبت می‌کند. شرح envelope مشترک و نمونهٔ دقیق Resourceها در [`../API-CONVENTIONS.md`](../API-CONVENTIONS.md) است؛ فهرست کلی نیز در `../API.md` آمده است.
 
-در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده، Phase 10 پنج و Phase 11 شانزده route نام‌گذاری‌شده افزوده‌اند. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
+در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده، Phase 10 پنج و Phase 11 شانزده و Phase 12 بیست‌وهفت route نام‌گذاری‌شده افزوده‌اند. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
 
 | Route name | روش | URI | مستند مستقل |
 |---|---|---|---|
@@ -171,3 +171,35 @@
 | `api.v1.admin.landings.hotels.replace` | `PUT` | `/api/v1/admin/landings/{landing}/hotels` | [api-v1-admin-landings-hotels-replace.md](api-v1-admin-landings-hotels-replace.md) |
 | `api.v1.admin.landings.featured-image.store` | `POST` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-store.md](api-v1-admin-landings-featured-image-store.md) |
 | `api.v1.admin.landings.featured-image.destroy` | `DELETE` | `/api/v1/admin/landings/{landing}/featured-image` | [api-v1-admin-landings-featured-image-destroy.md](api-v1-admin-landings-featured-image-destroy.md) |
+
+## Article و Article Reviews — Phase 12
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.article-categories.index` | `GET / HEAD` | `/api/v1/article-categories` | [api-v1-api-v1-article-categories-index.md](api-v1-api-v1-article-categories-index.md) |
+| `api.v1.articles.index` | `GET / HEAD` | `/api/v1/articles` | [api-v1-api-v1-articles-index.md](api-v1-api-v1-articles-index.md) |
+| `api.v1.articles.show` | `GET / HEAD` | `/api/v1/articles/{article}` | [api-v1-api-v1-articles-show.md](api-v1-api-v1-articles-show.md) |
+| `api.v1.articles.reviews.index` | `GET / HEAD` | `/api/v1/articles/{article}/reviews` | [api-v1-api-v1-articles-reviews-index.md](api-v1-api-v1-articles-reviews-index.md) |
+| `api.v1.articles.reviews.store` | `POST` | `/api/v1/articles/{article}/reviews` | [api-v1-api-v1-articles-reviews-store.md](api-v1-api-v1-articles-reviews-store.md) |
+| `api.v1.admin.article-categories.index` | `GET / HEAD` | `/api/v1/admin/article-categories` | [api-v1-api-v1-admin-article-categories-index.md](api-v1-api-v1-admin-article-categories-index.md) |
+| `api.v1.admin.article-categories.store` | `POST` | `/api/v1/admin/article-categories` | [api-v1-api-v1-admin-article-categories-store.md](api-v1-api-v1-admin-article-categories-store.md) |
+| `api.v1.admin.article-categories.show` | `GET / HEAD` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-show.md](api-v1-api-v1-admin-article-categories-show.md) |
+| `api.v1.admin.article-categories.update` | `PUT / PATCH` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-update.md](api-v1-api-v1-admin-article-categories-update.md) |
+| `api.v1.admin.article-categories.destroy` | `DELETE` | `/api/v1/admin/article-categories/{article_category}` | [api-v1-api-v1-admin-article-categories-destroy.md](api-v1-api-v1-admin-article-categories-destroy.md) |
+| `api.v1.admin.articles.index` | `GET / HEAD` | `/api/v1/admin/articles` | [api-v1-api-v1-admin-articles-index.md](api-v1-api-v1-admin-articles-index.md) |
+| `api.v1.admin.articles.store` | `POST` | `/api/v1/admin/articles` | [api-v1-api-v1-admin-articles-store.md](api-v1-api-v1-admin-articles-store.md) |
+| `api.v1.admin.articles.show` | `GET / HEAD` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-show.md](api-v1-api-v1-admin-articles-show.md) |
+| `api.v1.admin.articles.update` | `PUT / PATCH` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-update.md](api-v1-api-v1-admin-articles-update.md) |
+| `api.v1.admin.articles.destroy` | `DELETE` | `/api/v1/admin/articles/{article}` | [api-v1-api-v1-admin-articles-destroy.md](api-v1-api-v1-admin-articles-destroy.md) |
+| `api.v1.admin.articles.hotels.replace` | `PUT` | `/api/v1/admin/articles/{article}/hotels` | [api-v1-api-v1-admin-articles-hotels-replace.md](api-v1-api-v1-admin-articles-hotels-replace.md) |
+| `api.v1.admin.articles.landings.replace` | `PUT` | `/api/v1/admin/articles/{article}/landings` | [api-v1-api-v1-admin-articles-landings-replace.md](api-v1-api-v1-admin-articles-landings-replace.md) |
+| `api.v1.admin.articles.featured-image.store` | `POST` | `/api/v1/admin/articles/{article}/featured-image` | [api-v1-api-v1-admin-articles-featured-image-store.md](api-v1-api-v1-admin-articles-featured-image-store.md) |
+| `api.v1.admin.articles.featured-image.destroy` | `DELETE` | `/api/v1/admin/articles/{article}/featured-image` | [api-v1-api-v1-admin-articles-featured-image-destroy.md](api-v1-api-v1-admin-articles-featured-image-destroy.md) |
+| `api.v1.admin.articles.content-media.store` | `POST` | `/api/v1/admin/articles/{article}/content-media` | [api-v1-api-v1-admin-articles-content-media-store.md](api-v1-api-v1-admin-articles-content-media-store.md) |
+| `api.v1.admin.articles.content-media.destroy` | `DELETE` | `/api/v1/admin/articles/{article}/content-media/{media}` | [api-v1-api-v1-admin-articles-content-media-destroy.md](api-v1-api-v1-admin-articles-content-media-destroy.md) |
+| `api.v1.admin.article-reviews.index` | `GET / HEAD` | `/api/v1/admin/article-reviews` | [api-v1-api-v1-admin-article-reviews-index.md](api-v1-api-v1-admin-article-reviews-index.md) |
+| `api.v1.admin.article-reviews.show` | `GET / HEAD` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-show.md](api-v1-api-v1-admin-article-reviews-show.md) |
+| `api.v1.admin.article-reviews.update` | `PATCH` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-update.md](api-v1-api-v1-admin-article-reviews-update.md) |
+| `api.v1.admin.article-reviews.destroy` | `DELETE` | `/api/v1/admin/article-reviews/{review}` | [api-v1-api-v1-admin-article-reviews-destroy.md](api-v1-api-v1-admin-article-reviews-destroy.md) |
+| `api.v1.admin.articles.reviews.index` | `GET / HEAD` | `/api/v1/admin/articles/{article}/reviews` | [api-v1-api-v1-admin-articles-reviews-index.md](api-v1-api-v1-admin-articles-reviews-index.md) |
+| `api.v1.admin.articles.reviews.update` | `PATCH` | `/api/v1/admin/articles/{article}/reviews/{review}` | [api-v1-api-v1-admin-articles-reviews-update.md](api-v1-api-v1-admin-articles-reviews-update.md) |

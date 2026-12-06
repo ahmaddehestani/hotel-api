@@ -2,7 +2,7 @@
 
 ## وضعیت این مستند
 
-این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل، FAQ و Landing Pages در API وجود دارند. FAQ به هتل، شهر، استان و لندینگ متصل است؛ اتصال مقاله در Phase 12 انجام می‌شود.
+این سند وضعیت backend را از API قابل‌فراخوانی جدا می‌کند. endpoint سلامت، routeهای عمومی، مدیریت جغرافیا و هتل، قیمت‌گذاری، نظر هتل، FAQ، Landing Pages و Articles/Article Reviews در API وجود دارند. FAQ به هتل، شهر، استان، لندینگ و مقاله متصل است.
 
 برای هر route ثبت‌شده یک صفحهٔ Markdown مستقل در [docs/routes/README.md](routes/README.md) وجود دارد. Swagger UI و OpenAPI 3.1 نیز برای مرور قراردادها فراهم شده‌اند؛ روش دسترسی و تولید در [docs/SWAGGER.md](SWAGGER.md) آمده است. Markdown مستقل هر route همچنان مرجع جزئیات endpoint است.
 
@@ -484,7 +484,7 @@ endpoint سلامت پاسخ HTTP `200` با این ساختار برمی‌گر
 
 ## FAQ (Phase 10)
 
-بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی برای Hotel، City، Province، Landing و مالک ثابت سایت فعال است؛ Article پس از ایجاد مدل در Phase 12 به owner whitelist افزوده می‌شود. جاذبه و اتاق scope ندارند.
+بانک مادر شش scope ثابت `hotel`, `article`, `landing`, `city`, `province`, `site` دارد. تخصیص واقعی و سؤال اختصاصی برای Hotel، City، Province، Landing، Article و مالک ثابت سایت فعال است. جاذبه و اتاق scope ندارند.
 
 - عمومی سایت: `GET /api/v1/faqs`
 - FAQ هتل و شهر در جزئیات عمومی فعلی و FAQ استان در `GET /api/v1/provinces/{province:slug}`
@@ -503,6 +503,25 @@ LandingCategory مستقل از دسته‌بندی مقاله و جاذبه ا�
 
 `content` در زمان ذخیره با Stevebauman Purify و allowlist پروژه پاک‌سازی می‌شود؛ حفظ markup مجاز شامل پاراگراف، تیتر، فهرست، تأکید، نقل‌قول، لینک و تصویر است و script، handler، iframe، CSS و scheme ناامن حذف/رد می‌شوند. تصویر شاخص از Media Library و collection تک‌فایلی استفاده می‌کند و فایل از نظر محتوای واقعی اعتبارسنجی می‌شود.
 
-FAQ از scope موجود `landing` استفاده می‌کند: ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال با ترتیب مستقل ارائه می‌شود؛ حذف Landing فقط تخصیص و FAQهای اختصاصی همان مالک را پاک می‌کند و سؤال مادر مشترک باقی می‌ماند. تغییر slug در این فاز slug قبلی را در `landing_slug_histories` نگه می‌دارد؛ پاسخ 301 و مدل SEO مشترک متعلق به Phase 14 است. اتصال article و Homepage API نیز در Phase 12 و 17 انجام می‌شود.
+FAQ از scope موجود `landing` استفاده می‌کند: ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال با ترتیب مستقل ارائه می‌شود؛ حذف Landing فقط تخصیص و FAQهای اختصاصی همان مالک را پاک می‌کند و سؤال مادر مشترک باقی می‌ماند. تغییر slug در این فاز slug قبلی را در `landing_slug_histories` نگه می‌دارد؛ پاسخ 301 و مدل SEO مشترک متعلق به Phase 14 است. اتصال مقاله به Landing در Phase 12 انجام شده و Homepage API در Phase 17 ساخته می‌شود.
 
 تمام routeهای افزوده‌شده صفحهٔ مستقل در [docs/routes/README.md](routes/README.md) دارند. اجرای PHPUnit و Swagger generation در محیط فعلی انجام نشد (PHP/Composer/vendor موجود نیستند).
+
+
+## مقالات و نظرات مقاله — Phase 12
+
+API عمومی دسته‌بندی‌های فعال را از `GET /api/v1/article-categories` و فهرست منتشرشده را از `GET /api/v1/articles` ارائه می‌کند. فهرست از `category_id`, `q`, `title`, `excerpt`, `page` و `per_page` پشتیبانی می‌کند؛ `title` و `excerpt` فیلترهای جداگانه‌اند و `q` فقط عنوان یا excerpt را جست‌وجو می‌کند. جزئیات با `GET /api/v1/articles/{slug}` است؛ مقاله باید فعال، زمان انتشارش رسیده و دسته‌اش فعال باشد. پیش‌نویس یا محتوای غیرعمومی 404 می‌دهد.
+
+مدیریت دسته‌بندی و مقاله زیر `/api/v1/admin/article-categories` و `/api/v1/admin/articles` با Sanctum و نقش `admin` انجام می‌شود. دسته‌بندی مقاله مستقل از LandingCategory است و حذف دستهٔ دارای مقاله با 409 رد می‌شود. هر Article یک دسته و User نویسنده دارد، Tag ندارد و تغییر slug، مقدار قبلی را در `article_slug_histories` ذخیره می‌کند؛ Redirect واقعی و schema کامل SEO در Phase 14 است. نویسندهٔ عمومی فقط `id` و `name` دارد.
+
+HTML مقاله با Purify پاک‌سازی می‌شود. imageهای محتوا فقط وقتی در خروجی باقی می‌مانند که URL متعلق به رسانهٔ collection `content` همان Article باشد؛ endpointهای مدیریت رسانه درون‌محتوا GIF معتبر را هم می‌پذیرند. سقف فعلی فنی برابر ۴ MiB است و از سقف عمومی تصویر پروژه استفاده می‌کند؛ این یک تصمیم تجاری جدید نیست. تصویر شاخص GIF نمی‌پذیرد. مقالهٔ عمومی هتل‌های منتخب فعال/منتشرشده و Landingهای منتخب قابل انتشار را با ترتیب دستی ارائه می‌کند؛ انتخاب‌های پنهان در API مدیریت باقی می‌مانند. API کامل Homepage، embed template و آمار views اضافه نشده‌اند.
+
+FAQ مقاله از owner scope موجود `article` استفاده می‌کند؛ جدول FAQ جدیدی ایجاد نشده است. خروجی جزئیات ابتدا بانک مادر فعال و سپس سؤال اختصاصی فعال را طبق ترتیب FAQ برمی‌گرداند.
+
+### Article Reviews
+
+`GET /api/v1/articles/{slug}/reviews` فقط نظرهای approved را صفحه‌بندی می‌کند (پیش‌فرض ۲۰ و سقف ۵۰). `POST` عمومی بدون عضویت، نام، موبایل E.164، rating صحیح ۱..۵ و body plain text می‌گیرد؛ email اختیاری و نظر جدید pending است. `average_rating` و `review_count` فقط از approvedها محاسبه می‌شوند؛ بدون نظر تأییدشده مقدار average برابر null و count برابر صفر است. موبایل و email هیچ‌گاه در API عمومی برگردانده نمی‌شوند.
+
+مدیریت سراسری در `/api/v1/admin/article-reviews` و مدیریت nested در `/api/v1/admin/articles/{article}/reviews` است. مدیر می‌تواند نام، امتیاز، متن، وضعیت سه‌گانه و پاسخ متن ساده را مدیریت یا نظر را حذف کند؛ mobile/email در ورودی تغییر مدیر وجود ندارند. ثبت مقاله از `ReviewSubmissionService` Phase 09 استفاده می‌کند؛ کلید deduplication با `reviewable_type=article` از hotel مستقل است، HMAC می‌شود و claim پس از حذف نظر تا پایان TTL باقی می‌ماند. محدودیت IP موجود مشترک است و IP خام ذخیره نمی‌شود.
+
+فهرست دقیق routeها در `docs/routes/README.md` و صفحات مستقل Article و ArticleReview قرار دارد؛ رفتار تست اجرا‌نشده در گزارش `PHASE-12-ARTICLES-REVIEWS.md` ثبت شده است.

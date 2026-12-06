@@ -38,6 +38,12 @@ use OpenApi\Spec as OA;
 #[OA\Tag(name: 'Admin / Landings')]
 #[OA\Tag(name: 'Public / Landing Categories')]
 #[OA\Tag(name: 'Public / Landings')]
+#[OA\Tag(name: 'Admin / Article Categories')]
+#[OA\Tag(name: 'Admin / Articles')]
+#[OA\Tag(name: 'Admin / Article Reviews')]
+#[OA\Tag(name: 'Public / Article Categories')]
+#[OA\Tag(name: 'Public / Articles')]
+#[OA\Tag(name: 'Public / Article Reviews')]
 final class ApiDefinition
 {
 }
