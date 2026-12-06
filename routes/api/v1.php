@@ -7,6 +7,9 @@ use App\Http\Controllers\Api\V1\AmenityController;
 use App\Http\Controllers\Api\V1\CityController;
 use App\Http\Controllers\Api\V1\HotelController;
 use App\Http\Controllers\Api\V1\HotelReviewController;
+use App\Http\Controllers\Api\V1\PricingController;
+use App\Http\Controllers\Api\V1\Admin\DailyPriceController;
+use App\Http\Controllers\Api\V1\Admin\ChildAgeRangeController;
 use App\Http\Controllers\Api\V1\ProvinceController;
 use App\Http\Controllers\Api\V1\HotelTypeController;
 use App\Http\Controllers\Api\V1\RoomController;
@@ -48,6 +51,8 @@ Route::get('/amenities', [AmenityController::class, 'index'])->name('api.v1.amen
 Route::get('/hotels', [HotelController::class, 'index'])->name('api.v1.hotels.index');
 Route::get('/hotels/{hotel:slug}', [HotelController::class, 'show'])->name('api.v1.hotels.show');
 Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('api.v1.rooms.show');
+Route::get('/meal-plans/{mealPlan}/calendar', [PricingController::class, 'calendar'])->name('api.v1.meal-plans.calendar');
+Route::get('/meal-plans/{mealPlan}/quote', [PricingController::class, 'quote'])->name('api.v1.meal-plans.quote');
 Route::get('/hotels/{hotel:slug}/reviews', [HotelReviewController::class, 'index'])->name('api.v1.hotels.reviews.index');
 
 Route::post('/admin/auth/login', [AdminAuthController::class, 'login'])
@@ -102,6 +107,14 @@ Route::prefix('admin')
         Route::put('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}', [RoomMealPlanController::class, 'update'])->name('hotels.rooms.meal-plans.update');
         Route::patch('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}', [RoomMealPlanController::class, 'update'])->name('hotels.rooms.meal-plans.patch');
         Route::delete('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}', [RoomMealPlanController::class, 'destroy'])->name('hotels.rooms.meal-plans.destroy');
+
+        Route::get('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices', [DailyPriceController::class, 'index'])->name('hotels.rooms.meal-plans.daily-prices.index');
+        Route::patch('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk', [DailyPriceController::class, 'bulkUpdate'])->name('hotels.rooms.meal-plans.daily-prices.bulk-update');
+        Route::delete('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk', [DailyPriceController::class, 'bulkDestroy'])->name('hotels.rooms.meal-plans.daily-prices.bulk-destroy');
+        Route::patch('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}', [DailyPriceController::class, 'update'])->name('hotels.rooms.meal-plans.daily-prices.update');
+        Route::delete('/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}', [DailyPriceController::class, 'destroy'])->name('hotels.rooms.meal-plans.daily-prices.destroy');
+
+        Route::apiResource('hotels.child-age-ranges', ChildAgeRangeController::class)->parameters(['child-age-ranges' => 'ageRange']);
 
         Route::post('/hotels/{hotel}/amenities/{amenity}', [HotelAmenityController::class, 'attachHotel'])->name('hotels.amenities.attach');
         Route::delete('/hotels/{hotel}/amenities/{amenity}', [HotelAmenityController::class, 'detachHotel'])->name('hotels.amenities.detach');

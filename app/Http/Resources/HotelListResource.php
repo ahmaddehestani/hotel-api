@@ -21,6 +21,10 @@ class HotelListResource extends JsonResource
             'is_hunt' => (bool) $this->is_hunt,
             'average_rating' => $rating === null ? null : round((float) $rating, 2),
             'reviews_count' => $this->approved_reviews_count,
+            'display_price' => $this->display_price_raw === null ? null : (int) round((float) $this->display_price_raw, 0, PHP_ROUND_HALF_UP),
+            'price_basis' => $this->price_basis,
+            'total_price' => $this->total_price === null ? null : (int) $this->total_price,
+            'room_meal_plan_id' => $this->display_room_meal_plan_id === null ? null : (int) $this->display_room_meal_plan_id,
         ];
     }
 }
