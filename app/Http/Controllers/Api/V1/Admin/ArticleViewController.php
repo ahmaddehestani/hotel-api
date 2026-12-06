@@ -14,9 +14,12 @@ class ArticleViewController extends ApiBaseController
     {
         $filters = $request->validate([
             'from' => ['sometimes', 'date_format:Y-m-d'],
-            'to' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:from'],
+            'to' => ['sometimes', 'date_format:Y-m-d'],
             'group_by' => ['sometimes', 'in:day,month,year'],
         ]);
+        if (isset($filters['from'], $filters['to']) && $filters['to'] < $filters['from']) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['to' => 'The end date must not precede the start date.']);
+        }
         $query = ArticleDailyView::query()->where('article_id', $article->id);
         if (isset($filters['from'])) $query->whereDate('date', '>=', $filters['from']);
         if (isset($filters['to'])) $query->whereDate('date', '<=', $filters['to']);
@@ -27,6 +30,7 @@ class ArticleViewController extends ApiBaseController
             ->map(fn ($items, $date) => ['date' => (string) $date, 'views' => $items->sum('views')])->values();
         return $this->successResponse([
             'total_views' => (int) ArticleDailyView::query()->where('article_id', $article->id)->sum('views'),
+            'period_views' => (int) $rows->sum('views'),
             'aggregated_views' => $groups, 'period' => $period,
             'date_range' => ['from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null],
         ], 'Article views retrieved.');

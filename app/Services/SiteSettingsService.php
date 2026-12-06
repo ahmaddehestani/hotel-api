@@ -12,7 +12,8 @@ class SiteSettingsService
 
     public function read(): SiteSetting
     {
-        return Cache::remember(self::CACHE_KEY, 300, fn () => SiteSetting::query()->with('media')->find(1) ?? new SiteSetting());
+        // Read directly to avoid stale cache repopulation racing with a write.
+        return SiteSetting::query()->with('media')->find(1) ?? new SiteSetting();
     }
 
     public function update(array $values): SiteSetting
