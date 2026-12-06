@@ -2,7 +2,7 @@
 
 ## Current Implementation Snapshot پس از Phase 13
 
-- **Baseline:** شاخه `phase/13-tourist-attractions` از SHA مبنای تأییدشدهٔ `b59e188a89d4256a29858abb5149e579623817bf` ساخته شد. پیاده‌سازی Phase 13 روی همین شاخه انجام شده و هنوز در PR/master ادغام نشده است.
+- **Baseline:** شاخه `phase/13-tourist-attractions` از SHA مبنای تأییدشدهٔ `b59e188a89d4256a29858abb5149e579623817bf` ساخته شد. پیاده‌سازی Phase 13 از طریق PR شمارهٔ ۱۱ با squash در SHA `1aa83ed22562f2953caa78dbc581359a30345de9` در master ادغام شده است.
 - **Current Implementation:** دستهٔ مستقل جاذبه، جاذبه، تاریخچهٔ slug، رسانهٔ شاخص/گالری، انتشار عمومی، جست‌وجو، فیلتر دسته/شهر/استان، API عمومی/مدیریتی و ارتباط دستی هتل-جاذبه با فاصله و ترتیب پیاده‌سازی شده‌اند.
 - **Target Requirements Compliance:** PARTIAL تا اجرای runtime؛ مختصات/نقشه همچنان OPEN-010، SEO/Redirect کامل به Phase 14، و Homepage/Sitemap به فازهای بعدی واگذار شده‌اند. FAQ و Review برای جاذبه عمداً وجود ندارند.
 - **شمارش ایستا پس از تغییرات:** ۱۹۶ route نام‌گذاری‌شده و ۲۹۰ عملیات OpenAPI مورد انتظار (۲۶۲ قبلی + ۲۸ روش Phase 13)، ۲۵ Migration، ۳۰ Model و ۱۶۹ تست تعریف‌شده در سورس. آمار Route/OpenAPI با PHP/Route Collection یا Generator زنده تأیید نشده است.
