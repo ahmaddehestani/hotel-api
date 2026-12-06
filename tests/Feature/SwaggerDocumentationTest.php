@@ -113,13 +113,13 @@ class SwaggerDocumentationTest extends TestCase
             'AmenityCategoryWriteRequest', 'AmenityCategoryUpdateRequest', 'AmenityWriteRequest', 'AmenityUpdateRequest',
             'GalleryCategoryWriteRequest', 'GalleryCategoryUpdateRequest', 'HotelWriteRequest', 'HotelUpdateRequest',
             'RoomWriteRequest', 'RoomUpdateRequest', 'MealPlanWriteRequest', 'MealPlanUpdateRequest',
-            'HotelPolicyWriteRequest', 'HotelPolicyUpdateRequest', 'HotelReviewUpdateRequest', 'GalleryReorderRequest',
+            'HotelPolicyWriteRequest', 'HotelPolicyUpdateRequest', 'HotelReviewStoreRequest', 'HotelReviewUpdateRequest', 'GalleryReorderRequest',
             'AmenityCategoryResource', 'AmenityResource', 'CityResource', 'CityDetailResource', 'AdminCityResource', 'ProvinceResource',
             'AdminProvinceResource', 'HotelTypeResource', 'AdminHotelTypeResource', 'StreetResource', 'AdminStreetResource',
             'MediaResource', 'GalleryCategoryResource', 'AdminGalleryCategoryResource', 'GalleryMediaResource',
             'HotelPolicyResource', 'AdminHotelPolicyResource', 'RoomMealPlanResource', 'AdminRoomMealPlanResource',
             'RoomResource', 'HotelListResource', 'HotelResource', 'AdminHotelResource', 'HotelReviewResource',
-            'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource',
+            'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource', 'ApiSuccessHotelReviewResource',
             'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'RoomDailyChildPriceResource', 'PriceCalendarDay', 'PriceCalendarData', 'PriceQuoteData',
             'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
             'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
@@ -147,7 +147,7 @@ class SwaggerDocumentationTest extends TestCase
                     $operation['parameters'] ?? [],
                     fn (array $parameter): bool => $parameter['in'] === 'query'
                         && in_array($parameter['name'], [
-                            'q', 'per_page', 'is_approved', 'is_hunt', 'is_active', 'is_published',
+                            'q', 'per_page', 'status', 'rating', 'mobile', 'date_from', 'date_to', 'is_hunt', 'is_active', 'is_published',
                             'city_id', 'hotel_type_id', 'meal_plan', 'category_id', 'star_rating', 'min_price', 'max_price', 'check_in', 'check_out', 'sort_by', 'from', 'to',
                             'is_featured_homepage', 'is_featured_blog',
                         ], true)
@@ -205,7 +205,7 @@ class SwaggerDocumentationTest extends TestCase
             array_filter($spec['paths']['/api/v1/admin/hotels/{hotel}/reviews']['get']['parameters'], fn (array $parameter): bool => $parameter['in'] === 'query'),
             'name'
         );
-        $this->assertContains('is_approved', $reviewQueryNames);
+        $this->assertContains('status', $reviewQueryNames);
     }
 
     public function test_success_responses_use_route_specific_resource_envelopes(): void

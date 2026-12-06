@@ -10,7 +10,7 @@ L5-Swagger نسخهٔ `12.0.1` و swagger-php نسخهٔ `7.11.0` در `composer
 - خروجی‌های موفق به envelope و Laravel Resource متناظر متصل‌اند؛ خروجی‌های صفحه‌بندی‌شده، collectionهای معمولی، پاسخ خالی، سلامت و ورود مدیر schemaهای جدا دارند.
 - `HEAD` پاسخ بدنه‌دار اعلام نمی‌کند. `ApiPaginatedEnvelope` از `PaginationLinks` و `PaginationMeta` با فیلدهای Laravel paginator استفاده می‌کند.
 - برای Requestهای دارای JSON، schemaهای ایجاد و ویرایش جدا هستند؛ فیلدهای اجباری ایجاد به‌عنوان required در schema و فیلدهای ویرایش اختیاری‌اند. مقدارهای nullable با نوع `null` در OpenAPI 3.1 مشخص شده‌اند. شناسه‌هایی که از route تزریق می‌شوند در body قرار نگرفته‌اند.
-- Form Request ثبت نظر عمومی در spec نیامده، چون هنوز route ثبت نظر وجود ندارد. Uploadهای رسانه مطابق Form Requestها multipart هستند.
+- Form Request ثبت عمومی نظر و schemaهای moderation در `Phase09ReviewOperations.php` ثبت شده‌اند. API ثبت نظر JSON است؛ routeهای آپلود رسانه مطابق Form Requestها multipart هستند.
 - مستندهای مستقل Markdown حفظ شده‌اند. در شمارش ایستا ۲۶ صفحه از ۹۸ صفحهٔ route نمونهٔ JSON داشتند؛ برای routeهای بی‌نمونه، نمونهٔ ساختگی اضافه نشده است.
 - Route Collection زنده و تولید نهایی JSON باید در محیط PHP پروژه با Feature Test بررسی شوند؛ تا اجرای آن‌ها، صحت runtime و فایل فعلی `storage/api-docs/api-docs.json` تأییدشده نیست.
 
@@ -68,4 +68,4 @@ php artisan test --filter=SwaggerDocumentationTest
 
 ## قیمت‌گذاری Phase 08
 
-عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.
+عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. عملیات و schemaهای نظرات عمومی/مدیریتی در `Phase09ReviewOperations.php` قرار دارند و `HotelReviewResource` اطلاعات تماس را افشا نمی‌کند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.

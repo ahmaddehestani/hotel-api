@@ -54,6 +54,7 @@ Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('api.v1.rooms
 Route::get('/meal-plans/{mealPlan}/calendar', [PricingController::class, 'calendar'])->name('api.v1.meal-plans.calendar');
 Route::get('/meal-plans/{mealPlan}/quote', [PricingController::class, 'quote'])->name('api.v1.meal-plans.quote');
 Route::get('/hotels/{hotel:slug}/reviews', [HotelReviewController::class, 'index'])->name('api.v1.hotels.reviews.index');
+Route::post('/hotels/{hotel:slug}/reviews', [HotelReviewController::class, 'store'])->name('api.v1.hotels.reviews.store');
 
 Route::post('/admin/auth/login', [AdminAuthController::class, 'login'])
     ->middleware('throttle:5,1')
@@ -139,4 +140,8 @@ Route::prefix('admin')
 
         Route::get('/hotels/{hotel}/reviews', [AdminHotelReviewController::class, 'index'])->name('hotels.reviews.index');
         Route::patch('/hotels/{hotel}/reviews/{review}', [AdminHotelReviewController::class, 'update'])->name('hotels.reviews.update');
+        Route::get('/hotel-reviews', [AdminHotelReviewController::class, 'all'])->name('hotel-reviews.index');
+        Route::get('/hotel-reviews/{review}', [AdminHotelReviewController::class, 'show'])->name('hotel-reviews.show');
+        Route::patch('/hotel-reviews/{review}', [AdminHotelReviewController::class, 'updateAny'])->name('hotel-reviews.update');
+        Route::delete('/hotel-reviews/{review}', [AdminHotelReviewController::class, 'destroy'])->name('hotel-reviews.destroy');
     });
