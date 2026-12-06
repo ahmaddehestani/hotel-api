@@ -35,6 +35,7 @@ class RoomRequest extends ApiFormRequest
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:4294967295'],
             'meal_plans' => $this->isMethod('POST') ? ['required', 'array', 'min:1', 'max:20'] : ['prohibited'],
             'meal_plans.*.meal_plan_type' => ['required', 'string', Rule::enum(MealPlanType::class), 'distinct:strict'],
+            'meal_plans.*.base_price' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:9000000000000000'],
             'meal_plans.*.is_active' => ['sometimes', 'boolean'],
             'meal_plans.*.sort_order' => ['sometimes', 'integer', 'min:0', 'max:4294967295'],
         ];

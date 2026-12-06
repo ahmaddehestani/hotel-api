@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(98, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(110, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -120,6 +120,9 @@ class SwaggerDocumentationTest extends TestCase
             'HotelPolicyResource', 'AdminHotelPolicyResource', 'RoomMealPlanResource', 'AdminRoomMealPlanResource',
             'RoomResource', 'HotelListResource', 'HotelResource', 'AdminHotelResource', 'HotelReviewResource',
             'AdminHotelReviewResource', 'AdminUserResource', 'SessionResource',
+            'RoomDailyPriceResource', 'HotelChildAgeRangeResource', 'RoomDailyChildPriceResource', 'PriceCalendarDay', 'PriceCalendarData', 'PriceQuoteData',
+            'DailyPriceWriteRequest', 'BulkPriceWriteRequest', 'ChildAgeRangeWriteRequest', 'ChildAgeRangeUpdateRequest',
+            'ApiSuccessPriceCalendar', 'ApiSuccessPriceQuote', 'ApiSuccessRoomDailyPriceResource', 'ApiSuccessHotelChildAgeRangeResource', 'ApiPaginatedHotelChildAgeRangeResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
         }
@@ -145,7 +148,7 @@ class SwaggerDocumentationTest extends TestCase
                     fn (array $parameter): bool => $parameter['in'] === 'query'
                         && in_array($parameter['name'], [
                             'q', 'per_page', 'is_approved', 'is_hunt', 'is_active', 'is_published',
-                            'city_id', 'hotel_type_id', 'meal_plan', 'category_id',
+                            'city_id', 'hotel_type_id', 'meal_plan', 'category_id', 'star_rating', 'min_price', 'max_price', 'check_in', 'check_out', 'sort_by', 'from', 'to',
                             'is_featured_homepage', 'is_featured_blog',
                         ], true)
                 );

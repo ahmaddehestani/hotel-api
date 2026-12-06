@@ -24,6 +24,7 @@ class RoomManagementService
             $room->mealPlans()->createMany(array_map(static fn (array $plan): array => [
                 'name' => $plan['meal_plan_type'], 'description' => null,
                 'meal_plan_type' => $plan['meal_plan_type'], 'is_active' => $plan['is_active'] ?? true,
+                'base_price' => $plan['base_price'] ?? null,
                 'sort_order' => $plan['sort_order'] ?? 0,
             ], $plans));
             return $room->load(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')]);
@@ -62,6 +63,9 @@ class RoomManagementService
             $lockedPlan = $lockedRoom->mealPlans()->whereKey($mealPlan->getKey())->lockForUpdate()->firstOrFail();
             unset($data['room_id']);
             if (array_key_exists('meal_plan_type', $data)) $data['name'] = $data['meal_plan_type'];
+            if ($lockedPlan->first_priced_at !== null && isset($data['meal_plan_type']) && $data['meal_plan_type'] !== $lockedPlan->meal_plan_type->value) {
+                throw ValidationException::withMessages(['meal_plan_type' => 'A meal plan with pricing history cannot change its type.']);
+            }
             $lockedPlan->fill($data);
             if ($lockedRoom->is_active && $lockedPlan->is_active === false && $lockedPlan->isDirty('is_active') && $lockedRoom->mealPlans()->where('is_active', true)->count() <= 1) {
                 throw ValidationException::withMessages(['is_active' => 'An active room must keep at least one active meal plan.']);
@@ -76,6 +80,7 @@ class RoomManagementService
         DB::transaction(function () use ($room, $mealPlan): void {
             $lockedRoom = Room::query()->lockForUpdate()->findOrFail($room->getKey());
             $plan = $lockedRoom->mealPlans()->whereKey($mealPlan->getKey())->lockForUpdate()->firstOrFail();
+            if ($plan->first_priced_at !== null) throw ValidationException::withMessages(['meal_plan' => 'A meal plan with pricing history cannot be deleted.']);
             if ($lockedRoom->mealPlans()->count() <= 1) throw ValidationException::withMessages(['meal_plans' => 'A room must keep at least one meal plan.']);
             if ($lockedRoom->is_active && $plan->is_active && $lockedRoom->mealPlans()->where('is_active', true)->count() <= 1) {
                 throw ValidationException::withMessages(['meal_plans' => 'An active room must keep at least one active meal plan.']);

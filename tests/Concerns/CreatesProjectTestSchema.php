@@ -184,12 +184,47 @@ trait CreatesProjectTestSchema
             $table->string('name');
             $table->text('description')->nullable();
             $table->string('meal_plan_type', 32);
+            $table->unsignedBigInteger('base_price')->nullable();
+            $table->timestamp('first_priced_at')->nullable();
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
             $table->unique(['room_id', 'name']);
             $table->unique(['room_id', 'meal_plan_type'], 'room_meal_plans_room_type_unique');
             $table->index(['room_id', 'is_active', 'sort_order', 'id'], 'room_meal_plans_visibility_order_index');
+        });
+
+        Schema::create('room_daily_prices', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('room_meal_plan_id')->constrained('room_meal_plans')->restrictOnDelete();
+            $table->date('date');
+            $table->unsignedBigInteger('original_price');
+            $table->unsignedBigInteger('final_price');
+            $table->unsignedBigInteger('extra_person_price')->nullable();
+            $table->timestamps();
+            $table->unique(['room_meal_plan_id', 'date'], 'room_daily_prices_plan_date_unique');
+            $table->index(['date', 'room_meal_plan_id'], 'room_daily_prices_date_plan_index');
+        });
+
+        Schema::create('hotel_child_age_ranges', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('hotel_id')->constrained()->restrictOnDelete();
+            $table->unsignedSmallInteger('min_age');
+            $table->unsignedSmallInteger('max_age');
+            $table->timestamps();
+            $table->unique(['hotel_id', 'min_age', 'max_age'], 'hotel_child_age_ranges_span_unique');
+        });
+
+        Schema::create('room_daily_child_prices', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('room_daily_price_id')->constrained('room_daily_prices')->cascadeOnDelete();
+            $table->foreignId('age_range_id')->nullable()->constrained('hotel_child_age_ranges')->nullOnDelete();
+            $table->unsignedSmallInteger('min_age');
+            $table->unsignedSmallInteger('max_age');
+            $table->unsignedBigInteger('price');
+            $table->timestamps();
+            $table->unique(['room_daily_price_id', 'min_age', 'max_age'], 'room_daily_child_price_span_unique');
+            $table->index(['age_range_id'], 'room_daily_child_prices_age_range_index');
         });
 
         Schema::create('amenity_hotel', function (Blueprint $table): void {

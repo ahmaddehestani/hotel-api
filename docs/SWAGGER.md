@@ -6,7 +6,7 @@ L5-Swagger نسخهٔ `12.0.1` و swagger-php نسخهٔ `7.11.0` در `composer
 
 ## تطبیق قراردادها
 
-- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` افزوده و operationهای قدیمی امکانات اتاق را حذف می‌کند. شمارش و خروجی JSON تازه باید پس از در دسترس بودن PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
+- `ApiDocumentation.php` در Snapshot مبنا ۱۴۵ عملیات داشت. Phase 07 operationهای اتاق و وعده را در `Phase07RoomOperations.php` ثبت کرد. Phase 08 نیز عملیات نرخ/تقویم/بازه سنی را در `Phase08PricingOperations.php` و schemaها را در `Phase08PricingSchemas.php` ثبت می‌کند. انتظار ایستای فعلی ۱۱۰ route نام‌گذاری‌شده و ۱۶۳ method/path شامل HEAD است؛ شمارش و خروجی JSON تازه باید با PHP بازتولید شود. سند مبنا methodهای `GET`, `HEAD`, `POST`, `PUT`, `PATCH` و `DELETE` را دارد که از ۹۸ نام route نسخهٔ v1 در مستندات مستقل آمده‌اند.
 - خروجی‌های موفق به envelope و Laravel Resource متناظر متصل‌اند؛ خروجی‌های صفحه‌بندی‌شده، collectionهای معمولی، پاسخ خالی، سلامت و ورود مدیر schemaهای جدا دارند.
 - `HEAD` پاسخ بدنه‌دار اعلام نمی‌کند. `ApiPaginatedEnvelope` از `PaginationLinks` و `PaginationMeta` با فیلدهای Laravel paginator استفاده می‌کند.
 - برای Requestهای دارای JSON، schemaهای ایجاد و ویرایش جدا هستند؛ فیلدهای اجباری ایجاد به‌عنوان required در schema و فیلدهای ویرایش اختیاری‌اند. مقدارهای nullable با نوع `null` در OpenAPI 3.1 مشخص شده‌اند. شناسه‌هایی که از route تزریق می‌شوند در body قرار نگرفته‌اند.
@@ -59,9 +59,13 @@ php artisan l5-swagger:generate
 php artisan test --filter=SwaggerDocumentationTest
 ```
 
-در Phase 07 PHP در محیط موجود نبود؛ این فرمان‌ها اجرا نشدند و `storage/api-docs/api-docs.json` هنوز snapshot قبلی است. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
+در Phase 08 PHP/Composer و `vendor/` در محیط موجود نبود؛ generation و Feature Test اجرا نشدند و `storage/api-docs/api-docs.json` به‌روزرسانی نشده است. شمارش ایستای عملیات جایگزین تولید و آزمون runtime نیست. تا تولید مجدد و اجرای تست، صحت JSON و Feature Testها تأییدشده محسوب نمی‌شود.
 
 
 ## تنظیمات احراز هویت و CORS
 
 توکن Bearer جدید مدیر دارای `expires_at` برابر ۳۰ روز پس از صدور است (قابل تنظیم با `SANCTUM_EXPIRATION` برحسب دقیقه). Sanctum سقف عمر سراسری را برای توکن‌های موجود نیز اعمال می‌کند و انقضای صریح کوتاه‌تر را رعایت می‌کند. در Production، Originهای مجاز از `CORS_ALLOWED_ORIGINS` خوانده می‌شوند؛ مقدار خالی در Production به فهرست خالی و رد همهٔ Originها منجر می‌شود. JSON Swagger در این فاز بازتولید یا اجرای زنده نشده است.
+
+## قیمت‌گذاری Phase 08
+
+عملیات تقویم عمومی، quote، CRUD قیمت روزانه و CRUD بازه سنی با قرارداد واقعی در `Phase08PricingOperations.php` توصیف شده‌اند؛ schemaها در `Phase08PricingSchemas.php` هستند. برای تأیید artifact، در محیط PHP پروژه `php artisan l5-swagger:generate` و `php artisan test --filter=SwaggerDocumentationTest` لازم است؛ در این فاز اجرا نشدند.

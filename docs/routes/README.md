@@ -1,10 +1,10 @@
 # فهرست مستند مستقل Routeهای API
 
-برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. OpenAPI فعلی از ۹۸ نام route این کاتالوگ به ۱۴۵ عملیات HTTP گسترش می‌یابد (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). پوشش نهایی Route Collection باید با `SwaggerDocumentationTest` تأیید شود.
+برای مرور تعاملی از Swagger UI در `/api/documentation` یا OpenAPI JSON در `/docs` استفاده کنید؛ جزئیات هر endpoint همچنان در Markdown مستقل همین فهرست مرجع است. Snapshot مبنا ۹۸ نام route و ۱۴۵ عملیات داشت. پس از Phase 08، سورس انتظار ۱۱۰ نام route و ۱۶۳ عملیات HTTP را دارد (شامل `HEAD` و `PATCH`هایی که با `GET` و `PUT` هم‌نشین‌اند). پوشش نهایی Route Collection باید با `SwaggerDocumentationTest` تأیید شود.
 
 هر route ثبت‌شده یک صفحهٔ Markdown مستقل دارد. مسیرها از `php artisan route:list --path=api` استخراج شده‌اند. صفحهٔ هر endpoint روش، URI، احراز هویت، ورودی، handler و قالب خروجی را ثبت می‌کند. شرح envelope مشترک و نمونهٔ دقیق Resourceها در [`../API-CONVENTIONS.md`](../API-CONVENTIONS.md) است؛ فهرست کلی نیز در `../API.md` آمده است.
 
-در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 اکنون ۹۸ route `/api/v1` در فهرست هستند. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
+در بازبینی Phase 03، ۶۹ route API مستند بودند. با احتساب endpointهای مدیریت کاربر، بخش‌های وابسته به هتل و Phase 06 در Snapshot مبنا ۹۸ route `/api/v1` ثبت شده بود؛ Phase 08 دوازده route نام‌گذاری‌شدهٔ دیگر افزوده است. ۲۲ صفحهٔ مستقل تازه برای Phase 06 اضافه شده؛ routeهای شهر و هتل که قراردادشان گسترش یافته در صفحه‌های موجود اصلاح شده‌اند. قرارداد خطا برای `/api/*` JSON است. Routeهای داخلی Laravel، Sanctum، Ignition و scaffold که جزو قرارداد `/api/v1` نیستند در این فهرست منظور نشده‌اند. Migrationهای Phase 06 هنوز اجرا نشده‌اند.
 
 | Route name | روش | URI | مستند مستقل |
 |---|---|---|---|
@@ -108,3 +108,21 @@
 | `api.v1.admin.hotels.featured-image.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/featured-image` | [api-v1-admin-hotels-featured-image-destroy.md](api-v1-admin-hotels-featured-image-destroy.md) |
 | `api.v1.admin.hotels.intro-video.store` | `POST` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-store.md](api-v1-admin-hotels-intro-video-store.md) |
 | `api.v1.admin.hotels.intro-video.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-destroy.md](api-v1-admin-hotels-intro-video-destroy.md) |
+
+
+## Routeهای Phase 08 — قیمت‌گذاری و تقویم
+
+| Route name | روش | URI | مستند مستقل |
+|---|---|---|---|
+| `api.v1.meal-plans.calendar` | `GET / HEAD` | `/api/v1/meal-plans/{mealPlan}/calendar` | [api-v1-meal-plans-calendar.md](api-v1-meal-plans-calendar.md) |
+| `api.v1.meal-plans.quote` | `GET / HEAD` | `/api/v1/meal-plans/{mealPlan}/quote` | [api-v1-meal-plans-quote.md](api-v1-meal-plans-quote.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-index.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-index.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.bulk-update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-update.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-update.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.bulk-destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/bulk` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-destroy.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-bulk-destroy.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.update` | `PATCH` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-update.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-update.md) |
+| `api.v1.admin.hotels.rooms.meal-plans.daily-prices.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/rooms/{room}/meal-plans/{mealPlan}/daily-prices/{date}` | [api-v1-admin-hotels-rooms-meal-plans-daily-prices-destroy.md](api-v1-admin-hotels-rooms-meal-plans-daily-prices-destroy.md) |
+| `api.v1.admin.hotels.child-age-ranges.index` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/child-age-ranges` | [api-v1-admin-hotels-child-age-ranges-index.md](api-v1-admin-hotels-child-age-ranges-index.md) |
+| `api.v1.admin.hotels.child-age-ranges.store` | `POST` | `/api/v1/admin/hotels/{hotel}/child-age-ranges` | [api-v1-admin-hotels-child-age-ranges-store.md](api-v1-admin-hotels-child-age-ranges-store.md) |
+| `api.v1.admin.hotels.child-age-ranges.show` | `GET / HEAD` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-show.md](api-v1-admin-hotels-child-age-ranges-show.md) |
+| `api.v1.admin.hotels.child-age-ranges.update` | `PUT / PATCH` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-update.md](api-v1-admin-hotels-child-age-ranges-update.md) |
+| `api.v1.admin.hotels.child-age-ranges.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/child-age-ranges/{ageRange}` | [api-v1-admin-hotels-child-age-ranges-destroy.md](api-v1-admin-hotels-child-age-ranges-destroy.md) |

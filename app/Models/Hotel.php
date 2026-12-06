@@ -76,6 +76,11 @@ class Hotel extends Model implements HasMedia
         return $this->hasMany(Room::class);
     }
 
+    public function childAgeRanges(): HasMany
+    {
+        return $this->hasMany(HotelChildAgeRange::class)->orderBy('min_age')->orderBy('id');
+    }
+
     public function galleryMedia(): MorphMany
     {
         return $this->morphMany(GalleryMedia::class, 'model')->whereIn('collection_name', ['hotel-images', 'hotel-videos']);

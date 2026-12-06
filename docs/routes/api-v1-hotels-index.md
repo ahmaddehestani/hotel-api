@@ -5,7 +5,7 @@
 - دسترسی: عمومی
 
 ## ورودی
-query: q، city_id، hotel_type_id، is_hunt، meal_plan، page، per_page. فیلتر ستاره در این endpoint هنوز پیاده نشده است.
+query: q، city_id، hotel_type_id، star_rating، is_hunt، meal_plan، min_price، max_price، check_in، check_out، sort_by، page، per_page. فیلتر قیمت و وعده روی یک پلن واحد اعمال می‌شود؛ قیمت نامعلوم در مرتب‌سازی در انتها می‌آید.
 
 ## رفتار
 فقط فعال و منتشرشده. ترتیب: is_hunt نزولی، sort_order صعودی، name صعودی. q در نام و متن هتل جست‌وجو می‌کند. خروجی کارت description کامل را حذف می‌کند.

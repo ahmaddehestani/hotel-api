@@ -18,6 +18,7 @@ class RoomOptionResource extends JsonResource
             'base_capacity' => $room->base_capacity, 'extra_capacity' => $room->extra_capacity,
             'bed_count' => $room->bed_count,
             'meal_plan_type' => $mealPlan->meal_plan_type->value, 'meal_plan_label' => $mealPlan->meal_plan_type->label(),
+            'base_price' => $mealPlan->base_price,
             'featured_image' => MediaResource::make($room->featuredImageMedia),
         ];
     }
