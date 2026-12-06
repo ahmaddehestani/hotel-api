@@ -123,4 +123,18 @@ class SeoMetadataApiTest extends DomainApiTestCase
         $this->assertDatabaseMissing('media', ['id' => $id]);
     }
 
+    public function test_failed_metadata_update_preserves_previous_override(): void
+    {
+        $this->signInAsAdmin(); $city = $this->createCity();
+        $url = '/api/v1/admin/seo/city/'.$city->id;
+        $this->putJson($url, ['meta_title' => 'Before'])->assertOk();
+        \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER reject_seo_update BEFORE UPDATE ON seo_metadata BEGIN SELECT RAISE(ABORT, 'forced'); END");
+        try {
+            $this->withoutExceptionHandling()->putJson($url, ['meta_title' => 'After']);
+            $this->fail('The SQLite trigger should prevent the update.');
+        } catch (\Illuminate\Database\QueryException) {
+            $this->assertDatabaseHas('seo_metadata', ['owner_type' => 'city', 'owner_key' => (string) $city->id, 'meta_title' => 'Before']);
+        }
+    }
+
 }

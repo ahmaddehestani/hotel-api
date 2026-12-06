@@ -44,4 +44,37 @@ class RedirectResolveTest extends DomainApiTestCase
         $this->assertDatabaseHas('cities', ['id' => $second->id, 'slug' => 'place-b']);
     }
 
+    public function test_all_owner_histories_resolve_directly_to_latest_slug(): void
+    {
+        $city = $this->createCity(['slug' => 'redirect-city']);
+        $hotel = $this->createHotel($city, ['slug' => 'redirect-hotel', 'is_active' => true, 'is_published' => true]);
+        $article = $this->createArticle($this->createArticleCategory(), ['slug' => 'redirect-article']);
+        $landingCategory = \App\Models\LandingCategory::query()->create(['name' => 'LC', 'slug' => 'redirect-lc']);
+        $landing = \App\Models\Landing::query()->create(['landing_category_id' => $landingCategory->id, 'title' => 'Landing', 'slug' => 'redirect-landing', 'content' => '<p>text</p>', 'is_active' => true, 'published_at' => now()->subMinute()]);
+        $category = \App\Models\AttractionCategory::query()->create(['name' => 'AC', 'slug' => 'redirect-ac']);
+        $attraction = \App\Models\Attraction::query()->create(['attraction_category_id' => $category->id, 'city_id' => $city->id, 'name' => 'Place', 'slug' => 'redirect-attraction', 'content' => '<p>text</p>', 'is_active' => true, 'published_at' => now()->subMinute()]);
+        $owners = ['hotel' => [$hotel, 'hotels'], 'city' => [$city, 'cities'], 'province' => [$city->province, 'provinces'], 'article' => [$article, 'articles'], 'landing' => [$landing, 'landings'], 'attraction' => [$attraction, 'attractions']];
+        $service = app(\App\Services\SlugReservationService::class);
+        foreach ($owners as $scope => [$owner, $prefix]) {
+            $old = $owner->slug;
+            $service->update($scope, $owner, ['slug' => $scope.'-middle']);
+            $service->update($scope, $owner, ['slug' => $scope.'-final']);
+            $this->getJson('/api/v1/seo/resolve?'.http_build_query(['path' => '/'.$prefix.'/'.$old]))->assertOk()
+                ->assertJsonPath('data.destination_path', '/'.$prefix.'/'.$scope.'-final')->assertJsonPath('data.status_code', 301);
+        }
+    }
+
+    public function test_slug_update_rolls_back_when_history_insert_fails(): void
+    {
+        $city = $this->createCity(['slug' => 'rollback-original']);
+        \Illuminate\Support\Facades\DB::unprepared("CREATE TRIGGER reject_slug BEFORE INSERT ON city_slug_histories BEGIN SELECT RAISE(ABORT, 'forced'); END");
+        try {
+            app(\App\Services\SlugReservationService::class)->update('city', $city, ['slug' => 'rollback-new']);
+            $this->fail('The SQLite trigger should prevent the history insertion.');
+        } catch (\Illuminate\Database\QueryException) {
+            $this->assertDatabaseHas('cities', ['id' => $city->id, 'slug' => 'rollback-original']);
+            $this->assertDatabaseMissing('slug_reservations', ['scope' => 'city', 'slug' => 'rollback-new']);
+        }
+    }
+
 }

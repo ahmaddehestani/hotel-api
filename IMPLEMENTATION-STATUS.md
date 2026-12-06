@@ -1,6 +1,11 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
-## Current Implementation Snapshot پس از Phase 13
+## Current Implementation Snapshot — Phase 14 روی شاخه توسعه
+
+- Metadata و API مدیریتی/عمومی SEO، تاریخچه و رزرو slug، Resolve و داده Schema.org در سورس شاخه Phase 14 موجود هستند. انطباق هدف و runtime تا بررسی واقعی PARTIAL / NOT_RUN است؛ Migration روی Production اجرا نشده است.
+- محدودیت حذف آبشاری MySQL، خطای پاک‌سازی فایل و SQL خارج از سرویس slug در PHASE-14-SEO-REDIRECTS.md ثبت شده است.
+
+## Historical Implementation Snapshot پس از Phase 13
 
 - **Baseline:** شاخه `phase/13-tourist-attractions` از SHA مبنای تأییدشدهٔ `b59e188a89d4256a29858abb5149e579623817bf` ساخته شد. پیاده‌سازی Phase 13 از طریق PR شمارهٔ ۱۱ با squash در SHA `1aa83ed22562f2953caa78dbc581359a30345de9` در master ادغام شده است.
 - **Current Implementation:** دستهٔ مستقل جاذبه، جاذبه، تاریخچهٔ slug، رسانهٔ شاخص/گالری، انتشار عمومی، جست‌وجو، فیلتر دسته/شهر/استان، API عمومی/مدیریتی و ارتباط دستی هتل-جاذبه با فاصله و ترتیب پیاده‌سازی شده‌اند.

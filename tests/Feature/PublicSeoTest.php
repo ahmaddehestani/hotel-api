@@ -67,4 +67,28 @@ class PublicSeoTest extends DomainApiTestCase
         $this->getJson('/api/v1/cities/seo-override')->assertOk()->assertJsonPath('data.seo.canonical_url', 'https://example.test/actual');
     }
 
+    public function test_article_rating_uses_only_approved_reviews(): void
+    {
+        $article = $this->createArticle($this->createArticleCategory(), ['slug' => 'ratings-article']);
+        $this->createArticleReview($article, ['rating' => 4, 'status' => \App\Enums\ReviewStatus::Approved]);
+        $this->createArticleReview($article, ['rating' => 1, 'status' => \App\Enums\ReviewStatus::Pending]);
+        $this->createArticleReview($article, ['rating' => 2, 'status' => \App\Enums\ReviewStatus::Rejected]);
+        $this->getJson('/api/v1/articles/ratings-article')->assertOk()
+            ->assertJsonPath('data.structured_data.aggregateRating.reviewCount', 1)
+            ->assertJsonPath('data.structured_data.aggregateRating.ratingValue', 4);
+    }
+
+    public function test_public_seo_for_remaining_entity_types_and_attraction_breadcrumbs(): void
+    {
+        config(['seo.frontend_url' => 'https://frontend.example.test']);
+        $city = $this->createCity(['slug' => 'seo-city']);
+        $landingCategory = \App\Models\LandingCategory::query()->create(['name' => 'Category', 'slug' => 'seo-cat']);
+        \App\Models\Landing::query()->create(['landing_category_id' => $landingCategory->id, 'title' => 'Landing title', 'slug' => 'seo-landing', 'content' => '<p>Text</p>', 'is_active' => true, 'published_at' => now()->subMinute()]);
+        $category = \App\Models\AttractionCategory::query()->create(['name' => 'Category', 'slug' => 'seo-attractions']);
+        \App\Models\Attraction::query()->create(['attraction_category_id' => $category->id, 'city_id' => $city->id, 'name' => 'Real place', 'slug' => 'seo-place', 'content' => '<p>Text</p>', 'is_active' => true, 'published_at' => now()->subMinute()]);
+        $this->getJson('/api/v1/provinces/'.$city->province->slug)->assertOk()->assertJsonPath('data.seo.canonical_path', '/provinces/'.$city->province->slug);
+        $this->getJson('/api/v1/landings/seo-landing')->assertOk()->assertJsonPath('data.seo.meta_title', 'Landing title');
+        $this->getJson('/api/v1/attractions/seo-place')->assertOk()->assertJsonPath('data.structured_data.@type', 'TouristAttraction')->assertJsonPath('data.breadcrumbs.@type', 'BreadcrumbList');
+    }
+
 }
