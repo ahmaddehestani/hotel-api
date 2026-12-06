@@ -57,6 +57,10 @@ use App\Http\Controllers\Api\V1\Admin\ArticleReviewController as AdminArticleRev
 Route::get('/seo/static-pages/{key}', [PublicSeoController::class, 'staticPage'])->name('api.v1.seo.static-pages.show');
 Route::get('/seo/resolve', [RedirectResolveController::class, 'show'])->name('api.v1.seo.resolve');
 
+Route::get('/site-settings', [\App\Http\Controllers\Api\V1\SiteSettingsController::class, 'show'])->name('api.v1.site-settings.show');
+Route::post('/contact-messages', [\App\Http\Controllers\Api\V1\ContactMessageController::class, 'store'])->middleware('throttle:5,1')->name('api.v1.contact-messages.store');
+Route::post('/articles/{article:slug}/views', [\App\Http\Controllers\Api\V1\ArticleViewController::class, 'store'])->middleware('throttle:60,1')->name('api.v1.articles.views.store');
+
 Route::get('/banners', [BannerController::class, 'index'])->name('api.v1.banners.index');
 Route::get('/stories', [StoryController::class, 'index'])->name('api.v1.stories.index');
 
@@ -106,6 +110,16 @@ Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->name('api.v1.admin.')
     ->group(function () {
+        Route::get('/site-settings', [\App\Http\Controllers\Api\V1\Admin\SiteSettingsController::class, 'show'])->name('api.v1.admin.site-settings.show');
+        Route::patch('/site-settings', [\App\Http\Controllers\Api\V1\Admin\SiteSettingsController::class, 'update'])->name('api.v1.admin.site-settings.update');
+        Route::post('/site-settings/{collection}', [\App\Http\Controllers\Api\V1\Admin\SiteSettingsController::class, 'upload'])->whereIn('collection', ['logo', 'favicon'])->name('api.v1.admin.site-settings.upload');
+        Route::delete('/site-settings/{collection}', [\App\Http\Controllers\Api\V1\Admin\SiteSettingsController::class, 'delete'])->whereIn('collection', ['logo', 'favicon'])->name('api.v1.admin.site-settings.delete');
+        Route::get('/contact-messages', [\App\Http\Controllers\Api\V1\Admin\ContactMessageController::class, 'index'])->name('api.v1.admin.contact-messages.index');
+        Route::get('/contact-messages/{contactMessage}', [\App\Http\Controllers\Api\V1\Admin\ContactMessageController::class, 'show'])->name('api.v1.admin.contact-messages.show');
+        Route::patch('/contact-messages/{contactMessage}', [\App\Http\Controllers\Api\V1\Admin\ContactMessageController::class, 'update'])->name('api.v1.admin.contact-messages.update');
+        Route::delete('/contact-messages/{contactMessage}', [\App\Http\Controllers\Api\V1\Admin\ContactMessageController::class, 'destroy'])->name('api.v1.admin.contact-messages.destroy');
+        Route::get('/articles/{article}/views', [\App\Http\Controllers\Api\V1\Admin\ArticleViewController::class, 'show'])->name('api.v1.admin.articles.views.show');
+
         Route::post('/banners/{banner}/image', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'storeBanner'])->name('banners.image.store');
         Route::delete('/banners/{banner}/image', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'deleteBanner'])->name('banners.image.destroy');
         Route::post('/story-groups/{story_group}/cover', [\App\Http\Controllers\Api\V1\Admin\PromoMediaController::class, 'storeCover'])->name('story-groups.cover.store');
