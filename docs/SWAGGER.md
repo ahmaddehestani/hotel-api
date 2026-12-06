@@ -72,7 +72,7 @@ php artisan test --filter=SwaggerDocumentationTest
 
 ## عملیات FAQ در Phase 10 و گسترش Landing در Phase 11
 
-Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد؛ پس از Phase 11 مالک‌های قابل مدیریت Hotel، City، Province، Landing و سایت ثابت‌اند و Article به Phase 12 موکول است. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
+Attributes حوزه FAQ در `app/OpenApi/FaqOpenApiOperations.php` هستند و schemaهای منبع/پاسخ در `ApiResourceSchemas.php` و `ApiResponseSchemas.php` تعریف شده‌اند. بانک مادر scopeهای شش‌گانه را می‌پذیرد؛ مالک‌های قابل مدیریت Hotel، City، Province، Landing، Article و سایت ثابت‌اند. PATCHها از schema اختیاری جداگانه استفاده می‌کنند؛ ورودی‌ها HTML را رد می‌کنند. دو مسیر عمومی `GET /api/v1/faqs` و `GET /api/v1/provinces/{province}` به‌ترتیب FAQ سایت و جزئیات استان را ارائه می‌کنند.
 
 Schemaهای جدید و تطبیق مسیرها به `SwaggerDocumentationTest` افزوده شدند؛ تولید سند و تست همچنان `NOT_RUN` هستند چون PHP/Composer در محیط موجود نیستند. فایل JSON تولیدشده عمداً بازنویسی نشده است.
 
@@ -80,3 +80,8 @@ Schemaهای جدید و تطبیق مسیرها به `SwaggerDocumentationTest`
 ## Landing Pages — Phase 11
 
 Attributes و schemaهای Landing در `app/OpenApi/LandingOpenApiOperations.php` قرار دارند و FAQ owner scope در `FaqOpenApiOperations.php` مقدار `landing` را می‌پذیرد. شمار ایستای مورد انتظار پس از این فاز ۱۵۰ route نام‌گذاری‌شده و ۲۲۲ عملیات HTTP شامل HEAD و PUT/PATCHهای هم‌نشین است؛ Route Collection، Swagger generation و تست تطبیق در این محیط اجرا نشده‌اند. فایل JSON تولیدشده عمداً به‌صورت دستی تغییر نکرده و تا اجرای `php artisan l5-swagger:generate` stale محسوب می‌شود.
+
+
+## Articles و Article Reviews — Phase 12
+
+تعریف schemaها و عملیات Phase 12 در `app/OpenApi/ArticleOpenApiSchemas.php` و `app/OpenApi/ArticleOpenApiOperations.php` است. Routeهای FAQ همان endpointهای قبلی‌اند؛ `scope=article` اکنون در Route، owner whitelist و schema OpenAPI پذیرفته می‌شود. انتظار ایستای جدید Swagger برابر ۱۷۷ route نام‌گذاری‌شده و ۲۶۲ عملیات شامل HEAD و PUT/PATCH است. هیچ‌یک با Route Collection یا تولید runtime در این محیط تأیید نشدند؛ `storage/api-docs/api-docs.json` به‌صورت دستی بازنویسی نشده و ممکن است قدیمی باشد.

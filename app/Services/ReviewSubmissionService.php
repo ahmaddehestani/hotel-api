@@ -70,7 +70,7 @@ class ReviewSubmissionService
                 ->first();
 
             if (!$claimInserted && Carbon::parse($claim->expires_at)->isFuture()) {
-                throw ValidationException::withMessages(['mobile' => ['A review cannot be submitted for this hotel with this mobile number yet.']]);
+                throw ValidationException::withMessages(['mobile' => ['A review cannot be submitted for this item with this mobile number yet.']]);
             }
 
             DB::table('review_submission_claims')->where('id', $claim->id)->update([

@@ -136,13 +136,12 @@
 
 - **ARTICLE-001 — APPROVED:** مقاله عنوان، slug، excerpt، محتوای HTML امن، تصویر شاخص، نویسنده، یک دسته‌بندی، وضعیت فعال/انتشار، SEO و FAQ دارد. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
 - **ARTICLE-002 — APPROVED:** مقاله Tag ندارد. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
-- **ARTICLE-003 — APPROVED:** محتوای مقاله می‌تواند تصویر، لینک و GIF معتبر درون متن داشته باشد؛ رسانه با Media Library و محدودیت حجم مصوب ماژول رسانه مدیریت می‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
+- **ARTICLE-003 — APPROVED:** محتوای مقاله می‌تواند تصویر، لینک و GIF معتبر درون متن داشته باشد و رسانه با Media Library مدیریت شود. محدودیت مستقل GIF در Master Spec تعیین نشده؛ انتخاب اجرایی سقف ۴ MiB در PHASE-12-TECH-003 صرفاً فنی است و محدودیت رسانهٔ هتل به مقاله تعمیم داده نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های F و N؛ PHASE-12-TECH-003.
 - **ARTICLE-004 — APPROVED:** برای هر مقاله چند هتل منتخب مستقل از is_hunt قابل انتخاب‌اند و در انتهای مقاله نمایش داده می‌شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
 - **ARTICLE-005 — APPROVED:** برای هر مقاله چند لندینگ منتخب وجود دارد و API رابطه را برای استفاده در محتوای مقاله در اختیار Frontend می‌گذارد؛ محل embed به Frontend واگذار است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
 - **ARTICLE-006 — APPROVED:** نظرات مقاله مستقل از نظرات هتل ذخیره می‌شوند اما قواعد REVIEW مشترک را رعایت می‌کنند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
 - **ARTICLE-007 — APPROVED:** جستجوی مقاله مستقل است و انتخاب/ترتیب مقالات صفحه اصلی دستی است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
 - **ARTICLE-008 — PROPOSED:** قرارداد پایدار ID/slug برای دریافت رابطه و ترتیب دستی در طرح فنی آمده است؛ روش دقیق embed یا API جزئیات فنی‌اند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش F؛ DECISIONS.md قبلی.
-- سقف و فرمت GIF و whitelist HTML/sanitizer در OPEN-004 تعیین می‌شود؛ پکیج تازه نیاز به تأیید دارد.
 
 ## ۱۰. لندینگ‌ها
 
@@ -183,7 +182,7 @@
 - **PROMO-004 — APPROVED:** Media Library مدیریت رسانه را انجام می‌دهد؛ Backend زمان نمایش را کنترل می‌کند و پخش/انیمیشن بر عهده Frontend است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش J؛ DECISIONS.md قبلی.
 - **PROMO-005 — APPROVED:** لینک داخلی یا خارجی فقط مسیر داخلی معتبر یا http/https است؛ javascript و data مجاز نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش J؛ DECISIONS.md قبلی.
 - **PROMO-006 — PROPOSED:** شروع شامل و پایان غیرشامل، زمان‌های nullable، مدت نمایش تصویر، و schema گروه/آیتم پیشنهاد فنی‌اند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش J؛ DECISIONS.md قبلی.
-- حجم/فرمت GIF و ویدیوی استوری در OPEN-004 تعیین می‌شود؛ سقف گالری هتل به آن‌ها تعمیم نمی‌یابد.
+- حجم و فرمت GIF/ویدیوی استوری در محدودهٔ Phase 15 بررسی می‌شود؛ سقف گالری هتل به آن‌ها تعمیم نمی‌یابد.
 
 ## ۱۴. تنظیمات سایت و پیام‌های تماس
 
@@ -260,7 +259,6 @@
 - **OPEN-001 — OPEN:** دادهٔ واقعی MySQL و migrationهای اعمال‌شده در محیط مالک مستقلاً بررسی نشده‌اند؛ پیش از اجرای Migrationهای جدید، schema واقعی و هر دادهٔ خارج از Snapshot مبنا باید read-only مقایسه شود. هیچ نرخ legacy در schema مبنا تعریف نشده است؛ Migration Phase 08 backfill یا حذف داده انجام نمی‌دهد. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-002 — SUPERSEDED:** وضعیت تصمیم throttle در REVIEW-013 روشن شد؛ سقف سه درخواست در ساعت برای IP طبق دستور صریح Phase 09 مصوب است. CAPTCHA/OTP و محدودیت روزانه IP همچنان خارج از محدوده‌اند. **مرجع:** دستور صریح مالک Phase 09.
 - **OPEN-003 — OPEN:** مالک داده آغازین و ترتیب بانک مادر FAQ و فهرست نام/slug انواع هتل را فراهم کند؛ ساختارها و حوزه‌های مصوب تغییر نمی‌کنند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
-- **OPEN-004 — OPEN:** اندازه/فرمت GIF مقاله و ویدیوی story پیش از فاز رسانه تعیین شود. برای Landing، allowlist و Purify در Phase 11 به‌عنوان انتخاب اجرایی ثبت شده و نیازمند تصمیم تجاری جدید نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-005 — OPEN:** مواردی که A تا N درباره فیلدهای جزئی، قرارداد Frontend یا سیاست نگهداری پیام مشخص نکرده‌اند، قبل از طراحی همان ماژول با سورس و نیاز مصرف‌کننده تطبیق داده شوند؛ schema/API پیشنهادی بخش‌های ۴ و ۵ خودبه‌خود مصوب نیست. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-007 — OPEN:** دامنه Frontend و whitelist Production برای CORS و محل میزبانی sitemap/robots پس از انتخاب دامنه ثبت شوند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
 - **OPEN-008 — OPEN:** اگر لازم باشد، رویداد دقیق «بازدید واقعی» و throttle ثبت بازدید مشخص شود؛ رهگیری هویت یا IP خام همچنان خارج محدوده است. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش‌های B تا N و بند ۸؛ DECISIONS.md قبلی، موارد باز.
@@ -272,6 +270,8 @@
 - **OPEN-006 — SUPERSEDED:** جزئیات Snapshot سن و رفتار FK در PRICE-017 پیاده‌سازی و ثبت شد؛ تصمیم schema جدیدی باز نمانده است.
 - **OPEN-009 — SUPERSEDED:** رفتار original صفر و گردکردن درصد در PRICE-004/016 و دستور Phase 08 تثبیت شد.
 
+
+- **OPEN-004 — SUPERSEDED:** سقف و فرمت GIF مقاله در Phase 12 با انتخاب فنی ۴ MiB در PHASE-12-TECH-003 تعیین شد؛ این مقدار تصمیم تجاری نیست.
 
 ### تصمیمات جایگزین‌شده
 - **OPEN-002 — SUPERSEDED:** پیشنهاد پیشین throttle اکنون با REVIEW-013 تعیین تکلیف شده است.
@@ -304,3 +304,12 @@
 - **PHASE-11-TECH-001 — ثبت اجرا:** Landing و LandingCategory با دسته‌بندی مستقل، انتشار با `is_active`/`published_at`، انتخاب دستی هتل و collection رسانه مطابق نیازهای مصوب ساخته شدند. **وضعیت:** اجرای فاز؛ هیچ نیازمندی تجاری تازه‌ای تصویب نمی‌کند. **مرجع:** HOTEL-API-MASTER-SPEC.md بخش‌های G، E، I و M؛ دستور Phase 11.
 - **PHASE-11-TECH-002 — ثبت اجرا:** محتوای HTML با Stevebauman Purify و allowlist محدود پاک‌سازی می‌شود؛ وابستگی `stevebauman/purify` افزوده شد چون sanitizer موجودی در پروژه یافت نشد. **وضعیت:** انتخاب پیاده‌سازی در محدوده مجوز فنی Phase 11؛ وابستگی runtime بدون اجرای Composer تأیید نشده است.
 - **PHASE-11-TECH-003 — ثبت اجرا:** slug قبلی در `landing_slug_histories` حفظ می‌شود؛ endpoint ریدایرکت/SEO مشترک اضافه نشده و به Phase 14 واگذار است. FAQ از owner scope موجود `landing` استفاده می‌کند؛ اتصال Article و Homepage API به Phase 12 و 17 موکول است. **وضعیت:** اجرای فاز.
+
+
+## سوابق اجرایی Phase 12 — تصمیمات فنی مختص فاز، نه تصمیمات تجاری جدید
+
+- **PHASE-12-TECH-001 — ثبت اجرا:** Article، دستهٔ مستقل، تاریخچهٔ slug، روابط مرتب `article_hotel` و `article_landing` و جدول مستقل `article_reviews` پیاده‌سازی شدند؛ انتخاب نام‌ها/ستون‌ها/FK جزئیات فنی این فازند و تصمیم تجاری جدید نیستند. SEO schema و Redirect کامل همچنان برای Phase 14 باقی است. **مرجع:** HOTEL-API-MASTER-SPEC.md بخش F و دستور Phase 12.
+- **PHASE-12-TECH-002 — ثبت اجرا:** پاک‌سازی HTML از Purify موجود با allowlist Article استفاده می‌کند. image در HTML فقط وقتی حفظ می‌شود که URL متعلق به collection `content` همان Article باشد؛ برای نبود DOMDocument، حذف امن image انتخاب شده است. **مرجع:** ARTICLE-001/003 و دستور Phase 12.
+- **PHASE-12-TECH-003 — ثبت اجرا:** GIF در collection رسانهٔ محتوای Article با اعتبارسنجی محتوای واقعی و سقف فنی ۴ MiB پذیرفته می‌شود؛ مقدار از سقف مشترک تصویر `ValidMediaUpload` گرفته شده است. این انتخاب فنی محدود به اجراست، تصمیم تجاری جدید نیست. **مرجع:** ARTICLE-003؛ دستور Phase 12 درباره انتخاب سقف در نبود مقدار مستقل مصوب.
+- **PHASE-12-TECH-004 — ثبت اجرا:** نظرات مقاله در جدول مستقل هستند و از `ReviewSubmissionService` مشترک Phase 09 با `reviewable_type=article` استفاده می‌کنند؛ HMAC، dedupe موبایل و rate limit IP خام ذخیره نمی‌کنند. **مرجع:** REVIEW-001 تا REVIEW-015 و دستور Phase 12.
+- **PHASE-12-TECH-005 — ثبت اجرا:** FAQ مقاله از scope و owner whitelist موجود استفاده می‌کند؛ bank و custom FAQ در زیرساخت مشترک باقی می‌مانند. API کامل Homepage، view analytics، SEO/Redirect و embed template اضافه نشدند. **مرجع:** FAQ-001 تا FAQ-006، HOTEL-API-MASTER-SPEC.md بخش‌های F/L/M و دستور Phase 12.

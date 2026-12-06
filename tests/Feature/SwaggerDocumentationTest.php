@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(150, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(177, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -128,6 +128,13 @@ class SwaggerDocumentationTest extends TestCase
             'LandingCategoryWriteRequest', 'LandingCategoryUpdateRequest', 'LandingWriteRequest', 'LandingUpdateRequest', 'LandingHotelsReplaceRequest',
             'ApiArrayLandingCategoryResource', 'ApiPaginatedLandingCategoryResource', 'ApiSuccessLandingCategoryResource',
             'ApiPaginatedLandingResource', 'ApiPaginatedAdminLandingResource', 'ApiSuccessLandingResource', 'ApiSuccessAdminLandingResource',
+            'ArticleCategoryResource', 'ArticleAuthorResource', 'ArticleLandingResource', 'ArticleListResource', 'ArticleResource', 'AdminArticleResource',
+            'ArticleReviewResource', 'AdminArticleReviewResource', 'ArticleCategoryWriteRequest', 'ArticleCategoryUpdateRequest',
+            'ArticleWriteRequest', 'ArticleUpdateRequest', 'ArticleReviewStoreRequest', 'ArticleReviewUpdateRequest',
+            'ArticleHotelReplaceRequest', 'ArticleLandingReplaceRequest', 'ApiArrayArticleCategoryResource',
+            'ApiPaginatedArticleCategoryResource', 'ApiSuccessArticleCategoryResource', 'ApiPaginatedArticleListResource',
+            'ApiPaginatedAdminArticleResource', 'ApiSuccessArticleResource', 'ApiSuccessAdminArticleResource',
+            'ApiPaginatedArticleReviewResource', 'ApiPaginatedAdminArticleReviewResource', 'ApiSuccessArticleReviewResource',
         ] as $schema) {
             $this->assertArrayHasKey($schema, $schemas, $schema.' must be present in OpenAPI components.');
         }
@@ -144,6 +151,7 @@ class SwaggerDocumentationTest extends TestCase
                     'api_v1_admin_hotel_types_destroy_delete',
                     'api_v1_admin_streets_destroy_delete',
                     'api_v1_admin_amenity_categories_destroy_delete',
+                    'api_v1_admin_article_categories_destroy_delete',
                 ], true)) {
                     $this->assertArrayHasKey('409', $operation['responses']);
                 }
