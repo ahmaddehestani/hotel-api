@@ -1,8 +1,8 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
-## Current Implementation Snapshot پس از Phase 11 (شاخه کاری؛ هنوز Merge نشده)
+## Current Implementation Snapshot پس از Phase 11 (master پس از PR #7)
 
-- **Branch/Base:** `phase/11-landing-pages` از master با مبنای `7decafab59c51a4d16a7752ae15141ef14582a92`.
+- **Branch/Base:** Phase 11 از master مبنای `7decafab59c51a4d16a7752ae15141ef14582a92` توسعه یافت و با squash merge commit `20e7db99cb2398aa36e4a5b5542038d3c5994acd` در master ثبت شد.
 - **Current Implementation:** Landing Pages و Landing Categories در سورس این شاخه IMPLEMENTED هستند: migration، مدل‌ها، Requests، Resources، سرویس پاک‌سازی HTML، Controllers، routeها، انتخاب هتل، تصویر شاخص و اتصال FAQ.
 - **Target Requirements Compliance:** PARTIAL تا اجرای PHP/MySQL و بررسی runtime؛ پوشش ایستا با بخش Phase 11 و کدهای موجود هماهنگ شده است. SEO redirect مشترک، اتصال Article و Homepage API عمداً به فازهای 14، 12 و 17 واگذار شده‌اند.
 - **تعریف و آمار:** تست Feature اختصاصی و تست Swagger توسعه یافته‌اند؛ شمار تستِ اجراشده وجود ندارد. PHP، Composer و `vendor/` موجود نیستند؛ PHPUnit، Artisan، Swagger generation و Migration MySQL برابر NOT_RUN هستند.

@@ -112,11 +112,11 @@
 
 - **هدف:** ایجاد لندینگ قابل انتشار با دسته‌بندی مستقل و ارتباط دستی به هتل.
 - **محدوده و Deliverables:** محتوا و slug؛ category مستقل؛ وضعیت انتشار؛ SEO و FAQ؛ ارتباط مرتب‌شده با چند هتل؛ انتخاب دستی در مقاله و homepage؛ جستجوی مستقل.
-- **وضعیت فعلی سورس:** Phase 11 پیاده‌سازی محلی این شاخه را افزوده است: Landing/Category/slug-history، انتخاب دستی هتل، FAQ scope، رسانه و API عمومی/مدیریتی؛ Migration نوشته شده اما اجرا نشده است.
+- **وضعیت فعلی سورس:** Phase 11 با PR شماره ۷ در master ادغام شد و در سورس فعلی وجود دارد: Landing/Category/slug-history، انتخاب دستی هتل، FAQ scope، رسانه و API عمومی/مدیریتی؛ Migration نوشته شده اما اجرا نشده است.
 - **وابستگی‌ها:** Phase 10 برای FAQ و Phase 06.2 برای زیرساخت.
 - **معیارهای پذیرش:** category لندینگ مستقل باشد؛ فقط هتل عمومی واجد شرایط به خروجی وارد شود؛ فیلتر پویا به لندینگ افزوده نشود؛ رابطهٔ انتخابی در مقاله و خانه قابل استفاده باشد؛ تست و مستندات تکمیل شوند.
-- **وضعیت اجرایی:** IN_PROGRESS — پیاده‌سازی در شاخهٔ `phase/11-landing-pages`؛ تا Merge نهایی نشده است.
-- **ریسک‌ها و موارد نیازمند مجوز:** PHPUnit، Swagger و سازگاری Migration با MySQL در محیط اجرا نشده‌اند؛ redirect slug و SEO کامل در Phase 14 است؛ اتصال Article و homepage در Phase 12 و 17 است.
+- **وضعیت اجرایی:** COMPLETED — PR شماره ۷ در `20e7db99cb2398aa36e4a5b5542038d3c5994acd` با روش squash در master ادغام شد؛ runtime همچنان تأیید نشده است.
+- **ریسک‌ها و موارد باقی‌مانده:** PHPUnit، Swagger و سازگاری Migration با MySQL در محیط اجرا نشده‌اند؛ redirect slug و SEO کامل در Phase 14 است؛ اتصال Article و homepage در Phase 12 و 17 است.
 
 ### Phase 12 — Articles and Article Reviews
 
