@@ -135,7 +135,7 @@
 - **وضعیت فعلی سورس:** پیاده‌سازی Phase 13 روی شاخه از master مبنای `b59e188a89d4256a29858abb5149e579623817bf` انجام شد؛ چهار جدول Migration تعریف شده و در دیتابیس اجرا نشده‌اند. OpenAPI و تست‌ها ایستا هستند و runtime تأیید نشده.
 - **وابستگی‌ها:** دادهٔ پایهٔ City/Province، Hotel موجود، Spatie Media Library، Purify و زیرساخت‌های Phase 06.2؛ SEO/Redirect به Phase 14 وابسته است.
 - **معیارهای پذیرش:** انتشار فقط با جاذبه/دسته/شهر معتبر؛ فیلتر city/province/category؛ فاصله از pivot و مرتب‌سازی دستی؛ مالکیت امن media؛ عدم افزودن Review، FAQ، مسیریابی و محاسبه خودکار فاصله.
-- **وضعیت اجرایی:** IN_PROGRESS — پیاده‌سازی روی شاخه `phase/13-tourist-attractions` آمادهٔ ثبت و بازبینی است؛ PR هنوز ایجاد/ادغام نشده است. آزمون runtime و Migration MySQL اجرا نشده‌اند.
+- **وضعیت اجرایی:** COMPLETED — PR شمارهٔ ۱۱ با squash در `1aa83ed22562f2953caa78dbc581359a30345de9` در master ادغام شد؛ آزمون runtime و Migration MySQL اجرا نشده‌اند.
 - **ریسک‌ها و موارد نیازمند مجوز:** Migration واقعی MySQL تأیید نشده؛ PHP/PHPUnit/Swagger generation اجرا نشدند. مختصات و نقشه در `OPEN-010` باقی می‌ماند و این فاز آن را تعیین تکلیف نکرده است.
 
 ### Phase 14 — SEO and Redirects
