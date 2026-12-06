@@ -74,4 +74,31 @@ class Phase16ContactAndViewsTest extends DomainApiTestCase
         $this->deleteJson($url)->assertOk();
         $this->getJson('/api/v1/site-settings')->assertOk()->assertJsonPath('data.logo', null);
     }
+    public function test_contact_list_filters_and_admin_cannot_overwrite_message_content(): void
+    {
+        $this->signInAsAdmin();
+        $first = \App\Models\ContactMessage::query()->create(['name' => 'A', 'mobile' => '1234567890', 'subject' => 'Original', 'body' => 'Message']);
+        $second = \App\Models\ContactMessage::query()->create(['name' => 'B', 'mobile' => '1234567891', 'subject' => 'Other', 'body' => 'Message']);
+        $this->patchJson('/api/v1/admin/contact-messages/'.$first->id, ['is_read' => true, 'subject' => 'Changed'])->assertOk();
+        $this->assertSame('Original', $first->fresh()->subject);
+        $this->getJson('/api/v1/admin/contact-messages?is_read=1&per_page=1')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $first->id);
+        $this->getJson('/api/v1/admin/contact-messages?is_read=0')->assertOk()->assertJsonPath('data.0.id', $second->id);
+        $this->getJson('/api/v1/admin/contact-messages/'.$first->id)->assertOk()->assertJsonPath('data.subject', 'Original');
+    }
+
+    public function test_view_statistics_separate_total_and_date_filtered_period(): void
+    {
+        $article = $this->createArticle($this->createArticleCategory());
+        \App\Models\ArticleDailyView::query()->insert([
+            ['article_id' => $article->id, 'date' => '2025-01-03', 'views' => 2],
+            ['article_id' => $article->id, 'date' => '2025-02-04', 'views' => 3],
+            ['article_id' => $article->id, 'date' => '2026-01-02', 'views' => 7],
+        ]);
+        $this->signInAsAdmin();
+        $url = '/api/v1/admin/articles/'.$article->id.'/views';
+        $this->getJson($url.'?from=2025-02-01&to=2025-12-31&group_by=month')->assertOk()->assertJsonPath('data.total_views', 12)->assertJsonPath('data.period_views', 3)->assertJsonPath('data.aggregated_views.0.date', '2025-02');
+        $this->getJson($url.'?group_by=year')->assertOk()->assertJsonPath('data.aggregated_views.0.views', 5);
+        $this->getJson($url.'?from=2026-01-02&to=2025-01-01')->assertUnprocessable();
+        $this->getJson($url.'?from=2030-01-01')->assertOk()->assertJsonPath('data.period_views', 0)->assertJsonCount(0, 'data.aggregated_views');
+    }
 }
