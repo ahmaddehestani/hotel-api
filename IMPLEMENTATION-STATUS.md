@@ -1,5 +1,10 @@
 # وضعیت پیاده‌سازی — جاری و تاریخی
 
+## Phase 17 — شاخه کاری
+
+Homepage API و Autocomplete در سورس شاخه پیاده‌سازی شده‌اند؛ کش Homepage: NOT_IMPLEMENTED / DISABLED. تست runtime، MySQL/SQLite، Swagger و Migration: NOT_RUN. این شاخه هنوز در master ادغام نشده است.
+
+
 ## Phase 15 — وضعیت پس از ادغام
 
 - بنر، گروه/آیتم استوری، مسیرهای عمومی و مدیریتی و مدیریت رسانه با PR #14 در SHA `9da4b459a5f2609e89add5e4013eabbb515ef1be` در master ادغام شده‌اند؛ صحت اجرای PHP، ویدیو، Migration MySQL و Swagger هنوز تأیید نشده است (NOT_RUN).

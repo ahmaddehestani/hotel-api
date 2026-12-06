@@ -172,10 +172,10 @@
 
 - **هدف:** ارائه API تجمیعی صفحهٔ اصلی و جستجوی سریع محدود.
 - **محدوده و Deliverables:** homepage شامل banners، stories، شهرها/هتل‌های ویژه، latest/featured articles، featured landings، FAQ و SEO؛ انتخاب دستی/مرتب‌شدهٔ مقاله و لندینگ؛ Autocomplete فقط نام هتل و شهر.
-- **وضعیت فعلی سورس:** Featured city و is_hunt hotel و queryهای محلی موجودند؛ endpoint تجمیعی و Autocomplete موجود نیست.
+- **وضعیت فعلی سورس:** Homepage و Autocomplete در شاخه Phase 17 در سورس پیاده‌سازی شده‌اند؛ کش پیاده‌سازی نشده است و runtime بررسی نشده است.
 - **وابستگی‌ها:** Phase 08 و Phase 10 تا 16؛ به‌ویژه قیمت، FAQ، محتوا، banner/story و تنظیمات.
 - **معیارهای پذیرش:** بخش‌های مجاز با Resource واقعی و ترتیب مصوب برگردند؛ Autocomplete فقط شهر/هتل باشد؛ جستجوی سایر حوزه‌ها مستقل بماند؛ cache/تعداد خروجی پس از تأیید قرارداد آزموده شود.
-- **وضعیت اجرایی:** PENDING.
+- **وضعیت اجرایی:** IN_PROGRESS — شاخه ادغام نشده؛ runtime NOT_RUN و کش ناقص است.
 - **ریسک‌ها و موارد نیازمند مجوز:** حداقل query، سقف نتیجه، رتبه‌بندی و TTL جزئیات پیشنهادی‌اند؛ پیش از تثبیت با نیاز Frontend و طرح مصوب تطبیق یابند.
 
 ### Phase 18 — Sitemap and Robots

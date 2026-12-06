@@ -582,3 +582,7 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 بنرهای عمومی از `GET /api/v1/banners` و استوری‌های صفحه اصلی از `GET /api/v1/stories` دریافت می‌شوند. مسیرهای مدیریتی زیر Sanctum و نقش admin هستند. شروع بازه شامل و پایان غیرشامل است. ویدیوی استوری MP4/WebM تا ۵۰ MiB با ffprobe بررسی می‌شود؛ در نبود ffprobe فایل ویدیو پذیرفته نمی‌شود. تصویر JPEG/PNG/WebP با محدودیت موجود تصویر بررسی می‌شود. تراکنش دیتابیس rollback کامل filesystem را تضمین نمی‌کند. وضعیت runtime: NOT_RUN.
 
 سقف سراسری Media Library در کد ۵۰ MiB است. تصویرهای قبلی و تصویر استوری حداکثر ۴ MiB و ویدیوهای مسیرهای قدیمی حداکثر ۱۰ MiB هستند؛ این مقدار، سقف مؤثر قبلی پکیج را حفظ می‌کند. ویدیوی استوری MP4/WebM حداکثر ۵۰ MiB است و ffprobe و ffmpeg را برای بررسی stream و decode نیاز دارد. مقادیر `upload_max_filesize`، `post_max_size`، سقف وب‌سرور، فضای ذخیره و زمان پردازش محیط واقعی مستقل‌اند و اینجا تأیید نشده‌اند.
+
+- [GET /api/v1/homepage — صفحه اصلی](routes/api-v1-homepage-show.md)
+
+- [GET /api/v1/autocomplete — جست‌وجوی سریع](routes/api-v1-autocomplete-index.md)
