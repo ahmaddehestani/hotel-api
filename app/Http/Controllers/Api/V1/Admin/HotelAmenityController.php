@@ -13,7 +13,7 @@ class HotelAmenityController extends ApiBaseController
     public function attachHotel(Hotel $hotel, Amenity $amenity): JsonResponse
     {
         $hotel->amenities()->syncWithoutDetaching([$amenity->getKey()]);
-        return $this->successResponse(AmenityResource::make($amenity->load('category')), 'Amenity attached to hotel.');
+        return $this->successResponse(AmenityResource::make($amenity->load(['category', 'imageMedia'])), 'Amenity attached to hotel.');
     }
 
     public function detachHotel(Hotel $hotel, Amenity $amenity): JsonResponse

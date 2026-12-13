@@ -13,6 +13,7 @@ class AmenityResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
+            'image_url' => $this->whenLoaded('imageMedia', fn () => $this->imageMedia?->getUrl(), null),
             'category' => AmenityCategoryResource::make($this->whenLoaded('category')),
         ];
     }
