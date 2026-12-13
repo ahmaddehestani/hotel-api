@@ -14,7 +14,7 @@ class AmenityController extends ApiBaseController
     public function index(PublicAmenityIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();
-        $query = Amenity::query()->with('category')->orderBy('name');
+        $query = Amenity::query()->with(['category', 'imageMedia'])->orderBy('name');
 
         if (isset($filters['category_id'])) {
             $query->where('amenity_category_id', $filters['category_id']);
@@ -31,21 +31,21 @@ class AmenityController extends ApiBaseController
 
     public function store(AmenityRequest $request): JsonResponse
     {
-        $amenity = Amenity::query()->create($request->validated())->load('category');
+        $amenity = Amenity::query()->create($request->validated())->load(['category', 'imageMedia']);
 
         return $this->successResponse(AmenityResource::make($amenity), 'Amenity created successfully.', 201);
     }
 
     public function show(Amenity $amenity): JsonResponse
     {
-        return $this->successResponse(AmenityResource::make($amenity->load('category')), 'Amenity retrieved successfully.');
+        return $this->successResponse(AmenityResource::make($amenity->load(['category', 'imageMedia'])), 'Amenity retrieved successfully.');
     }
 
     public function update(AmenityRequest $request, Amenity $amenity): JsonResponse
     {
         $amenity->update($request->validated());
 
-        return $this->successResponse(AmenityResource::make($amenity->refresh()->load('category')), 'Amenity updated successfully.');
+        return $this->successResponse(AmenityResource::make($amenity->refresh()->load(['category', 'imageMedia'])), 'Amenity updated successfully.');
     }
 
     public function destroy(Amenity $amenity): JsonResponse

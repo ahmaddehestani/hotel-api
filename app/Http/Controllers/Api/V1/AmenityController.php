@@ -11,7 +11,7 @@ class AmenityController extends ApiBaseController
 {
     public function index(PublicAmenityIndexRequest $request): JsonResponse
     {
-        $query = Amenity::query()->with('category')->orderBy('name');
+        $query = Amenity::query()->with(['category', 'imageMedia'])->orderBy('name');
 
         if ($categoryId = $request->validated('category_id')) {
             $query->where('amenity_category_id', $categoryId);

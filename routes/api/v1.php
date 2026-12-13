@@ -170,6 +170,8 @@ Route::prefix('admin')
         Route::apiResource('streets', AdminStreetController::class);
         Route::apiResource('amenity-categories', AdminAmenityCategoryController::class);
         Route::apiResource('amenities', AdminAmenityController::class);
+        Route::post('/amenities/{amenity}/image', [\App\Http\Controllers\Api\V1\Admin\AmenityImageController::class, 'store'])->name('amenities.image.store');
+        Route::delete('/amenities/{amenity}/image', [\App\Http\Controllers\Api\V1\Admin\AmenityImageController::class, 'destroy'])->name('amenities.image.destroy');
         Route::apiResource('landing-categories', AdminLandingCategoryController::class);
         Route::apiResource('landings', AdminLandingController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
         Route::apiResource('article-categories', AdminArticleCategoryController::class);

@@ -110,6 +110,7 @@ class HotelController extends ApiBaseController
             'introVideoMedia',
             'street',
             'amenities.category',
+            'amenities.imageMedia',
             'rooms' => fn ($rooms) => $rooms->where('is_active', true)
                 ->whereHas('mealPlans', fn ($plans) => $plans->where('is_active', true))
                 ->with(['featuredImageMedia', 'mealPlans' => fn ($plans) => $plans->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
