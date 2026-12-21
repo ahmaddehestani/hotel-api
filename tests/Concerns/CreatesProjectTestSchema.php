@@ -141,6 +141,8 @@ trait CreatesProjectTestSchema
             $table->string('full_name')->nullable();
             $table->unsignedTinyInteger('star_rating')->nullable();
             $table->text('address')->nullable();
+            $table->decimal('latitude', 10, 8)->nullable();
+            $table->decimal('longitude', 11, 8)->nullable();
             $table->unsignedSmallInteger('year_built')->nullable();
             $table->unsignedSmallInteger('year_renovated')->nullable();
             $table->unsignedSmallInteger('floor_count')->nullable();

@@ -21,6 +21,8 @@ class AdminHotelResource extends JsonResource
             'hotel_type_id' => $this->hotel_type_id,
             'star_rating' => $this->star_rating,
             'address' => $this->address,
+            'latitude' => $this->latitude === null ? null : (float) $this->latitude,
+            'longitude' => $this->longitude === null ? null : (float) $this->longitude,
             'year_built' => $this->year_built,
             'year_renovated' => $this->year_renovated,
             'floor_count' => $this->floor_count,

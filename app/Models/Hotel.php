@@ -35,6 +35,8 @@ class Hotel extends Model implements HasMedia
         'short_description',
         'star_rating',
         'address',
+        'latitude',
+        'longitude',
         'year_built',
         'year_renovated',
         'floor_count',
@@ -47,7 +49,14 @@ class Hotel extends Model implements HasMedia
         'is_published',
     ];
 
+    protected $attributes = [
+        'latitude' => null,
+        'longitude' => null,
+    ];
+
     protected $casts = [
+        'latitude' => 'decimal:8',
+        'longitude' => 'decimal:8',
         'is_hunt' => 'boolean',
         'is_active' => 'boolean',
         'is_published' => 'boolean',
@@ -58,6 +67,19 @@ class Hotel extends Model implements HasMedia
         'total_rooms' => 'integer',
         'sort_order' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Hotel $hotel): void {
+            // The existing slug service reloads and locks the hotel before updating.
+            // Recheck the pair on that current model in case a concurrent request cleared it.
+            if ($hotel->isDirty(['latitude', 'longitude']) && (($hotel->latitude === null) !== ($hotel->longitude === null))) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    $hotel->latitude === null ? 'latitude' : 'longitude' => 'Latitude and longitude must both be provided or both be null.',
+                ]);
+            }
+        });
+    }
 
     public function city(): BelongsTo
     {

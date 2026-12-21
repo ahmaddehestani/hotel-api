@@ -556,3 +556,10 @@ route:list فعلی، ۸۶ route مدیریتی زیر `/api/v1/admin` و ۱۲ r
 11. **صفحهٔ اصلی و ارتباط با مخاطب**: banner، استوری تصویری/ویدیویی صفحهٔ اصلی، API تجمیعی صفحهٔ اصلی، تماس با ما، آمار بازدید و Autocomplete.
 12. **خزیدن موتورهای جست‌وجو**: Sitemap خودکار و نهایی‌کردن `robots.txt` پس از مشخص‌شدن URLهای عمومی و وضعیت انتشار.
 13. **تأیید کیفیت و rollout**: پس از مجوز اجرا، تست دامنه/API/security/upload، سپس اجرای migration فقط روی DB تأییدشده و اتصال فرانت‌اند مستقل از روی Markdown.
+
+## Phase 21 — Hotel Geographic Coordinates
+
+- مختصات قبلاً در Migrationهای موجود تعریف نشده بودند. دو ستون nullable با دقت ۸ رقم اعشار در Migration افزایشی تعریف شده‌اند.
+- HotelRequest جفت نهایی را اعتبارسنجی می‌کند؛ ذخیره با قفل موجود سرویس Slug نیز جفت را بررسی می‌کند. خروجی جزئیات عمومی و مدیریت عدد یا null است. مقادیر موجود در PATCH حفظ می‌شوند.
+- تست‌های Feature و Schema تست به‌روز شده‌اند. PHPUnit، MySQL، Migration و Swagger runtime: NOT_RUN.
+- گزارش: [PHASE-21-HOTEL-COORDINATES.md](PHASE-21-HOTEL-COORDINATES.md).

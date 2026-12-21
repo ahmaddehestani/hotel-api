@@ -40,6 +40,8 @@ class HotelRequest extends ApiFormRequest
             'short_description' => ['sometimes', 'nullable', 'string', 'max:500'],
             'star_rating' => ['sometimes', 'nullable', 'integer', 'between:1,5'],
             'address' => ['sometimes', 'nullable', 'string'],
+            'latitude' => ['sometimes', 'nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['sometimes', 'nullable', 'numeric', 'between:-180,180'],
             'year_built' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:'.self::currentPersianYear()],
             'year_renovated' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:'.self::currentPersianYear()],
             'floor_count' => ['sometimes', 'nullable', 'integer', 'min:1'],
@@ -59,6 +61,13 @@ class HotelRequest extends ApiFormRequest
     {
         $validator->after(function (Validator $validator): void {
             $hotel = $this->route('hotel');
+            $latitude = array_key_exists('latitude', $this->all()) ? $this->input('latitude') : $hotel?->latitude;
+            $longitude = array_key_exists('longitude', $this->all()) ? $this->input('longitude') : $hotel?->longitude;
+
+            if (($latitude === null) !== ($longitude === null)) {
+                $validator->errors()->add($latitude === null ? 'latitude' : 'longitude', 'Latitude and longitude must both be provided or both be null.');
+            }
+
             $built = array_key_exists('year_built', $this->all()) ? $this->input('year_built') : $hotel?->year_built;
             $renovated = array_key_exists('year_renovated', $this->all()) ? $this->input('year_renovated') : $hotel?->year_renovated;
 

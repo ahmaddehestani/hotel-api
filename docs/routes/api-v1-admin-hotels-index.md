@@ -14,3 +14,7 @@ query: q، city_id، is_hunt، is_active، is_published، page، per_page.
 صفحه‌بندی AdminHotelResource.
 
 قالب خطا مطابق قرارداد مرکزی API است؛ اعتبارسنجی با HTTP 422 و errors برمی‌گردد. نمونه‌های JSON و فهرست کامل فیلدها در docs/API.md و API-CONVENTIONS.md قرار دارند.
+
+## مختصات — Phase 21
+
+هر عضو `data[]` شامل `latitude` و `longitude` از نوع number یا null است.

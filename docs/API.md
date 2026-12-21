@@ -589,3 +589,17 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 
 - [GET /sitemap.xml](routes/api-sitemap-xml.md)
 - [GET /robots.txt](routes/api-robots-txt.md)
+
+## مختصات جغرافیایی — Phase 21
+
+`latitude` (از ‎-90 تا 90) و `longitude` (از ‎-180 تا 180) اختیاری و nullable هستند. هر دو باید عدد معتبر یا هر دو null باشند. دقت ذخیره حداکثر هشت رقم اعشار است. صفر معتبر است. در ویرایش، فیلد ارسال‌نشده حفظ می‌شود و جفت نهایی اعتبارسنجی می‌شود؛ برای حذف مختصات هر دو را null ارسال کنید. پاسخ نامعتبر 422 است.
+
+در `data` پاسخ، هر دو کلید همیشه ارائه می‌شوند: `{"latitude":36.2972,"longitude":59.6067}` یا `{"latitude":null,"longitude":null}`. نوع JSON عدد یا null است؛ نه رشته.
+
+مسیرهای موجود: `POST /api/v1/admin/hotels`، `PUT/PATCH /api/v1/admin/hotels/{hotel}`، `GET /api/v1/admin/hotels/{hotel}`، `GET /api/v1/admin/hotels` و `GET /api/v1/hotels/{hotel:slug}`. مسیر جدید یا سرویس نقشه/Geocoding ایجاد نشده است. فهرست عمومی هتل تغییر نکرده است.
+
+نمونه PATCH:
+
+```json
+{"latitude": 36.2972, "longitude": 59.6067}
+```
