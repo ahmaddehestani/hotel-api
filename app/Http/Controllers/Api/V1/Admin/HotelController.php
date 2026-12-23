@@ -51,14 +51,14 @@ class HotelController extends ApiBaseController
             return $hotel;
         });
 
-        $hotel->load(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'street', 'featuredImageMedia', 'introVideoMedia'])->loadAvg('approvedReviews', 'rating');
+        $this->loadAdminHotelDetail($hotel);
 
         return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel created successfully.', 201);
     }
 
     public function show(Hotel $hotel): JsonResponse
     {
-        $hotel->load(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'street', 'featuredImageMedia', 'introVideoMedia'])->loadAvg('approvedReviews', 'rating');
+        $this->loadAdminHotelDetail($hotel);
 
         return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel retrieved successfully.');
     }
@@ -77,8 +77,21 @@ class HotelController extends ApiBaseController
             }
         });
 
-        $hotel->refresh()->load(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'street', 'featuredImageMedia', 'introVideoMedia'])->loadAvg('approvedReviews', 'rating');
+        $this->loadAdminHotelDetail($hotel->refresh());
 
         return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel updated successfully.');
+    }
+
+    private function loadAdminHotelDetail(Hotel $hotel): void
+    {
+        $hotel->load([
+            'city.featuredImageMedia',
+            'city.province.featuredImageMedia',
+            'hotelType',
+            'street',
+            'featuredImageMedia',
+            'introVideoMedia',
+            'amenities' => fn ($query) => $query->with(['category', 'imageMedia'])->orderBy('name'),
+        ])->loadAvg('approvedReviews', 'rating');
     }
 }

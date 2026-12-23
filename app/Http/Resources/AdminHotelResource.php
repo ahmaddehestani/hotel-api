@@ -40,6 +40,7 @@ class AdminHotelResource extends JsonResource
             'featured_image' => MediaResource::make($this->whenLoaded('featuredImageMedia')),
             'intro_video' => MediaResource::make($this->whenLoaded('introVideoMedia')),
             'street' => AdminStreetResource::make($this->whenLoaded('street')),
+            'amenities' => AmenityResource::collection($this->whenLoaded('amenities')),
         ];
     }
 }

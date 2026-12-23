@@ -11,7 +11,7 @@ JSON: city_id، name و slug اجباری؛ hotel_type_id در صورت ارسا
 سال‌ها شمسی و حداکثر سال جاری؛ renovation کمتر از built نامعتبر؛ ستاره ۱..۵؛ طبقات/کل اتاق در صورت ارسال مثبت؛ ساعت HH:mm. خیابان باید در همان شهر باشد.
 
 ## پاسخ
-HTTP 201 با AdminHotelResource.
+HTTP 201 با AdminHotelResource (شامل `amenities` در صورت ارسال `amenity_ids`).
 
 قالب خطا مطابق قرارداد مرکزی API است؛ اعتبارسنجی با HTTP 422 و errors برمی‌گردد. نمونه‌های JSON و فهرست کامل فیلدها در docs/API.md و API-CONVENTIONS.md قرار دارند.
 

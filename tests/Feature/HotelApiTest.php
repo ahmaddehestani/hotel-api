@@ -155,6 +155,29 @@ class HotelApiTest extends DomainApiTestCase
         ])->assertOk()->assertJsonPath('data.street', null);
     }
 
+    public function test_admin_hotel_show_and_update_return_amenities_from_pivot(): void
+    {
+        $this->signInAsAdmin();
+        $city = $this->createCity(['name' => 'Kerman', 'slug' => 'kerman']);
+        $category = $this->createAmenityCategory();
+        $pool = $this->createAmenity($category, ['name' => 'Pool', 'slug' => 'pool']);
+        $wifi = $this->createAmenity($category, ['name' => 'Wifi', 'slug' => 'wifi']);
+        $hotel = $this->createHotel($city);
+        $hotel->amenities()->sync([$pool->getKey()]);
+
+        $this->getJson('/api/v1/admin/hotels/'.$hotel->getKey())
+            ->assertOk()
+            ->assertJsonCount(1, 'data.amenities')
+            ->assertJsonPath('data.amenities.0.id', $pool->getKey())
+            ->assertJsonPath('data.amenities.0.slug', 'pool');
+
+        $this->patchJson('/api/v1/admin/hotels/'.$hotel->getKey(), [
+            'amenity_ids' => [$wifi->getKey()],
+        ])->assertOk()
+            ->assertJsonCount(1, 'data.amenities')
+            ->assertJsonPath('data.amenities.0.id', $wifi->getKey());
+    }
+
     public function test_hotel_creation_rolls_back_when_amenity_sync_fails(): void
     {
         $this->skipUnlessSqlite();
