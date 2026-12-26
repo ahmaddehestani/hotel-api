@@ -10,6 +10,9 @@ class AdminHotelResource extends JsonResource
     public function toArray(Request $request): array
     {
         $averageRating = $this->approved_reviews_avg_rating;
+        $introMedia = $this->resource->relationLoaded('introMedia') ? $this->introMedia : null;
+        $video = $introMedia?->firstWhere('collection_name', 'intro_video');
+        $poster = $video === null ? null : $introMedia->firstWhere('collection_name', 'intro_video_poster');
 
         return [
             'id' => $this->id,
@@ -38,8 +41,8 @@ class AdminHotelResource extends JsonResource
             'province' => ProvinceResource::make($this->whenLoaded('city', fn () => $this->city->province)),
             'hotel_type' => HotelTypeResource::make($this->whenLoaded('hotelType')),
             'featured_image' => MediaResource::make($this->whenLoaded('featuredImageMedia')),
-            'intro_video' => MediaResource::make($this->whenLoaded('introVideoMedia')),
-            'intro_video_poster' => $this->whenLoaded('introVideoPosterMedia', fn () => MediaResource::make($this->introVideoPosterMedia)),
+            'intro_video' => $this->when($introMedia !== null, fn () => $video === null ? null : MediaResource::make($video)),
+            'intro_video_poster' => $poster === null ? null : MediaResource::make($poster),
             'street' => AdminStreetResource::make($this->whenLoaded('street')),
             'amenities' => AmenityResource::collection($this->whenLoaded('amenities')),
         ];
