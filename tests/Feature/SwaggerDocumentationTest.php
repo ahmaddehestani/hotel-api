@@ -59,7 +59,7 @@ class SwaggerDocumentationTest extends TestCase
         $apiRoutes = collect(app('router')->getRoutes()->getRoutes())
             ->filter(fn ($route): bool => str_starts_with((string) $route->getName(), 'api.v1.'));
 
-        $this->assertCount(244, $apiRoutes->unique(fn ($route) => $route->getName()));
+        $this->assertCount(246, $apiRoutes->unique(fn ($route) => $route->getName()));
 
         $expectedOperations = [];
 
@@ -243,6 +243,12 @@ class SwaggerDocumentationTest extends TestCase
         $this->assertSame('#/components/schemas/ApiPaginatedAttractionResource', $spec['paths']['/api/v1/attractions']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
         $this->assertSame('#/components/schemas/ApiSuccessAttractionResource', $spec['paths']['/api/v1/attractions/{attraction}']['get']['responses']['200']['content']['application/json']['schema']['$ref']);
         $this->assertArrayHasKey('nearby_attractions', $schemas['HotelResource']['allOf'][1]['properties']);
+        $this->assertSame('#/components/schemas/MediaResource', $schemas['HotelResource']['allOf'][1]['properties']['intro_video_poster']['anyOf'][0]['$ref']);
+        $this->assertSame('null', $schemas['AdminHotelResource']['properties']['intro_video_poster']['anyOf'][1]['type']);
+        $poster = $spec['paths']['/api/v1/admin/hotels/{hotel}/intro-video-poster'];
+        $this->assertSame('binary', $poster['post']['requestBody']['content']['multipart/form-data']['schema']['properties']['file']['format']);
+        $this->assertArrayHasKey('201', $poster['post']['responses']);
+        $this->assertArrayHasKey('200', $poster['delete']['responses']);
     }
 
     public function test_success_responses_use_route_specific_resource_envelopes(): void
