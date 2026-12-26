@@ -563,3 +563,10 @@ route:list فعلی، ۸۶ route مدیریتی زیر `/api/v1/admin` و ۱۲ r
 - HotelRequest جفت نهایی را اعتبارسنجی می‌کند؛ ذخیره با قفل موجود سرویس Slug نیز جفت را بررسی می‌کند. خروجی جزئیات عمومی و مدیریت عدد یا null است. مقادیر موجود در PATCH حفظ می‌شوند.
 - تست‌های Feature و Schema تست به‌روز شده‌اند. PHPUnit، MySQL، Migration و Swagger runtime: NOT_RUN.
 - گزارش: [PHASE-21-HOTEL-COORDINATES.md](PHASE-21-HOTEL-COORDINATES.md).
+
+## Phase 22 — Hotel Intro Video Poster
+
+- مجموعهٔ مستقل `intro_video_poster` در Media Library موجود؛ جایگزینی با قفل مالک و حذف رکورد قدیمی در همان تراکنش، سپس پاک‌سازی فایل قبلی.
+- دو مسیر POST/DELETE مدیریت با اعتبارسنجی تصویری موجود. فیلد nullable با MediaResource در جزئیات عمومی و خروجی‌های مدیریت، با eager loading.
+- بدون Migration یا Dependency جدید. PHPUnit و Swagger runtime: NOT_RUN.
+- گزارش: [PHASE-22-HOTEL-VIDEO-POSTER.md](PHASE-22-HOTEL-VIDEO-POSTER.md).

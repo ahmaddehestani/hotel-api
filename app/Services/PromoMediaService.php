@@ -14,12 +14,12 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class PromoMediaService
 {
-    public function replace(Model $owner, string $collection, UploadedFile $file): Media
+    public function replace(Model $owner, string $collection, UploadedFile $file, bool $atomicReplacement = false): Media
     {
         $new = null;
         $old = collect();
         try {
-            DB::transaction(function () use ($owner, $collection, $file, &$new, &$old): void {
+            DB::transaction(function () use ($owner, $collection, $file, $atomicReplacement, &$new, &$old): void {
                 $owner = $owner->newQuery()->lockForUpdate()->findOrFail($owner->getKey());
                 $expected = $owner instanceof StoryItem ? $owner->media_type->value : 'image';
                 $image = $expected === 'image' ? ValidMediaUpload::inspect($file) : null;
@@ -37,15 +37,33 @@ class PromoMediaService
                     }
                     throw $uploadFailure;
                 }
+
+                // For opt-in collections, detach old rows before releasing the owner lock.
+                // Keep physical files intact until the transaction has committed.
+                if ($atomicReplacement && $old->isNotEmpty()) {
+                    DB::table('media')->whereIn('id', $old->modelKeys())->delete();
+                }
             }, 1);
         } catch (\Throwable $error) {
             if ($new) {
-                try { $new->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+                try {
+                    if ($atomicReplacement) {
+                        app(\Spatie\MediaLibrary\MediaCollections\Filesystem::class)->removeAllFiles($new);
+                    } else {
+                        $new->delete();
+                    }
+                } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
             }
             throw $error;
         }
         foreach ($old as $media) {
-            try { $media->delete(); } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+            try {
+                if ($atomicReplacement) {
+                    app(\Spatie\MediaLibrary\MediaCollections\Filesystem::class)->removeAllFiles($media);
+                } else {
+                    $media->delete();
+                }
+            } catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
         }
         return $new;
     }

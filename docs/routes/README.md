@@ -113,6 +113,8 @@
 | `api.v1.admin.hotels.featured-image.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/featured-image` | [api-v1-admin-hotels-featured-image-destroy.md](api-v1-admin-hotels-featured-image-destroy.md) |
 | `api.v1.admin.hotels.intro-video.store` | `POST` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-store.md](api-v1-admin-hotels-intro-video-store.md) |
 | `api.v1.admin.hotels.intro-video.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/intro-video` | [api-v1-admin-hotels-intro-video-destroy.md](api-v1-admin-hotels-intro-video-destroy.md) |
+| `api.v1.admin.hotels.intro-video-poster.store` | `POST` | `/api/v1/admin/hotels/{hotel}/intro-video-poster` | [api-v1-admin-hotels-intro-video-poster-store.md](api-v1-admin-hotels-intro-video-poster-store.md) |
+| `api.v1.admin.hotels.intro-video-poster.destroy` | `DELETE` | `/api/v1/admin/hotels/{hotel}/intro-video-poster` | [api-v1-admin-hotels-intro-video-poster-destroy.md](api-v1-admin-hotels-intro-video-poster-destroy.md) |
 
 
 ## Routeهای Phase 08 — قیمت‌گذاری و تقویم

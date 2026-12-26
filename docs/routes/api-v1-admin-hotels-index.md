@@ -18,3 +18,7 @@ query: q، city_id، is_hunt، is_active، is_published، page، per_page.
 ## مختصات — Phase 21
 
 هر عضو `data[]` شامل `latitude` و `longitude` از نوع number یا null است.
+
+## پوستر ویدیوی معرفی — Phase 22
+
+فیلد `intro_video_poster` در پاسخ هتل از نوع MediaResource (`id`, `name`, `mime_type`, `size`, `url`) یا `null` است. آدرس `url` برای Poster ویدیو در فرانت‌اند استفاده می‌شود. `intro_video` و `featured_image` مستقل هستند.

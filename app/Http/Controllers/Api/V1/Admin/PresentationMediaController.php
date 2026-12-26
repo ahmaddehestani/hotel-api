@@ -9,6 +9,7 @@ use App\Models\City;
 use App\Models\Hotel;
 use App\Models\Province;
 use App\Models\Room;
+use App\Services\PromoMediaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
@@ -33,6 +34,22 @@ class PresentationMediaController extends ApiBaseController
     public function hotelVideo(AdminPresentationMediaRequest $request, Hotel $hotel): JsonResponse
     {
         return $this->store($request, $hotel, 'intro_video');
+    }
+
+    public function hotelVideoPoster(AdminPresentationMediaRequest $request, Hotel $hotel, PromoMediaService $media): JsonResponse
+    {
+        return $this->successResponse(
+            MediaResource::make($media->replace($hotel, 'intro_video_poster', $request->file('file'), atomicReplacement: true)),
+            'Media uploaded successfully.',
+            201
+        );
+    }
+
+    public function deleteHotelVideoPoster(Hotel $hotel, PromoMediaService $media): JsonResponse
+    {
+        $media->delete($hotel, 'intro_video_poster');
+
+        return $this->successResponse([], 'Media deleted successfully.');
     }
 
     public function roomImage(AdminPresentationMediaRequest $request, Hotel $hotel, Room $room): JsonResponse

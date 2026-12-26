@@ -108,6 +108,7 @@ class HotelController extends ApiBaseController
             'featuredImageMedia',
             'seoMetadata.ogImage',
             'introVideoMedia',
+            'introVideoPosterMedia',
             'street',
             'amenities.category',
             'amenities.imageMedia',

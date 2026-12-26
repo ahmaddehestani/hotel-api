@@ -7,3 +7,5 @@
 - پاسخ موفق: HTTP 200 با data خالی و پیام حذف.
 - خطاها: HTTP 401، 403، 404 یا 422. فایل ردشده در Storage ثبت نمی‌شود.
 - handler: PresentationMediaController؛ اعتبارسنجی مشترک ValidMediaUpload.
+
+- حذف ویدیو، پوستر مستقل `intro_video_poster` را حذف نمی‌کند.

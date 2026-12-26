@@ -8,3 +8,5 @@
 - پاسخ موفق: HTTP 201 و MediaResource با id، name، mime_type، size، url.
 - خطاها: HTTP 401، 403، 404 یا 422. فایل ردشده در Storage ثبت نمی‌شود.
 - handler: PresentationMediaController؛ اعتبارسنجی مشترک ValidMediaUpload.
+
+- جایگزینی ویدیو، پوستر مستقل `intro_video_poster` را حذف نمی‌کند.

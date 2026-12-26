@@ -40,6 +40,7 @@ class HotelResource extends JsonResource
             'hotel_type' => HotelTypeResource::make($this->whenLoaded('hotelType')),
             'featured_image' => MediaResource::make($this->whenLoaded('featuredImageMedia')),
             'intro_video' => MediaResource::make($this->whenLoaded('introVideoMedia')),
+            'intro_video_poster' => $this->whenLoaded('introVideoPosterMedia', fn () => MediaResource::make($this->introVideoPosterMedia)),
             'street' => StreetResource::make($this->whenLoaded('street')),
             'amenities' => AmenityResource::collection($this->whenLoaded('amenities')),
             'rooms' => $this->whenLoaded('rooms', fn () => RoomOptionResource::collection($this->rooms->flatMap(fn ($room) => $room->mealPlans->map(fn ($plan) => ['room' => $room, 'meal_plan' => $plan])))),

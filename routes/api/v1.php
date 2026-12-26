@@ -209,6 +209,8 @@ Route::prefix('admin')
         Route::post('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'hotelImage'])->name('hotels.featured-image.store');
         Route::delete('/hotels/{hotel}/featured-image', [PresentationMediaController::class, 'deleteHotelImage'])->name('hotels.featured-image.destroy');
         Route::post('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'hotelVideo'])->name('hotels.intro-video.store');
+        Route::post('/hotels/{hotel}/intro-video-poster', [PresentationMediaController::class, 'hotelVideoPoster'])->name('hotels.intro-video-poster.store');
+        Route::delete('/hotels/{hotel}/intro-video-poster', [PresentationMediaController::class, 'deleteHotelVideoPoster'])->name('hotels.intro-video-poster.destroy');
         Route::post('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'roomImage'])->name('hotels.rooms.featured-image.store');
         Route::delete('/hotels/{hotel}/rooms/{room}/featured-image', [PresentationMediaController::class, 'deleteRoomImage'])->name('hotels.rooms.featured-image.destroy');
         Route::delete('/hotels/{hotel}/intro-video', [PresentationMediaController::class, 'deleteHotelVideo'])->name('hotels.intro-video.destroy');

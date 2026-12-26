@@ -142,10 +142,17 @@ class Hotel extends Model implements HasMedia
         return $this->media()->one()->where('collection_name', 'intro_video');
     }
 
+    public function introVideoPosterMedia(): MorphOne
+    {
+        return $this->media()->one()->where('collection_name', 'intro_video_poster')->orderByDesc('id');
+    }
+
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('featured_image')->singleFile();
         $this->addMediaCollection('intro_video')->singleFile();
+        // Replacement is managed by PromoMediaService to retain the previous file until commit.
+        $this->addMediaCollection('intro_video_poster')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 
     public function policies(): HasMany
