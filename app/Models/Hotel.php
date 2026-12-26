@@ -147,11 +147,18 @@ class Hotel extends Model implements HasMedia
         return $this->media()->one()->where('collection_name', 'intro_video_poster')->orderByDesc('id');
     }
 
+    // Fetch both collections in one query to avoid mixing two committed versions.
+    public function introMedia(): MorphMany
+    {
+        return $this->media()->whereIn('collection_name', ['intro_video', 'intro_video_poster'])->orderByDesc('id');
+    }
+
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('featured_image')->singleFile();
-        $this->addMediaCollection('intro_video')->singleFile();
-        // Replacement is managed by PromoMediaService to retain the previous file until commit.
+        // Both collections are single-file at the API boundary, with transactional
+        // replacement in PromoMediaService rather than Spatie's early file deletion.
+        $this->addMediaCollection('intro_video');
         $this->addMediaCollection('intro_video_poster')->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 

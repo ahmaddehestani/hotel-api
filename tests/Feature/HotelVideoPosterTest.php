@@ -4,7 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Hotel;
 use App\Models\User;
+use App\Services\PromoMediaService;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\MediaCollections\Filesystem;
 use Tests\Support\DomainApiTestCase;
@@ -14,6 +18,21 @@ class HotelVideoPosterTest extends DomainApiTestCase
     private function posterUrl(Hotel $hotel): string
     {
         return '/api/v1/admin/hotels/'.$hotel->getKey().'/intro-video-poster';
+    }
+
+    private function videoFile(): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent('intro.mp4', base64_decode('AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMUbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAAGQAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAj90cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAABkAAAAAAABAAAAAAG3bWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAABABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABYm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAASJzdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MS4xOS4xMDEgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAFA8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAN2QAAAAAAAAABhzdHRzAAAAAAAAAAEAAAABAAAEAAAAABxzdHNjAAAAAAAAAAEAAAABAAAAAQAAAAEAAAAUc3RzegAAAAAAAALFAAAAAQAAABRzdGNvAAAAAAAAAAEAAANEAAAAYXVkdGEAAABZbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAsaWxzdAAAACSpdG9vAAAAHGRhdGEAAAABAAAAAExhdmY2MS43LjEwMwAAAAhmcmVlAAACzW1kYXQAAAKuBgX//6rcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MyBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgzOjB4MTEzIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0xIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTMgYl9weXJhbWlkPTIgYl9hZGFwdD0xIGJfYmlhcz0wIGRpcmVjdD0xIHdlaWdodGI9MSBvcGVuX2dvcD0wIHdlaWdodHA9MiBrZXlpbnQ9MjUwIGtleWludF9taW49MTAgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAPZYiEADf//vbw/gU2VgTB'));
+    }
+
+    private function videoUrl(Hotel $hotel): string
+    {
+        return '/api/v1/admin/hotels/'.$hotel->getKey().'/intro-video';
+    }
+
+    private function uploadVideo(Hotel $hotel)
+    {
+        return $this->post($this->videoUrl($hotel), ['file' => $this->videoFile()], ['Accept' => 'application/json']);
     }
 
     private function upload(Hotel $hotel, UploadedFile $file)
@@ -32,6 +51,10 @@ class HotelVideoPosterTest extends DomainApiTestCase
         $this->signInAsAdmin();
         $adminUrl = '/api/v1/admin/hotels/'.$hotel->getKey();
         $this->getJson($adminUrl)->assertOk()->assertJsonPath('data.intro_video_poster', null);
+
+        $this->upload($hotel, UploadedFile::fake()->image('orphan.jpg'))->assertUnprocessable()->assertJsonValidationErrors('file');
+        $video = $this->uploadVideo($hotel)->assertCreated()->json('data.id');
+        $videoPath = $hotel->introVideoMedia()->firstOrFail()->getPathRelativeToRoot();
 
         $first = $this->upload($hotel, UploadedFile::fake()->image('poster.jpg', 32, 32))
             ->assertCreated()->assertJsonPath('data.mime_type', 'image/jpeg')
@@ -59,6 +82,8 @@ class HotelVideoPosterTest extends DomainApiTestCase
         $this->getJson($adminUrl)->assertOk()->assertJsonPath('data.intro_video_poster', null);
         $this->getJson('/api/v1/hotels/'.$hotel->slug)->assertOk()->assertJsonPath('data.intro_video_poster', null);
         $this->deleteJson($this->posterUrl($hotel))->assertOk();
+        $this->assertDatabaseHas('media', ['id' => $video, 'collection_name' => 'intro_video']);
+        Storage::disk('public')->assertExists($videoPath);
     }
 
     public function test_invalid_oversized_and_storage_failed_uploads_preserve_the_old_poster(): void
@@ -66,6 +91,7 @@ class HotelVideoPosterTest extends DomainApiTestCase
         Storage::fake('public');
         $this->signInAsAdmin();
         $hotel = $this->createHotel($this->createCity());
+        $this->uploadVideo($hotel)->assertCreated();
         $old = $this->upload($hotel, UploadedFile::fake()->image('old.jpg'))->assertCreated()->json('data.id');
         $oldPath = $hotel->introVideoPosterMedia()->firstOrFail()->getPathRelativeToRoot();
 
@@ -90,43 +116,151 @@ class HotelVideoPosterTest extends DomainApiTestCase
         $this->getJson('/api/v1/admin/hotels/'.$hotel->getKey())->assertOk()->assertJsonPath('data.intro_video_poster.id', $old);
     }
 
-    public function test_poster_and_video_and_featured_image_are_independent_and_owner_scoped(): void
+    public function test_video_replacement_and_deletion_remove_only_its_poster(): void
     {
         Storage::fake('public');
         $this->signInAsAdmin();
         $city = $this->createCity();
         $hotel = $this->createHotel($city);
         $other = $this->createHotel($city);
+        $video = $this->uploadVideo($hotel)->assertCreated()->json('data.id');
+        $otherVideo = $this->uploadVideo($other)->assertCreated()->json('data.id');
         $poster = $this->upload($hotel, UploadedFile::fake()->image('poster.jpg'))->assertCreated()->json('data.id');
         $otherPoster = $this->upload($other, UploadedFile::fake()->image('other.jpg'))->assertCreated()->json('data.id');
         $featured = $this->postJson('/api/v1/admin/hotels/'.$hotel->getKey().'/featured-image', [
             'file' => UploadedFile::fake()->image('cover.jpg'),
         ])->assertCreated()->json('data.id');
+        $oldVideoPath = $hotel->introVideoMedia()->firstOrFail()->getPathRelativeToRoot();
+        $oldPosterPath = $hotel->introVideoPosterMedia()->firstOrFail()->getPathRelativeToRoot();
 
-        // Seed the media collection through Spatie, without relying on a video encoder.
-        // This exercises the same singleFile collection used by the video upload endpoint.
-        $video = $hotel->addMedia(UploadedFile::fake()->createWithContent('first.mp4', 'video fixture'))
-            ->toMediaCollection('intro_video', 'public');
-        $replacement = $hotel->fresh()->addMedia(UploadedFile::fake()->createWithContent('second.mp4', 'replacement fixture'))
-            ->toMediaCollection('intro_video', 'public');
-        $this->assertDatabaseMissing('media', ['id' => $video->id]);
-        $this->assertDatabaseHas('media', ['id' => $poster]);
-        $videoUrl = '/api/v1/admin/hotels/'.$hotel->getKey().'/intro-video';
-        $this->deleteJson($videoUrl)->assertOk();
-        $this->assertDatabaseMissing('media', ['id' => $replacement->id]);
-        $this->getJson('/api/v1/hotels/'.$hotel->slug)->assertOk()->assertJsonPath('data.intro_video_poster.id', $poster);
-
-        $remainingVideo = $hotel->fresh()->addMedia(UploadedFile::fake()->createWithContent('third.mp4', 'video fixture'))
-            ->toMediaCollection('intro_video', 'public');
-        $this->deleteJson($this->posterUrl($hotel))->assertOk();
+        $replacement = $this->uploadVideo($hotel)->assertCreated()->json('data.id');
+        $this->assertDatabaseMissing('media', ['id' => $video]);
         $this->assertDatabaseMissing('media', ['id' => $poster]);
-        $this->assertDatabaseHas('media', ['id' => $remainingVideo->id, 'collection_name' => 'intro_video']);
-        $this->assertDatabaseHas('media', ['id' => $featured, 'collection_name' => 'featured_image']);
-        $this->assertDatabaseHas('media', ['id' => $otherPoster, 'model_id' => $other->getKey()]);
+        Storage::disk('public')->assertMissing($oldVideoPath);
+        Storage::disk('public')->assertMissing($oldPosterPath);
         $this->getJson('/api/v1/hotels/'.$hotel->slug)->assertOk()
-            ->assertJsonPath('data.intro_video.id', $remainingVideo->id)
-            ->assertJsonPath('data.featured_image.id', $featured)
+            ->assertJsonPath('data.intro_video.id', $replacement)
             ->assertJsonPath('data.intro_video_poster', null);
+
+        $newPoster = $this->upload($hotel, UploadedFile::fake()->image('new.jpg'))->assertCreated()->json('data.id');
+        $newVideoPath = $hotel->introVideoMedia()->firstOrFail()->getPathRelativeToRoot();
+        $newPosterPath = $hotel->introVideoPosterMedia()->firstOrFail()->getPathRelativeToRoot();
+        $this->deleteJson($this->videoUrl($hotel))->assertOk();
+        $this->assertDatabaseMissing('media', ['id' => $replacement]);
+        $this->assertDatabaseMissing('media', ['id' => $newPoster]);
+        Storage::disk('public')->assertMissing($newVideoPath);
+        Storage::disk('public')->assertMissing($newPosterPath);
+        foreach ([$featured, $otherVideo, $otherPoster] as $id) {
+            $this->assertDatabaseHas('media', ['id' => $id]);
+        }
+        $this->getJson('/api/v1/admin/hotels/'.$hotel->getKey())->assertOk()
+            ->assertJsonPath('data.intro_video', null)
+            ->assertJsonPath('data.intro_video_poster', null);
+    }
+
+    public function test_failed_video_replacement_preserves_video_and_poster(): void
+    {
+        Storage::fake('public');
+        $this->signInAsAdmin();
+        $hotel = $this->createHotel($this->createCity());
+        $video = $this->uploadVideo($hotel)->assertCreated()->json('data.id');
+        $poster = $this->upload($hotel, UploadedFile::fake()->image('poster.jpg'))->assertCreated()->json('data.id');
+        $videoPath = $hotel->introVideoMedia()->firstOrFail()->getPathRelativeToRoot();
+        $posterPath = $hotel->introVideoPosterMedia()->firstOrFail()->getPathRelativeToRoot();
+
+        $this->post($this->videoUrl($hotel), ['file' => UploadedFile::fake()->createWithContent('bad.mp4', 'not video')], ['Accept' => 'application/json'])
+            ->assertUnprocessable()->assertJsonValidationErrors('file');
+        $this->mock(Filesystem::class, function ($mock): void {
+            $mock->shouldReceive('add')->andThrow(new \RuntimeException('simulated video storage failure'));
+            $mock->shouldReceive('removeAllFiles')->zeroOrMoreTimes();
+        });
+        $this->uploadVideo($hotel)->assertStatus(500);
+        $this->assertSame(2, $hotel->introMedia()->count());
+        Storage::disk('public')->assertExists($videoPath);
+        Storage::disk('public')->assertExists($posterPath);
+        $this->getJson('/api/v1/admin/hotels/'.$hotel->getKey())->assertOk()
+            ->assertJsonPath('data.intro_video.id', $video)
+            ->assertJsonPath('data.intro_video_poster.id', $poster);
+    }
+
+    public function test_legacy_orphan_is_hidden_and_removed_when_video_is_uploaded(): void
+    {
+        Storage::fake('public');
+        $this->signInAsAdmin();
+        $hotel = $this->createHotel($this->createCity());
+        $orphan = $hotel->addMedia(UploadedFile::fake()->image('orphan.jpg'))->toMediaCollection('intro_video_poster', 'public');
+        $this->getJson('/api/v1/hotels/'.$hotel->slug)->assertOk()->assertJsonPath('data.intro_video_poster', null);
+        $this->getJson('/api/v1/admin/hotels/'.$hotel->getKey())->assertOk()->assertJsonPath('data.intro_video_poster', null);
+        $this->upload($hotel, UploadedFile::fake()->image('rejected.jpg'))->assertUnprocessable()->assertJsonValidationErrors('file');
+        $this->uploadVideo($hotel)->assertCreated();
+        $this->assertDatabaseMissing('media', ['id' => $orphan->id]);
+    }
+
+    public function test_poster_upload_rechecks_video_on_locked_owner_even_if_model_was_loaded_before_delete(): void
+    {
+        Storage::fake('public');
+        $this->signInAsAdmin();
+        $hotel = $this->createHotel($this->createCity());
+        $this->uploadVideo($hotel)->assertCreated();
+        $stale = $hotel->fresh()->load('introMedia');
+        $this->deleteJson($this->videoUrl($hotel))->assertOk();
+
+        try {
+            app(PromoMediaService::class)->replaceHotelIntroPoster($stale, UploadedFile::fake()->image('poster.jpg'));
+            $this->fail('A stale model must not allow an orphan poster.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('file', $exception->errors());
+        }
+        $this->assertSame(0, $hotel->introMedia()->count());
+    }
+
+    public function test_intro_media_mutations_share_the_same_mysql_owner_lock(): void
+    {
+        if (DB::connection()->getDriverName() !== 'mysql') {
+            $this->markTestSkipped('Requires the isolated MySQL/MariaDB test database and two connections.');
+        }
+
+        Storage::fake('public');
+        $this->signInAsAdmin();
+        $hotel = $this->createHotel($this->createCity());
+        $video = $this->uploadVideo($hotel)->assertCreated()->json('data.id');
+        $poster = $this->upload($hotel, UploadedFile::fake()->image('poster.jpg'))->assertCreated()->json('data.id');
+        $service = app(PromoMediaService::class);
+        $default = DB::connection();
+        config(['database.connections.intro_lock_test' => $default->getConfig()]);
+        $other = DB::connection('intro_lock_test');
+        $timeout = (int) $default->selectOne('SELECT @@SESSION.innodb_lock_wait_timeout AS timeout')->timeout;
+
+        try {
+            $other->beginTransaction();
+            $other->table('hotels')->where('id', $hotel->getKey())->lockForUpdate()->first();
+            $default->statement('SET SESSION innodb_lock_wait_timeout = 1');
+
+            foreach ([
+                fn () => $service->replaceHotelIntroVideo($hotel, $this->videoFile()),
+                fn () => $service->replaceHotelIntroPoster($hotel, UploadedFile::fake()->image('replacement.jpg')),
+                fn () => $service->deleteHotelIntroVideo($hotel),
+                fn () => $service->delete($hotel, 'intro_video_poster'),
+            ] as $mutation) {
+                try {
+                    $mutation();
+                    $this->fail('The second connection must wait for the owner lock.');
+                } catch (QueryException $exception) {
+                    $this->assertSame(1205, (int) $exception->errorInfo[1]);
+                }
+            }
+        } finally {
+            if ($other->transactionLevel() > 0) {
+                $other->rollBack();
+            }
+            DB::purge('intro_lock_test');
+            $default->statement('SET SESSION innodb_lock_wait_timeout = '.$timeout);
+        }
+
+        $this->assertDatabaseHas('media', ['id' => $video]);
+        $this->assertDatabaseHas('media', ['id' => $poster]);
+        $this->deleteJson($this->videoUrl($hotel))->assertOk();
+        $this->assertSame(0, $hotel->introMedia()->count());
     }
 
     public function test_poster_management_requires_admin_and_existing_hotel(): void

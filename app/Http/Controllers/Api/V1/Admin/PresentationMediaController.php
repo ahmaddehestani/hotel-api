@@ -31,15 +31,19 @@ class PresentationMediaController extends ApiBaseController
         return $this->store($request, $hotel, 'featured_image');
     }
 
-    public function hotelVideo(AdminPresentationMediaRequest $request, Hotel $hotel): JsonResponse
+    public function hotelVideo(AdminPresentationMediaRequest $request, Hotel $hotel, PromoMediaService $media): JsonResponse
     {
-        return $this->store($request, $hotel, 'intro_video');
+        return $this->successResponse(
+            MediaResource::make($media->replaceHotelIntroVideo($hotel, $request->file('file'))),
+            'Media uploaded successfully.',
+            201
+        );
     }
 
     public function hotelVideoPoster(AdminPresentationMediaRequest $request, Hotel $hotel, PromoMediaService $media): JsonResponse
     {
         return $this->successResponse(
-            MediaResource::make($media->replace($hotel, 'intro_video_poster', $request->file('file'), atomicReplacement: true)),
+            MediaResource::make($media->replaceHotelIntroPoster($hotel, $request->file('file'))),
             'Media uploaded successfully.',
             201
         );
@@ -60,7 +64,12 @@ class PresentationMediaController extends ApiBaseController
     public function deleteProvinceImage(Province $province): JsonResponse { return $this->delete($province, 'featured_image'); }
     public function deleteCityImage(City $city): JsonResponse { return $this->delete($city, 'featured_image'); }
     public function deleteHotelImage(Hotel $hotel): JsonResponse { return $this->delete($hotel, 'featured_image'); }
-    public function deleteHotelVideo(Hotel $hotel): JsonResponse { return $this->delete($hotel, 'intro_video'); }
+    public function deleteHotelVideo(Hotel $hotel, PromoMediaService $media): JsonResponse
+    {
+        $media->deleteHotelIntroVideo($hotel);
+
+        return $this->successResponse([], 'Media deleted successfully.');
+    }
 
     public function deleteRoomImage(Hotel $hotel, Room $room): JsonResponse
     {

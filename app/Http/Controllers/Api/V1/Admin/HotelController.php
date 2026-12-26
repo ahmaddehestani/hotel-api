@@ -15,7 +15,7 @@ class HotelController extends ApiBaseController
     public function index(AdminHotelIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();
-        $query = Hotel::query()->with(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'featuredImageMedia', 'introVideoMedia', 'introVideoPosterMedia'])->withAvg('approvedReviews', 'rating')->orderBy('name');
+        $query = Hotel::query()->with(['city.featuredImageMedia', 'city.province.featuredImageMedia', 'hotelType', 'featuredImageMedia', 'introMedia'])->withAvg('approvedReviews', 'rating')->orderBy('name');
 
         if (isset($filters['q'])) {
             $query->where(function ($query) use ($filters) {
@@ -90,8 +90,7 @@ class HotelController extends ApiBaseController
             'hotelType',
             'street',
             'featuredImageMedia',
-            'introVideoMedia',
-            'introVideoPosterMedia',
+            'introMedia',
             'amenities' => fn ($query) => $query->with(['category', 'imageMedia'])->orderBy('name'),
         ])->loadAvg('approvedReviews', 'rating');
     }

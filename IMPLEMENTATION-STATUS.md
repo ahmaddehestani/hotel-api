@@ -570,3 +570,8 @@ route:list فعلی، ۸۶ route مدیریتی زیر `/api/v1/admin` و ۱۲ r
 - دو مسیر POST/DELETE مدیریت با اعتبارسنجی تصویری موجود. فیلد nullable با MediaResource در جزئیات عمومی و خروجی‌های مدیریت، با eager loading.
 - بدون Migration یا Dependency جدید. PHPUnit و Swagger runtime: NOT_RUN.
 - گزارش: [PHASE-22-HOTEL-VIDEO-POSTER.md](PHASE-22-HOTEL-VIDEO-POSTER.md).
+
+## Phase 22.1 — چرخه عمر پوستر ویدیو
+
+- عملیات ثبت و حذف ویدیو و پوستر از قفل مشترک ردیف هتل استفاده می‌کنند. پوستر بدون ویدیو در API null است و آپلود آن 422 می‌دهد.
+- پاک‌سازی رکوردهای قبلی تراکنشی و پاک‌سازی فایل‌ها best effort پس از commit است. بدون Migration؛ runtime و Swagger generation: NOT_RUN.

@@ -606,9 +606,9 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 
 ## پوستر ویدیوی معرفی — Phase 22
 
-فیلد `intro_video_poster` در پاسخ هتل از نوع MediaResource (`id`, `name`, `mime_type`, `size`, `url`) یا `null` است. آدرس `url` برای Poster ویدیو در فرانت‌اند استفاده می‌شود. `intro_video` و `featured_image` مستقل هستند.
+فیلد `intro_video_poster` در پاسخ هتل از نوع MediaResource (`id`, `name`, `mime_type`, `size`, `url`) یا `null` است. آدرس `url` برای Poster ویدیو در فرانت‌اند استفاده می‌شود. پوستر فقط برای هتل دارای `intro_video` نمایش داده می‌شود؛ `featured_image` مستقل است.
 
 - [آپلود یا جایگزینی پوستر](routes/api-v1-admin-hotels-intro-video-poster-store.md): POST multipart/form-data، فایل `file`، JPEG/PNG/WebP حداکثر ۴ MiB.
 - [حذف پوستر](routes/api-v1-admin-hotels-intro-video-poster-destroy.md): DELETE، پاسخ 200.
 - مسیرهای نمایش: جزئیات عمومی هتل، جزئیات و فهرست مدیریت و پاسخ ایجاد/ویرایش هتل.
-- ذخیره در Media Library موجود، بدون Migration. تغییر یا حذف ویدیو و پوستر بر یکدیگر اثر ندارد.
+- ذخیره در Media Library موجود، بدون Migration. آپلود پوستر بدون ویدیو با 422 و خطای `file` رد می‌شود. حذف یا جایگزینی موفق ویدیو پوستر قبلی را نیز حذف می‌کند؛ شکست جایگزینی ویدیو هر دو رسانه قبلی را حفظ می‌کند. حذف یا جایگزینی پوستر اثری بر ویدیو ندارد.
