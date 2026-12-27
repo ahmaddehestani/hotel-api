@@ -369,6 +369,7 @@ class HotelGalleryUploadSecurityTest extends TestCase
             'email' => 'admin@example.test',
             'password' => 'test-password',
         ]);
+        $admin->forceFill(['primary_admin_key' => User::PRIMARY_ADMIN_KEY])->save();
         $admin->assignRole(Role::findOrCreate('admin', 'web'));
 
         return $this->actingAs($admin, 'sanctum');

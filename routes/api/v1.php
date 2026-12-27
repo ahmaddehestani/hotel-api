@@ -109,7 +109,7 @@ Route::post('/admin/auth/login', [AdminAuthController::class, 'login'])
     ->name('api.v1.admin.auth.login');
 
 Route::prefix('admin')
-    ->middleware(['auth:sanctum', 'role:admin'])
+    ->middleware(['auth:sanctum', 'role:admin', \App\Http\Middleware\EnsurePrimaryAdmin::class])
     ->name('api.v1.admin.')
     ->group(function () {
         Route::get('/site-settings', [\App\Http\Controllers\Api\V1\Admin\SiteSettingsController::class, 'show'])->name('api.v1.admin.site-settings.show');
@@ -141,6 +141,7 @@ Route::prefix('admin')
         Route::get('/auth/sessions', [AdminAuthController::class, 'sessions'])->name('auth.sessions.index');
         Route::delete('/auth/sessions/{session}', [AdminAuthController::class, 'revokeSession'])->name('auth.sessions.destroy');
         Route::post('/auth/logout-all', [AdminAuthController::class, 'logoutAll'])->name('auth.logout-all');
+        Route::patch('/auth/change-password', [AdminAuthController::class, 'changePassword'])->middleware('throttle:5,1')->name('auth.change-password');
 
         Route::get('/faq-bank/{scope}/items', [FaqBankItemController::class, 'index'])->name('faq-bank.items.index');
         Route::post('/faq-bank/{scope}/items', [FaqBankItemController::class, 'store'])->name('faq-bank.items.store');
@@ -160,7 +161,6 @@ Route::prefix('admin')
         Route::delete('/faqs/{scope}/{owner}/custom/{faq}', [FaqOwnerController::class, 'destroyCustom'])->where('scope', 'hotel|city|province|landing|article')->name('faqs.owner.custom.destroy');
 
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
-        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
         Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
         Route::patch('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
 

@@ -32,6 +32,7 @@ class Hotel extends Model implements HasMedia
         'full_name',
         'slug',
         'description',
+        'food_menu',
         'short_description',
         'star_rating',
         'address',

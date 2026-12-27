@@ -37,6 +37,8 @@ class HotelRequest extends ApiFormRequest
             'hotel_type_id' => ['sometimes', 'nullable', 'integer', $hotelTypeRule],
             'full_name' => ['sometimes', 'nullable', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
+            // TEXT holds 65,535 bytes; 16,383 UTF-8 characters fit even at four bytes each.
+            'food_menu' => ['sometimes', 'nullable', 'string', 'max:16383'],
             'short_description' => ['sometimes', 'nullable', 'string', 'max:500'],
             'star_rating' => ['sometimes', 'nullable', 'integer', 'between:1,5'],
             'address' => ['sometimes', 'nullable', 'string'],

@@ -39,6 +39,7 @@ abstract class DomainApiTestCase extends TestCase
             'email' => 'admin@example.test',
             'password' => 'test-password',
         ]);
+        $admin->forceFill(['primary_admin_key' => User::PRIMARY_ADMIN_KEY])->save();
         $admin->assignRole($role);
 
         return $admin;

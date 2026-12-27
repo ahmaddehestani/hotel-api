@@ -19,13 +19,13 @@
 | `api.v1.admin.amenity-categories.update` | `PUT / PATCH` | `/api/v1/admin/amenity-categories/{amenity_category}` | [api-v1-admin-amenity-categories-update.md](api-v1-admin-amenity-categories-update.md) |
 | `api.v1.admin.amenity-categories.destroy` | `DELETE` | `/api/v1/admin/amenity-categories/{amenity_category}` | [api-v1-admin-amenity-categories-destroy.md](api-v1-admin-amenity-categories-destroy.md) |
 | `api.v1.admin.auth.login` | `POST` | `/api/v1/admin/auth/login` | [api-v1-admin-auth-login.md](api-v1-admin-auth-login.md) |
+| `api.v1.admin.auth.change-password` | `PATCH` | `/api/v1/admin/auth/change-password` | [api-v1-admin-auth-change-password.md](api-v1-admin-auth-change-password.md) |
 | `api.v1.admin.auth.logout` | `POST` | `/api/v1/admin/auth/logout` | [api-v1-admin-auth-logout.md](api-v1-admin-auth-logout.md) |
 | `api.v1.admin.auth.me` | `GET / HEAD` | `/api/v1/admin/auth/me` | [api-v1-admin-auth-me.md](api-v1-admin-auth-me.md) |
 | `api.v1.admin.auth.sessions.index` | `GET / HEAD` | `/api/v1/admin/auth/sessions` | [api-v1-admin-auth-sessions-index.md](api-v1-admin-auth-sessions-index.md) |
 | `api.v1.admin.auth.sessions.destroy` | `DELETE` | `/api/v1/admin/auth/sessions/{session}` | [api-v1-admin-auth-sessions-destroy.md](api-v1-admin-auth-sessions-destroy.md) |
 | `api.v1.admin.auth.logout-all` | `POST` | `/api/v1/admin/auth/logout-all` | [api-v1-admin-auth-logout-all.md](api-v1-admin-auth-logout-all.md) |
 | `api.v1.admin.users.index` | `GET / HEAD` | `/api/v1/admin/users` | [api-v1-admin-users-index.md](api-v1-admin-users-index.md) |
-| `api.v1.admin.users.store` | `POST` | `/api/v1/admin/users` | [api-v1-admin-users-store.md](api-v1-admin-users-store.md) |
 | `api.v1.admin.users.show` | `GET / HEAD` | `/api/v1/admin/users/{user}` | [api-v1-admin-users-show.md](api-v1-admin-users-show.md) |
 | `api.v1.admin.users.update` | `PATCH` | `/api/v1/admin/users/{user}` | [api-v1-admin-users-update.md](api-v1-admin-users-update.md) |
 | `api.v1.admin.cities.index` | `GET / HEAD` | `/api/v1/admin/cities` | [api-v1-admin-cities-index.md](api-v1-admin-cities-index.md) |

@@ -575,3 +575,9 @@ route:list فعلی، ۸۶ route مدیریتی زیر `/api/v1/admin` و ۱۲ r
 
 - عملیات ثبت و حذف ویدیو و پوستر از قفل مشترک ردیف هتل استفاده می‌کنند. پوستر بدون ویدیو در API null است و آپلود آن 422 می‌دهد.
 - پاک‌سازی رکوردهای قبلی تراکنشی و پاک‌سازی فایل‌ها best effort پس از commit است. بدون Migration؛ runtime و Swagger generation: NOT_RUN.
+
+## Phase 23 — Hotel Food Menu & Admin Authentication
+
+- food_menu nullable TEXT و Request/Resourceهای هتل؛ دو Migration افزایشی برای متن و نشانگر یکتای ادمین اصلی.
+- مسیر POST users حذف و کد داخلی حفظ شده؛ تنها حساب Seeder با نشانگر و نقش admin دسترسی دارد؛ تغییر رمز و ابطال توکن تراکنشی است. قراردادهای تاریخی متعارض بالا با این بخش جایگزین شده‌اند.
+- PHPUnit، MySQL/SQLite migration execution و Swagger generation: NOT_RUN؛ فایل Swagger فعال به‌صورت ایستا برای Phase 23 اصلاح شده، بازتولید کامل لازم است.
