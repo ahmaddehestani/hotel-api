@@ -107,7 +107,7 @@ class SwaggerDocumentationTest extends TestCase
         $schemas = $spec['components']['schemas'];
 
         foreach ([
-            'AdminLoginRequest', 'AdminUserCreateRequest', 'AdminUserUpdateRequest',
+            'AdminLoginRequest', 'AdminChangePasswordRequest', 'AdminUserUpdateRequest',
             'ProvinceWriteRequest', 'ProvinceUpdateRequest', 'CityWriteRequest', 'CityUpdateRequest',
             'StreetWriteRequest', 'StreetUpdateRequest', 'HotelTypeWriteRequest', 'HotelTypeUpdateRequest',
             'AmenityCategoryWriteRequest', 'AmenityCategoryUpdateRequest', 'AmenityWriteRequest', 'AmenityUpdateRequest',
@@ -196,6 +196,15 @@ class SwaggerDocumentationTest extends TestCase
         $this->assertSame(['province_id', 'name', 'slug'], $schemas['CityWriteRequest']['required']);
         $this->assertArrayNotHasKey('required', $schemas['CityUpdateRequest']);
         $this->assertContains('null', $schemas['HotelWriteRequest']['properties']['street_id']['type']);
+        foreach (['HotelWriteRequest', 'HotelUpdateRequest', 'AdminHotelResource'] as $component) {
+            $this->assertSame(['string', 'null'], $schemas[$component]['properties']['food_menu']['type']);
+            $this->assertSame(16383, $schemas[$component]['properties']['food_menu']['maxLength']);
+        }
+        $this->assertSame(['string', 'null'], $schemas['HotelResource']['allOf'][1]['properties']['food_menu']['type']);
+        $this->assertArrayNotHasKey('post', $spec['paths']['/api/v1/admin/users']);
+        $change = $spec['paths']['/api/v1/admin/auth/change-password']['patch'];
+        $this->assertSame('#/components/schemas/AdminChangePasswordRequest', $change['requestBody']['content']['application/json']['schema']['$ref']);
+        $this->assertSame(12, $schemas['AdminChangePasswordRequest']['properties']['password']['minLength']);
         $this->assertArrayNotHasKey('hotel_id', $schemas['RoomWriteRequest']['properties']);
         $this->assertSame(['name', 'base_capacity', 'meal_plans'], $schemas['RoomWriteRequest']['required']);
         $this->assertArrayHasKey('ApiPaginatedHotelListResource', $schemas);

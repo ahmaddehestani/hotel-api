@@ -99,7 +99,7 @@ GET تجمیعی homepage: banners,stories,featured_cities,featured_hotels,lates
 
 ## N. امنیت و زیرساخت
 
-یک مدیر با نقش admin موجود؛ Sanctum token با اعتبار پیش‌فرض ۳۰ روز و قابل تنظیم؛ حفظ مدیریت نشست فعلی و عدم ساخت جدول موازی. روش جاری ایجاد مدیر و AdminUserSeeder خارج از محدودهٔ تغییر این فاز است. API تغییر گذرواژهٔ مدیر، Password Reset، Forgot Password، OTP، Refresh Token و ابطال Token به‌علت تغییر گذرواژه موردنیاز نیستند و ایجاد نمی‌شوند. عدم عضویت عمومی؛ عدم افزودن نقش‌های نویسنده و مدیر محتوا. بدون پشتیبان‌گیری (خودکار یا ماژول)، بدون Audit Log. CORS production فقط دامنه‌های مجاز، HTTPS، APP_DEBUG=false، Swagger محدود، rate limit، کنترل مالکیت رابطه والد، validation، عدم افشای stack/SQL/token/PII، Composer audit، worker و scheduler در سرور. فایل‌ها با بررسی بایت واقعی/نوع/ساختار/decode، پسوند سازگار، نام امن تصادفی؛ سقف و فرمت مصوب رسانه هتل از سورس حفظ شود. GIF مقاله و ویدیو استوری اعتبارسنجی مستقل؛ سقف دقیق در مرحله رسانه تعیین شود. HTML با sanitizer معتبر allowlist، حذف script/event handler/URL خطرناک؛ اگر پکیج لازم است اجازه بگیرید.
+یک مدیر با نقش admin موجود؛ Sanctum token با اعتبار پیش‌فرض ۳۰ روز و قابل تنظیم؛ حفظ مدیریت نشست فعلی و عدم ساخت جدول موازی. طبق تصمیم Phase 23 فقط حساب اصلی Seeder حق ورود و مدیریت دارد؛ تغییر گذرواژهٔ خود مدیر با رمز فعلی و تأیید و ابطال تمام Tokenها مجاز است. Password Reset، Forgot Password، OTP و Refresh Token ایجاد نمی‌شوند. مسیر HTTP ساخت کاربر حذف و کد داخلی حفظ می‌شود. عدم عضویت عمومی؛ عدم افزودن نقش‌های نویسنده و مدیر محتوا. بدون پشتیبان‌گیری (خودکار یا ماژول)، بدون Audit Log. CORS production فقط دامنه‌های مجاز، HTTPS، APP_DEBUG=false، Swagger محدود، rate limit، کنترل مالکیت رابطه والد، validation، عدم افشای stack/SQL/token/PII، Composer audit، worker و scheduler در سرور. فایل‌ها با بررسی بایت واقعی/نوع/ساختار/decode، پسوند سازگار، نام امن تصادفی؛ سقف و فرمت مصوب رسانه هتل از سورس حفظ شود. GIF مقاله و ویدیو استوری اعتبارسنجی مستقل؛ سقف دقیق در مرحله رسانه تعیین شود. HTML با sanitizer معتبر allowlist، حذف script/event handler/URL خطرناک؛ اگر پکیج لازم است اجازه بگیرید.
 
 ## ۴. طرح فنی نهایی پیشنهادی دیتابیس
 
@@ -155,7 +155,7 @@ GET تجمیعی homepage: banners,stories,featured_cities,featured_hotels,lates
 | تماس/تنظیمات | GET /site-settings، POST /contact-messages | GET/PATCH /site-settings، media؛ GET /contact-messages و GET/PATCH/DELETE /contact-messages/{id} |
 | بازدید | POST /articles/{slug}/views | GET /articles/{id}/views?from&to&group_by=day/month/year |
 | خانه/جستجو | GET /homepage، GET /autocomplete?q=... | PATCH featured fields در منابع موجود/جدید، ترتیب دستی با عملیات update یا reorder مصوب |
-| امنیت | POST /admin/auth/login موجود | مسیرهای logout/me/sessions/logout-all و مدیریت user موجود؛ endpoint تغییر گذرواژه در محدوده نیست |
+| امنیت | POST /admin/auth/login موجود | مسیرهای logout/me/sessions/logout-all و مدیریت user موجود؛ endpoint تغییر گذرواژه مدیر اصلی در Phase 23 |
 | خزش | sitemap.xml و robots.txt در دامنه frontend؛ API می‌تواند XML/متن لازم را ارائه کند | بازسازی خودکار، نه UI مستقل |
 
 مسیرهای تداخل‌پذیر مانند prices/bulk پیش از پارامتر date ثبت شوند. اگر DELETE با body در client مشکل دارد، endpoint action معادل با مستندات و تأیید قرارداد انتخاب شود. مسیر media مطابق الگوی PresentationMediaController/Media Library موجود و multipart. برای هر list فیلترهای allowlist، pagination و sort پایدار؛ هیچ query خام ورودی. فیلتر مقاله/لندینگ/جاذبه بر نام/عنوان و دسته و شهر در جاذبه. مدیریت می‌تواند همه وضعیت‌ها را ببیند.
@@ -215,3 +215,6 @@ SQLite حافظه‌ای برای suite موجود؛ تست SQL خاص MySQL و 
 - سقف فایل‌های جدید، sanitizer، مکان embed لندینگ، تعداد آیتم‌های homepage، شکل دقیق URL frontend و زمان‌بندی deployment پیش‌فرض فنی‌اند و باید با سورس/فرانت‌اند تطبیق داده شوند. نه پکیج جدید بدون اجازه.
 - PHP/MySQL واقعی، نسخه Local، ffmpeg، DB آزمایشی، سرور و دامنه هنوز راستی‌آزمایی نشده‌اند. نسخه ZIP دارای اسناد متناقض قدیمی است؛ شواهد migration و route جدیدتر ملاک وضعیت ایستا. مالک موفقیت Local را گزارش کرده، اما این بررسی هیچ تستی اجرا نکرده است.
 - این سند طراحی پیشنهادی نهایی برای بازبینی مالک است، نه مجوز اجرای migration یا ادعای تکمیل پیاده‌سازی. پس از تأیید، فازها به ترتیب و با کنترل تغییرات اجرا شوند.
+## الحاق Phase 23
+
+فیلد food_menu متن اختیاری هتل است؛ مستقل از اتاق‌ها و Meal Plan. سیاست AUTH-016 جایگزین بخش‌های متعارض قدیمی احراز هویت است.

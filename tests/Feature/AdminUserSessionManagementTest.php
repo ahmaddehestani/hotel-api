@@ -3,13 +3,17 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Http\Controllers\Api\V1\Admin\UserController;
+use App\Http\Requests\AdminUserRequest;
+use Illuminate\Routing\Redirector;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\Support\DomainApiTestCase;
 
 class AdminUserSessionManagementTest extends DomainApiTestCase
 {
-    public function test_admin_can_list_search_show_create_and_update_users_without_exposing_secrets(): void
+    public function test_admin_can_list_search_show_and_update_users_and_creation_is_not_routed(): void
     {
         $admin = $this->createAdmin();
         $member = User::query()->create([
@@ -36,13 +40,8 @@ class AdminUserSessionManagementTest extends DomainApiTestCase
             'email' => 'sara@example.test',
             'password' => 'a-long-test-password',
             'password_confirmation' => 'a-long-test-password',
-        ])->assertCreated()
-            ->assertJsonPath('data.email', 'sara@example.test')
-            ->assertJsonMissingPath('data.password');
-
-        $created = User::query()->where('email', 'sara@example.test')->firstOrFail();
-        $this->assertTrue(Hash::check('a-long-test-password', $created->password));
-        $this->assertFalse($created->hasRole('admin'));
+        ])->assertStatus(405);
+        $this->assertDatabaseMissing('users', ['email' => 'sara@example.test']);
 
         $this->patchJson('/api/v1/admin/users/'.$member->id, ['name' => 'Nima Updated'])
             ->assertOk()
@@ -59,21 +58,14 @@ class AdminUserSessionManagementTest extends DomainApiTestCase
             'password' => 'member-password',
         ]);
 
-        $this->postJson('/api/v1/admin/users', [
-            'name' => 'Duplicate',
-            'email' => $admin->email,
-            'password' => 'a-long-test-password',
-            'password_confirmation' => 'a-long-test-password',
-        ])->assertUnprocessable()
-            ->assertJsonValidationErrors(['email']);
-
-        $this->postJson('/api/v1/admin/users', [
-            'name' => 'Invalid',
-            'email' => 'invalid-email',
-            'password' => 'short',
-            'password_confirmation' => 'different',
-        ])->assertUnprocessable()
-            ->assertJsonValidationErrors(['email', 'password']);
+        $this->assertInternalCreateValidation([
+            'name' => 'Duplicate', 'email' => $admin->email,
+            'password' => 'a-long-test-password', 'password_confirmation' => 'a-long-test-password',
+        ], ['email']);
+        $this->assertInternalCreateValidation([
+            'name' => 'Invalid', 'email' => 'invalid-email',
+            'password' => 'short', 'password_confirmation' => 'different',
+        ], ['email', 'password']);
 
         $this->patchJson('/api/v1/admin/users/'.$member->id, [
             'password' => 'new-password-value',
@@ -86,6 +78,44 @@ class AdminUserSessionManagementTest extends DomainApiTestCase
             ->assertJsonValidationErrors(['role']);
 
         $this->assertFalse($member->fresh()->hasRole('admin'));
+    }
+
+    private function internalCreateRequest(array $data): AdminUserRequest
+    {
+        $request = AdminUserRequest::create('/internal-test-only', 'POST', $data);
+        $request->setContainer(app())->setRedirector(app(Redirector::class));
+        $request->validateResolved();
+
+        return $request;
+    }
+
+    private function assertInternalCreateValidation(array $data, array $fields): void
+    {
+        try {
+            $this->internalCreateRequest($data);
+            $this->fail('The internal user creation request should fail validation.');
+        } catch (ValidationException $exception) {
+            foreach ($fields as $field) {
+                $this->assertArrayHasKey($field, $exception->errors());
+            }
+        }
+    }
+
+    public function test_internal_user_creation_remains_available_but_unrouted(): void
+    {
+        $this->signInAsAdmin();
+        $request = $this->internalCreateRequest([
+            'name' => 'Sara Guest', 'email' => 'sara@example.test',
+            'password' => 'a-long-test-password', 'password_confirmation' => 'a-long-test-password',
+        ]);
+        $response = app(UserController::class)->store($request);
+
+        $this->assertSame(201, $response->getStatusCode());
+        $created = User::query()->where('email', 'sara@example.test')->firstOrFail();
+        $this->assertTrue(Hash::check('a-long-test-password', $created->password));
+        $this->assertFalse($created->hasRole('admin'));
+        $this->assertNull($created->primary_admin_key);
+        $this->assertArrayNotHasKey('password', $response->getData(true)['data']);
     }
 
     public function test_non_admin_cannot_manage_users_or_sessions(): void

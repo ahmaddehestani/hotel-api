@@ -13,6 +13,13 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
+    public const PRIMARY_ADMIN_KEY = 'seeded-admin';
+
+    public function isPrimaryAdmin(): bool
+    {
+        return $this->primary_admin_key === self::PRIMARY_ADMIN_KEY && $this->hasRole('admin');
+    }
+
     /**
      * The attributes that are mass assignable.
      *
@@ -32,6 +39,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'primary_admin_key',
     ];
 
     /**

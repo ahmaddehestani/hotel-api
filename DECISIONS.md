@@ -39,7 +39,7 @@
 - **AUTH-004 — SUPERSEDED:** الزام پیشین برای ابطال تمام Tokenهای مدیر در نتیجهٔ تغییر گذرواژه، با AUTH-015 جایگزین شد. **مرجع:** DECISIONS.md پیشین و HOTEL-API-MASTER-SPEC.md پیش از اصلاح مالک در ۵ دسامبر ۲۰۲۶.
 - **AUTH-005 — APPROVED:** مدیریت نشست فعلی حفظ شود: مدیر فقط نشست/Tokenهای خود را می‌بیند یا ابطال می‌کند؛ خروج از همه، Token جاری را هم باطل می‌کند؛ Token خام یا hash در Resource نمایش داده نمی‌شود و جدول نشست موازی ساخته نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-006 — APPROVED:** routeهای مدیریتی با auth:sanctum و role:admin محافظت شوند، مگر برای route مشخص تصمیم مصوب دیگری وجود داشته باشد. ساختار Role/Permission موجود بدون تأیید مالک تغییر نکند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
-- **AUTH-007 — APPROVED:** مدیریت کاربر عادی فعلی خودسرانه حذف نشود. ایجاد کاربر از API نقش/مجوز admin به او نمی‌دهد؛ endpoint یا field مدیریت نقش اضافه نشود. گذرواژه حداقل ۱۲ نویسه با تأیید ثبت می‌شود و hash cast User حفظ می‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
+- **AUTH-007 — SUPERSEDED (فقط ثبت HTTP؛ سایر محدودیت‌ها حفظ شدند):** مدیریت کاربر عادی فعلی خودسرانه حذف نشود. ایجاد کاربر از API نقش/مجوز admin به او نمی‌دهد؛ endpoint یا field مدیریت نقش اضافه نشود. گذرواژه حداقل ۱۲ نویسه با تأیید ثبت می‌شود و hash cast User حفظ می‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-008 — APPROVED:** Audit Log مدیریتی لازم نیست و نباید به‌عنوان قابلیت یا Migration پیشنهاد/اضافه شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-009 — APPROVED:** Backup خودکار یا ماژول Backup لازم نیست و نباید ساخته شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-010 — APPROVED:** HTTPS، APP_DEBUG=false در Production، CORS محدود به دامنه‌های مجاز، Swagger محدود، rate limit، کنترل مالکیت والد، validation، عدم افشای stack/SQL/Token/PII، Composer audit و اجرای worker/scheduler لازم Production الزامات امنیتی‌اند. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
@@ -47,7 +47,7 @@
 - **AUTH-012 — APPROVED:** محدودیت فرمت و حجم گالری رسانه هتل که در Phase 06 تأیید شده حفظ شود: تصویر jpg/jpeg/png/webp تا ۴ MiB و ویدیو mp4/webm/ogg-video تا ۲۰ MiB. این محدودیت به GIF مقاله یا ویدیوی استوری تعمیم داده نمی‌شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-013 — APPROVED:** حداقل گذرواژه ۱۲ نویسه برای ایجاد کاربر عادی و hash cast مدل User که در تصمیم Phase 05 ثبت شده، حفظ شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
 - **AUTH-014 — APPROVED:** سیاست‌های حذف کاربر، فعال/غیرفعال‌سازی حساب، ویرایش مدیران از سوی دیگران و تغییر گذرواژه کاربران توسط مدیر در API جدید ایجاد نشوند مگر تصمیم صریح مالک صادر شود. **مرجع:** HOTEL-API-MASTER-SPEC.md، بخش N؛ DECISIONS.md قبلی، تصمیم‌های Phase 05؛ AGENTS.md.
-- **AUTH-015 — APPROVED:** بنا بر دستور صریح مالک در Phase 06.2، API یا جریان self-service تغییر گذرواژهٔ مدیر، Password Reset، Forgot Password، OTP و Refresh Token در محصول ایجاد نشوند؛ Tokenها به‌علت تغییر گذرواژه ابطال نشوند. این تصمیم فقط محدودهٔ قابلیت‌های نام‌برده را تعیین می‌کند و روش جاری bootstrap مدیر را تغییر نمی‌دهد. **مرجع:** آخرین دستور مالک Phase 06.2؛ HOTEL-API-MASTER-SPEC.md، بخش N.
+- **AUTH-015 — SUPERSEDED (تغییر رمز و ابطال توکن؛ ممنوعیت reset/OTP/refresh محفوظ):** بنا بر دستور صریح مالک در Phase 06.2، API یا جریان self-service تغییر گذرواژهٔ مدیر، Password Reset، Forgot Password، OTP و Refresh Token در محصول ایجاد نشوند؛ Tokenها به‌علت تغییر گذرواژه ابطال نشوند. این تصمیم فقط محدودهٔ قابلیت‌های نام‌برده را تعیین می‌کند و روش جاری bootstrap مدیر را تغییر نمی‌دهد. **مرجع:** آخرین دستور مالک Phase 06.2؛ HOTEL-API-MASTER-SPEC.md، بخش N.
 
 ## ۴. هتل‌ها، شهرها، استان‌ها و انواع هتل
 
@@ -329,3 +329,6 @@
 ## Phase 22.1 — چرخه عمر پوستر ویدیوی معرفی (APPROVED)
 
 مطابق دستور صریح مالک پروژه در Phase 22.1، پوستر اختیاری فقط برای هتل دارای ویدیوی معرفی قابل ثبت است. حذف یا جایگزینی موفق ویدیو پوستر قبلی را نیز حذف می‌کند؛ شکست جایگزینی نباید رسانه‌های قبلی را از بین ببرد. تغییر یا حذف پوستر ویدیو را تغییر نمی‌دهد. این تصمیم جایگزین استقلال چرخه عمر در Phase 22 است؛ دو مجموعهٔ Media Library حفظ می‌شوند.
+
+- **AUTH-016 — APPROVED (Phase 23):** فقط حساب اصلی ایجادشده توسط Seeder می‌تواند وارد شود و مدیریت را انجام دهد؛ صرف نقش admin کافی نیست. Route ایجاد کاربر حذف، کد داخلی و Routeهای خواندن/ویرایش حفظ شوند. تغییر گذرواژه خود مدیر اصلی با رمز فعلی، تأیید و ابطال تمامی توکن‌ها مجاز است؛ ثبت‌نام، بازیابی، OTP و تغییر رمز سایر حساب‌ها ممنوع. مرجع: دستور صریح مالک Phase 23.
+- **HOTEL-FOOD-MENU — APPROVED (Phase 23):** متن اختیاری و nullable food_menu مستقل از Meal Plan و قیمت‌گذاری در ایجاد، ویرایش و نمایش جزئیات هتل ارائه شود.

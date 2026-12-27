@@ -34,7 +34,8 @@ return [
     |
     */
 
-    'guard' => ['web'],
+    // This API uses bearer tokens only; browser sessions are not API credentials.
+    'guard' => [],
 
     /*
     |--------------------------------------------------------------------------

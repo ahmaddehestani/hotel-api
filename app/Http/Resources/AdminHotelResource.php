@@ -19,6 +19,7 @@ class AdminHotelResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
+            'food_menu' => $this->food_menu,
             'full_name' => $this->full_name,
             'short_description' => $this->short_description,
             'hotel_type_id' => $this->hotel_type_id,

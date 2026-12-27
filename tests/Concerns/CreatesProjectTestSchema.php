@@ -16,6 +16,7 @@ trait CreatesProjectTestSchema
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->string('primary_admin_key', 32)->nullable()->unique();
             $table->timestamps();
         });
 
@@ -138,6 +139,7 @@ trait CreatesProjectTestSchema
             $table->string('name');
             $table->string('slug')->unique();
             $table->mediumText('description')->nullable();
+            $table->text('food_menu')->nullable();
             $table->string('full_name')->nullable();
             $table->unsignedTinyInteger('star_rating')->nullable();
             $table->text('address')->nullable();
