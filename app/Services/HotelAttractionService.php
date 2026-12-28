@@ -13,7 +13,7 @@ class HotelAttractionService
         try {
             $hotel->attractions()->attach($attraction->getKey(), $data);
         } catch (UniqueConstraintViolationException $exception) {
-            abort(409, 'Attraction is already attached to this hotel.');
+            abort(409, 'این جاذبه قبلاً به همین هتل اختصاص یافته است.');
         }
     }
 

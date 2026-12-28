@@ -31,14 +31,14 @@ class CityController extends ApiBaseController
 
         $cities = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(CityResource::collection($cities), 'Cities retrieved successfully.');
+        return $this->paginatedResponse(CityResource::collection($cities), 'شهرها با موفقیت دریافت شدند.');
     }
 
     public function show(City $city, FaqService $faqs): JsonResponse
     {
         $city->load(['province.featuredImageMedia', 'featuredImageMedia', 'seoMetadata.ogImage']);
         $city->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::City, (int) $city->getKey()));
-        return $this->successResponse(\App\Http\Resources\CityDetailResource::make($city), 'City retrieved successfully.');
+        return $this->successResponse(\App\Http\Resources\CityDetailResource::make($city), 'شهر با موفقیت دریافت شد.');
     }
 
     public function streets(PublicIndexRequest $request, City $city): JsonResponse
@@ -51,6 +51,6 @@ class CityController extends ApiBaseController
 
         $streets = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(StreetResource::collection($streets), 'Streets retrieved successfully.');
+        return $this->paginatedResponse(StreetResource::collection($streets), 'خیابان‌ها با موفقیت دریافت شدند.');
     }
 }

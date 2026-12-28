@@ -38,11 +38,11 @@ class UserSessionService
             abort_unless($token instanceof PersonalAccessToken && $user->tokens()->whereKey($token->getKey())->exists(), 401);
 
             if (! Hash::check($credentials['current_password'], $user->password)) {
-                throw ValidationException::withMessages(['current_password' => 'The current password is incorrect.']);
+                throw ValidationException::withMessages(['current_password' => 'رمز عبور فعلی اشتباه است.']);
             }
 
             if (Hash::check($credentials['password'], $user->password)) {
-                throw ValidationException::withMessages(['password' => 'The new password must differ from the current password.']);
+                throw ValidationException::withMessages(['password' => 'رمز عبور جدید باید با رمز فعلی متفاوت باشد.']);
             }
 
             // Hash explicitly so even a hash-shaped plaintext is treated as a password.

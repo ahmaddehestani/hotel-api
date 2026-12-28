@@ -11,6 +11,6 @@ class FaqController extends ApiBaseController
 {
     public function site(Request $request, FaqService $faqs): JsonResponse
     {
-        return $this->successResponse(PublicFaqResource::collection($faqs->publicSiteItems())->resolve($request), 'FAQs retrieved successfully.');
+        return $this->successResponse(PublicFaqResource::collection($faqs->publicSiteItems())->resolve($request), 'سؤالات متداول با موفقیت دریافت شدند.');
     }
 }

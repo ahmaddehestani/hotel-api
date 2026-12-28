@@ -67,7 +67,7 @@ class FaqService
             $this->lockOwner($scope, $ownerId);
             $items = FaqBankItem::query()->where('scope', $scope->value)->whereIn('id', $itemIds)->pluck('id')->all();
             if (count($items) !== count($itemIds)) {
-                throw ValidationException::withMessages(['faq_bank_item_ids' => ['Every selected item must exist in the same FAQ scope.']]);
+                throw ValidationException::withMessages(['faq_bank_item_ids' => ['تمام سؤالات انتخاب‌شده باید در محدوده همین سؤالات متداول باشند.']]);
             }
 
             DB::table('faq_assignments')->where('owner_type', $scope->value)->where('owner_id', $ownerId)->delete();

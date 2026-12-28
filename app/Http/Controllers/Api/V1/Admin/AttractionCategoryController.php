@@ -14,26 +14,26 @@ class AttractionCategoryController extends ApiBaseController
     public function index(): JsonResponse
     {
         $items = AttractionCategory::query()->orderBy('sort_order')->orderBy('id')->paginate(20);
-        return $this->paginatedResponse(AdminAttractionCategoryResource::collection($items), 'Attraction categories retrieved successfully.');
+        return $this->paginatedResponse(AdminAttractionCategoryResource::collection($items), 'دسته‌بندی‌های جاذبه با موفقیت دریافت شدند.');
     }
     public function store(AttractionCategoryRequest $request): JsonResponse
     {
         $item = AttractionCategory::query()->create($request->validated())->refresh();
-        return $this->successResponse(AdminAttractionCategoryResource::make($item), 'Attraction category created successfully.', 201);
+        return $this->successResponse(AdminAttractionCategoryResource::make($item), 'دسته‌بندی جاذبه با موفقیت ایجاد شد.', 201);
     }
     public function show(AttractionCategory $attractionCategory): JsonResponse
     {
-        return $this->successResponse(AdminAttractionCategoryResource::make($attractionCategory), 'Attraction category retrieved successfully.');
+        return $this->successResponse(AdminAttractionCategoryResource::make($attractionCategory), 'دسته‌بندی جاذبه با موفقیت دریافت شد.');
     }
     public function update(AttractionCategoryRequest $request, AttractionCategory $attractionCategory): JsonResponse
     {
         $attractionCategory->update($request->validated());
-        return $this->successResponse(AdminAttractionCategoryResource::make($attractionCategory->refresh()), 'Attraction category updated successfully.');
+        return $this->successResponse(AdminAttractionCategoryResource::make($attractionCategory->refresh()), 'دسته‌بندی جاذبه با موفقیت به‌روزرسانی شد.');
     }
     public function destroy(AttractionCategory $attractionCategory): JsonResponse
     {
-        if ($attractionCategory->attractions()->exists()) return $this->errorResponse('An attraction category in use cannot be deleted.', 409);
+        if ($attractionCategory->attractions()->exists()) return $this->errorResponse('دسته‌بندی جاذبه در حال استفاده قابل حذف نیست.', 409);
         DB::transaction(fn () => $attractionCategory->delete(), 3);
-        return $this->successResponse([], 'Attraction category deleted successfully.');
+        return $this->successResponse([], 'دسته‌بندی جاذبه با موفقیت حذف شد.');
     }
 }

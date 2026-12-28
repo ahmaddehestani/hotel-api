@@ -10,12 +10,12 @@ class SafePromoLink implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! is_string($value) || preg_match('/[\\x00-\\x20\\x7f\\\\]/', $value)) {
-            $fail('The link must be a safe internal path or HTTP(S) URL.');
+            $fail('پیوند باید مسیر داخلی امن یا نشانی اینترنتی معتبر باشد.');
             return;
         }
         $decoded = rawurldecode($value);
         if (preg_match('/[\\x00-\\x20\\x7f\\\\]/', $decoded) || str_contains($decoded, '%')) {
-            $fail('The link must not contain unsafe encoded characters.');
+            $fail('پیوند نباید شامل نویسه‌های رمزگذاری‌شده ناامن باشد.');
             return;
         }
         if (str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
@@ -27,6 +27,6 @@ class SafePromoLink implements ValidationRule
         if (is_array($parts) && filter_var($value, FILTER_VALIDATE_URL)
             && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
             && ! empty($parts['host']) && ! isset($parts['user']) && ! isset($parts['pass'])) return;
-        $fail('The link must be a safe internal path or HTTP(S) URL.');
+        $fail('پیوند باید مسیر داخلی امن یا نشانی اینترنتی معتبر باشد.');
     }
 }

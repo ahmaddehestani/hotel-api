@@ -26,32 +26,32 @@ class AmenityController extends ApiBaseController
 
         $amenities = $query->paginate($filters['per_page'] ?? 20);
 
-        return $this->paginatedResponse(AmenityResource::collection($amenities), 'Amenities retrieved successfully.');
+        return $this->paginatedResponse(AmenityResource::collection($amenities), 'امکانات با موفقیت دریافت شدند.');
     }
 
     public function store(AmenityRequest $request): JsonResponse
     {
         $amenity = Amenity::query()->create($request->validated())->load(['category', 'imageMedia']);
 
-        return $this->successResponse(AmenityResource::make($amenity), 'Amenity created successfully.', 201);
+        return $this->successResponse(AmenityResource::make($amenity), 'امکان با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Amenity $amenity): JsonResponse
     {
-        return $this->successResponse(AmenityResource::make($amenity->load(['category', 'imageMedia'])), 'Amenity retrieved successfully.');
+        return $this->successResponse(AmenityResource::make($amenity->load(['category', 'imageMedia'])), 'امکان با موفقیت دریافت شد.');
     }
 
     public function update(AmenityRequest $request, Amenity $amenity): JsonResponse
     {
         $amenity->update($request->validated());
 
-        return $this->successResponse(AmenityResource::make($amenity->refresh()->load(['category', 'imageMedia'])), 'Amenity updated successfully.');
+        return $this->successResponse(AmenityResource::make($amenity->refresh()->load(['category', 'imageMedia'])), 'امکان با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Amenity $amenity): JsonResponse
     {
         $amenity->delete();
 
-        return $this->successResponse([], 'Amenity deleted successfully.');
+        return $this->successResponse([], 'امکان با موفقیت حذف شد.');
     }
 }

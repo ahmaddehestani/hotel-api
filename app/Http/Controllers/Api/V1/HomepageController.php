@@ -18,6 +18,6 @@ class HomepageController extends ApiBaseController
                 $data[$key] = $value->resolve(request());
             }
         }
-        return $this->successResponse($data, 'Homepage retrieved successfully.');
+        return $this->successResponse($data, 'صفحه اصلی با موفقیت دریافت شد.');
     }
 }

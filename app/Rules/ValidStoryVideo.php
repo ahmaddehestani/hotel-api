@@ -14,7 +14,7 @@ class ValidStoryVideo implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! $value instanceof UploadedFile || ! $value->isValid() || ! self::inspect($value)) {
-            $fail('The story video must be a valid MP4 or WebM video under 50 MiB.');
+            $fail('ویدیوی استوری باید با فرمت مجاز MP4 یا WebM و حجمی کمتر از ۵۰ مگابایت باشد.');
         }
     }
 

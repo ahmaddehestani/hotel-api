@@ -15,32 +15,32 @@ class ArticleCategoryController extends ApiBaseController
     public function index(AdminArticleCategoryIndexRequest $request): JsonResponse
     {
         $items = ArticleCategory::query()->orderBy('sort_order')->orderBy('id')->paginate($request->validated('per_page') ?? 20);
-        return $this->paginatedResponse(ArticleCategoryResource::collection($items), 'Article categories retrieved successfully.');
+        return $this->paginatedResponse(ArticleCategoryResource::collection($items), 'دسته‌بندی‌های مقاله با موفقیت دریافت شدند.');
     }
 
     public function store(ArticleCategoryRequest $request): JsonResponse
     {
         $category = ArticleCategory::query()->create($request->validated());
-        return $this->successResponse(ArticleCategoryResource::make($category), 'Article category created successfully.', 201);
+        return $this->successResponse(ArticleCategoryResource::make($category), 'دسته‌بندی مقاله با موفقیت ایجاد شد.', 201);
     }
 
     public function show(ArticleCategory $articleCategory): JsonResponse
     {
-        return $this->successResponse(ArticleCategoryResource::make($articleCategory), 'Article category retrieved successfully.');
+        return $this->successResponse(ArticleCategoryResource::make($articleCategory), 'دسته‌بندی مقاله با موفقیت دریافت شد.');
     }
 
     public function update(ArticleCategoryRequest $request, ArticleCategory $articleCategory): JsonResponse
     {
         $articleCategory->update($request->validated());
-        return $this->successResponse(ArticleCategoryResource::make($articleCategory->refresh()), 'Article category updated successfully.');
+        return $this->successResponse(ArticleCategoryResource::make($articleCategory->refresh()), 'دسته‌بندی مقاله با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(ArticleCategory $articleCategory): JsonResponse
     {
         if (Article::query()->where('article_category_id', $articleCategory->getKey())->exists()) {
-            return $this->errorResponse('A category containing articles cannot be deleted.', 409);
+            return $this->errorResponse('دسته‌بندی دارای مقاله قابل حذف نیست.', 409);
         }
         $articleCategory->delete();
-        return $this->successResponse([], 'Article category deleted successfully.');
+        return $this->successResponse([], 'دسته‌بندی مقاله با موفقیت حذف شد.');
     }
 }

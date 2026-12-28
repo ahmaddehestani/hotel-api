@@ -14,6 +14,6 @@ class BannerController extends ApiBaseController
         $query = Banner::query()->withinDisplayWindow()->whereHas('imageMedia', fn ($q) => $q->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp']))
             ->with('imageMedia')->orderBy('sort_order')->orderBy('id');
         if ($request->has('placement')) $query->where('placement', $request->validated('placement'));
-        return $this->successResponse(PublicBannerResource::collection($query->get()), 'Banners retrieved successfully.');
+        return $this->successResponse(PublicBannerResource::collection($query->get()), 'بنرها با موفقیت دریافت شدند.');
     }
 }

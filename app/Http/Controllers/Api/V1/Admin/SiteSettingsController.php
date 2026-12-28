@@ -14,12 +14,12 @@ class SiteSettingsController extends ApiBaseController
 {
     public function show(SiteSettingsService $settings): JsonResponse
     {
-        return $this->successResponse(SiteSettingResource::make($settings->read()), 'Site settings retrieved.');
+        return $this->successResponse(SiteSettingResource::make($settings->read()), 'تنظیمات سایت با موفقیت دریافت شدند.');
     }
 
     public function update(UpdateSiteSettingsRequest $request, SiteSettingsService $settings): JsonResponse
     {
-        return $this->successResponse(SiteSettingResource::make($settings->update($request->validated())), 'Site settings updated.');
+        return $this->successResponse(SiteSettingResource::make($settings->update($request->validated())), 'تنظیمات سایت با موفقیت به‌روزرسانی شدند.');
     }
 
     public function upload(PromoImageUploadRequest $request, string $collection, SiteSettingsService $settings, PromoMediaService $media): JsonResponse
@@ -27,7 +27,7 @@ class SiteSettingsController extends ApiBaseController
         abort_unless(in_array($collection, ['logo', 'favicon'], true), 404);
         try { $media->replace($settings->owner(), $collection, $request->file('file')); }
         finally { $settings->forget(); }
-        return $this->successResponse(SiteSettingResource::make($settings->read()), 'Image uploaded.', 201);
+        return $this->successResponse(SiteSettingResource::make($settings->read()), 'تصویر با موفقیت بارگذاری شد.', 201);
     }
 
     public function delete(string $collection, SiteSettingsService $settings, PromoMediaService $media): JsonResponse
@@ -35,6 +35,6 @@ class SiteSettingsController extends ApiBaseController
         abort_unless(in_array($collection, ['logo', 'favicon'], true), 404);
         try { $media->delete($settings->owner(), $collection); }
         finally { $settings->forget(); }
-        return $this->successResponse([], 'Image deleted.');
+        return $this->successResponse([], 'تصویر با موفقیت حذف شد.');
     }
 }

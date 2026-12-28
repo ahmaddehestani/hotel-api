@@ -17,6 +17,6 @@ class ArticleViewController extends ApiBaseController
             DB::table('article_daily_views')->insertOrIgnore(['article_id' => $article->id, 'date' => $date, 'views' => 0]);
             DB::table('article_daily_views')->where('article_id', $article->id)->where('date', $date)->increment('views');
         });
-        return $this->successResponse([], 'View recorded.', 201);
+        return $this->successResponse([], 'بازدید با موفقیت ثبت شد.', 201);
     }
 }

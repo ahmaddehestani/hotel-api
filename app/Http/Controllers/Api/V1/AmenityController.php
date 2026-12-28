@@ -23,6 +23,6 @@ class AmenityController extends ApiBaseController
 
         $amenities = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(AmenityResource::collection($amenities), 'Amenities retrieved successfully.');
+        return $this->paginatedResponse(AmenityResource::collection($amenities), 'امکانات با موفقیت دریافت شدند.');
     }
 }

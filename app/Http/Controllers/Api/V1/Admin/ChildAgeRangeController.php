@@ -15,29 +15,29 @@ class ChildAgeRangeController extends ApiBaseController
 {
     public function index(ChildAgeRangeIndexRequest $request, Hotel $hotel): JsonResponse
     {
-        return $this->paginatedResponse(HotelChildAgeRangeResource::collection($hotel->childAgeRanges()->paginate($request->validated('per_page', 20))), 'Child age ranges retrieved successfully.');
+        return $this->paginatedResponse(HotelChildAgeRangeResource::collection($hotel->childAgeRanges()->paginate($request->validated('per_page', 20))), 'بازه‌های سنی کودک با موفقیت دریافت شدند.');
     }
 
     public function store(ChildAgeRangeRequest $request, Hotel $hotel, PricingService $service): JsonResponse
     {
         $range = $service->createAgeRange($hotel, $request->validated());
-        return $this->successResponse(HotelChildAgeRangeResource::make($range), 'Child age range created successfully.', 201);
+        return $this->successResponse(HotelChildAgeRangeResource::make($range), 'بازه سنی کودک با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Hotel $hotel, HotelChildAgeRange $ageRange): JsonResponse
     {
         $range = $hotel->childAgeRanges()->whereKey($ageRange->getKey())->firstOrFail();
-        return $this->successResponse(HotelChildAgeRangeResource::make($range), 'Child age range retrieved successfully.');
+        return $this->successResponse(HotelChildAgeRangeResource::make($range), 'بازه سنی کودک با موفقیت دریافت شد.');
     }
 
     public function update(ChildAgeRangeRequest $request, Hotel $hotel, HotelChildAgeRange $ageRange, PricingService $service): JsonResponse
     {
-        return $this->successResponse(HotelChildAgeRangeResource::make($service->updateAgeRange($hotel, $ageRange, $request->validated())), 'Child age range updated successfully.');
+        return $this->successResponse(HotelChildAgeRangeResource::make($service->updateAgeRange($hotel, $ageRange, $request->validated())), 'بازه سنی کودک با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Hotel $hotel, HotelChildAgeRange $ageRange, PricingService $service): JsonResponse
     {
         $service->deleteAgeRange($hotel, $ageRange);
-        return $this->successResponse([], 'Child age range deleted successfully.');
+        return $this->successResponse([], 'بازه سنی کودک با موفقیت حذف شد.');
     }
 }

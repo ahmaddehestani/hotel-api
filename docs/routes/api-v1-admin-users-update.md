@@ -24,7 +24,7 @@ Accept: application/json
 پاسخ `200 OK`:
 
 ```json
-{"data":{"id":17,"name":"Sara Updated","email":"sara@example.test"},"message":"User updated successfully."}
+{"data":{"id":17,"name":"Sara Updated","email":"sara@example.test"},"message":"کاربر با موفقیت به‌روزرسانی شد."}
 ```
 
 `401`, `403`, `404` و `422` در صورت ورودی نامعتبر/فیلد ممنوع. خطای validation دارای `message` و `errors` است. عملیات نشست یا توکن را تغییر نمی‌دهد.

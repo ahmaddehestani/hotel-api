@@ -15,19 +15,19 @@ class ArticleReviewController extends ApiBaseController
     public function all(AdminArticleReviewIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();
-        return $this->paginatedResponse(AdminArticleReviewResource::collection($this->filteredQuery($filters)->with('article:id,title,slug')->paginate($filters['per_page'] ?? 20)), 'Article reviews retrieved successfully.');
+        return $this->paginatedResponse(AdminArticleReviewResource::collection($this->filteredQuery($filters)->with('article:id,title,slug')->paginate($filters['per_page'] ?? 20)), 'نظرات مقاله با موفقیت دریافت شدند.');
     }
 
     public function index(AdminArticleReviewIndexRequest $request, Article $article): JsonResponse
     {
         $filters = $request->validated();
         $query = $this->filteredQuery($filters)->where('article_id', $article->getKey());
-        return $this->paginatedResponse(AdminArticleReviewResource::collection($query->with('article:id,title,slug')->paginate($filters['per_page'] ?? 20)), 'Article reviews retrieved successfully.');
+        return $this->paginatedResponse(AdminArticleReviewResource::collection($query->with('article:id,title,slug')->paginate($filters['per_page'] ?? 20)), 'نظرات مقاله با موفقیت دریافت شدند.');
     }
 
     public function show(ArticleReview $review): JsonResponse
     {
-        return $this->successResponse(AdminArticleReviewResource::make($review->load('article:id,title,slug')), 'Article review retrieved successfully.');
+        return $this->successResponse(AdminArticleReviewResource::make($review->load('article:id,title,slug')), 'نظر مقاله با موفقیت دریافت شد.');
     }
 
     public function update(UpdateArticleReviewRequest $request, ArticleReview $review): JsonResponse
@@ -43,7 +43,7 @@ class ArticleReviewController extends ApiBaseController
     public function destroy(ArticleReview $review): JsonResponse
     {
         $review->delete();
-        return $this->successResponse([], 'Article review deleted successfully.');
+        return $this->successResponse([], 'نظر مقاله با موفقیت حذف شد.');
     }
 
     private function save(UpdateArticleReviewRequest $request, ArticleReview $review): JsonResponse
@@ -51,7 +51,7 @@ class ArticleReviewController extends ApiBaseController
         $data = $request->validated();
         if (array_key_exists('manager_reply', $data)) $data['manager_replied_at'] = filled($data['manager_reply']) ? now() : null;
         $review->update($data);
-        return $this->successResponse(AdminArticleReviewResource::make($review->refresh()), 'Article review updated successfully.');
+        return $this->successResponse(AdminArticleReviewResource::make($review->refresh()), 'نظر مقاله با موفقیت به‌روزرسانی شد.');
     }
 
     private function filteredQuery(array $filters): \Illuminate\Database\Eloquent\Builder

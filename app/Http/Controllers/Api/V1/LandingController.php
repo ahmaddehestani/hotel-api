@@ -34,7 +34,7 @@ class LandingController extends ApiBaseController
 
         $items = $query->paginate($filters['per_page'] ?? 20);
 
-        return $this->paginatedResponse(LandingResource::collection($items), 'Landings retrieved successfully.');
+        return $this->paginatedResponse(LandingResource::collection($items), 'لندینگ‌ها با موفقیت دریافت شدند.');
     }
 
     public function show(Landing $landing, FaqService $faqs, LandingService $landings): JsonResponse
@@ -43,6 +43,6 @@ class LandingController extends ApiBaseController
         $landing->load(['category', 'featuredImageMedia', 'seoMetadata.ogImage', ...$landings->hotelRelations()]);
         $landing->setRelation('faqEntries', $faqs->publicItems(FaqScope::Landing, (int) $landing->getKey()));
 
-        return $this->successResponse(LandingResource::make($landing), 'Landing retrieved successfully.');
+        return $this->successResponse(LandingResource::make($landing), 'لندینگ با موفقیت دریافت شد.');
     }
 }

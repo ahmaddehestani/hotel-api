@@ -31,7 +31,7 @@ class SlugReservationService
                 $this->assertAvailable($scope, $data['slug'], (int) $owner->getKey());
                 $historical = DB::table($scope.'_slug_histories')->where('slug', $owner->slug)->first();
                 if ($historical && (int) $historical->{$scope.'_id'} !== (int) $owner->getKey()) {
-                    throw ValidationException::withMessages(['slug' => 'This slug is already reserved.']);
+                    throw ValidationException::withMessages(['slug' => 'این نامک قبلاً رزرو شده است.']);
                 }
                 if (! $historical) DB::table($scope.'_slug_histories')->insert([$scope.'_id' => $owner->getKey(), 'slug' => $owner->slug, 'created_at' => now(), 'updated_at' => now()]);
                 DB::table('slug_reservations')->insertOrIgnore(['scope' => $scope, 'slug' => $data['slug'], 'owner_id' => $owner->getKey()]);
@@ -44,21 +44,21 @@ class SlugReservationService
     private function lock(string $scope): void
     {
         if (! DB::table('slug_namespace_locks')->where('scope', $scope)->lockForUpdate()->first()) {
-            throw new \RuntimeException('Slug namespace is not initialized.');
+            throw new \RuntimeException('محدوده نامک آماده نشده است.');
         }
     }
 
     private function assertAvailable(string $scope, string $slug, ?int $ownerId = null): void
     {
-        $table = self::TABLES[$scope] ?? throw new \InvalidArgumentException('Invalid slug scope.');
+        $table = self::TABLES[$scope] ?? throw new \InvalidArgumentException('محدوده نامک نامعتبر است.');
         $current = DB::table($table)->where('slug', $slug)->first(['id']);
         $history = DB::table($scope.'_slug_histories')->where('slug', $slug)->first([$scope.'_id']);
         if (($current && (int) $current->id !== $ownerId) || ($history && (int) $history->{$scope.'_id'} !== $ownerId)) {
-            throw ValidationException::withMessages(['slug' => 'This slug is already reserved.']);
+            throw ValidationException::withMessages(['slug' => 'این نامک قبلاً رزرو شده است.']);
         }
         $reservation = DB::table('slug_reservations')->where('scope', $scope)->where('slug', $slug)->first();
         if ($reservation && (int) $reservation->owner_id !== $ownerId) {
-            throw ValidationException::withMessages(['slug' => 'This slug is already reserved.']);
+            throw ValidationException::withMessages(['slug' => 'این نامک قبلاً رزرو شده است.']);
         }
     }
 }

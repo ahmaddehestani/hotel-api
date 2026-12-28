@@ -35,7 +35,7 @@ class PresentationMediaController extends ApiBaseController
     {
         return $this->successResponse(
             MediaResource::make($media->replaceHotelIntroVideo($hotel, $request->file('file'))),
-            'Media uploaded successfully.',
+            'رسانه با موفقیت بارگذاری شد.',
             201
         );
     }
@@ -44,7 +44,7 @@ class PresentationMediaController extends ApiBaseController
     {
         return $this->successResponse(
             MediaResource::make($media->replaceHotelIntroPoster($hotel, $request->file('file'))),
-            'Media uploaded successfully.',
+            'رسانه با موفقیت بارگذاری شد.',
             201
         );
     }
@@ -53,7 +53,7 @@ class PresentationMediaController extends ApiBaseController
     {
         $media->delete($hotel, 'intro_video_poster');
 
-        return $this->successResponse([], 'Media deleted successfully.');
+        return $this->successResponse([], 'رسانه با موفقیت حذف شد.');
     }
 
     public function roomImage(AdminPresentationMediaRequest $request, Hotel $hotel, Room $room): JsonResponse
@@ -68,7 +68,7 @@ class PresentationMediaController extends ApiBaseController
     {
         $media->deleteHotelIntroVideo($hotel);
 
-        return $this->successResponse([], 'Media deleted successfully.');
+        return $this->successResponse([], 'رسانه با موفقیت حذف شد.');
     }
 
     public function deleteRoomImage(Hotel $hotel, Room $room): JsonResponse
@@ -79,18 +79,18 @@ class PresentationMediaController extends ApiBaseController
     private function store(AdminPresentationMediaRequest $request, HasMedia $model, string $collection): JsonResponse
     {
         $details = \App\Rules\ValidMediaUpload::inspect($request->file('file'));
-        abort_if($details === null, 422, 'The uploaded media is invalid.');
+        abort_if($details === null, 422, 'رسانه بارگذاری‌شده نامعتبر است.');
 
         $media = $model->addMediaFromRequest('file')
             ->usingFileName(Str::uuid()->toString().'.'.$details['extension'])
             ->toMediaCollection($collection, 'public');
 
-        return $this->successResponse(MediaResource::make($media), 'Media uploaded successfully.', 201);
+        return $this->successResponse(MediaResource::make($media), 'رسانه با موفقیت بارگذاری شد.', 201);
     }
 
     private function delete(HasMedia $model, string $collection): JsonResponse
     {
         $model->clearMediaCollection($collection);
-        return $this->successResponse([], 'Media deleted successfully.');
+        return $this->successResponse([], 'رسانه با موفقیت حذف شد.');
     }
 }

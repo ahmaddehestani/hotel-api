@@ -41,7 +41,7 @@ class ApiExceptionResponseTest extends DomainApiTestCase
 
         $this->deleteJson('/api/v1/admin/cities/'.$created->json('data.id'))
             ->assertOk()
-            ->assertExactJson(['data' => [], 'message' => 'City deleted successfully.']);
+            ->assertExactJson(['data' => [], 'message' => 'شهر با موفقیت حذف شد.']);
     }
 
     public function test_api_errors_are_json_without_accept_header_and_auth_does_not_redirect(): void
@@ -50,7 +50,7 @@ class ApiExceptionResponseTest extends DomainApiTestCase
         $unauthenticated->assertUnauthorized()
             ->assertHeader('content-type', 'application/json');
         $this->assertNull($unauthenticated->headers->get('Location'));
-        $unauthenticated->assertExactJson(['message' => 'Unauthenticated.']);
+        $unauthenticated->assertExactJson(['message' => 'برای دسترسی ابتدا وارد حساب کاربری شوید.']);
 
         $member = User::query()->create([
             'name' => 'Test Member',
@@ -61,7 +61,7 @@ class ApiExceptionResponseTest extends DomainApiTestCase
             ->get('/api/v1/admin/auth/me')
             ->assertForbidden()
             ->assertHeader('content-type', 'application/json')
-            ->assertExactJson(['message' => 'Forbidden.']);
+            ->assertExactJson(['message' => 'شما مجوز دسترسی به این بخش را ندارید.']);
     }
 
     public function test_api_validation_errors_are_json_without_accept_for_json_and_multipart_requests(): void
@@ -78,6 +78,8 @@ class ApiExceptionResponseTest extends DomainApiTestCase
             '{}'
         );
         $json->assertUnprocessable()
+            ->assertJsonPath('message', 'اطلاعات واردشده معتبر نیست.')
+            ->assertJsonPath('errors.name.0', 'وارد کردن نام الزامی است.')
             ->assertHeader('content-type', 'application/json')
             ->assertJsonStructure(['message', 'errors' => ['name', 'slug']]);
 
@@ -96,17 +98,25 @@ class ApiExceptionResponseTest extends DomainApiTestCase
             ->assertJsonStructure(['message', 'errors' => ['file']]);
     }
 
+    public function test_api_language_is_persian_even_with_english_accept_language(): void
+    {
+        $this->getJson('/api/v1/cities', ['Accept-Language' => 'en'])
+            ->assertOk()->assertJsonPath('message', 'شهرها با موفقیت دریافت شدند.');
+        $this->getJson('/api/v1/admin/auth/me', ['Accept-Language' => 'en'])
+            ->assertUnauthorized()->assertJsonPath('message', 'برای دسترسی ابتدا وارد حساب کاربری شوید.');
+    }
+
     public function test_api_not_found_and_method_not_allowed_keep_their_status_and_headers(): void
     {
         $this->get('/api/v1/not-a-real-endpoint')
             ->assertNotFound()
             ->assertHeader('content-type', 'application/json')
-            ->assertExactJson(['message' => 'Not found.']);
+            ->assertExactJson(['message' => 'مورد درخواستی یافت نشد.']);
 
         $methodNotAllowed = $this->post('/api/v1/health');
         $methodNotAllowed->assertStatus(405)
             ->assertHeader('content-type', 'application/json')
-            ->assertExactJson(['message' => 'Method not allowed.']);
+            ->assertExactJson(['message' => 'روش درخواست مجاز نیست.']);
         $this->assertStringContainsString('GET', (string) $methodNotAllowed->headers->get('Allow'));
     }
 
@@ -119,7 +129,7 @@ class ApiExceptionResponseTest extends DomainApiTestCase
         $this->delete('/api/v1/admin/cities/'.$city->getKey())
             ->assertStatus(409)
             ->assertHeader('content-type', 'application/json')
-            ->assertExactJson(['message' => 'City is in use and cannot be deleted.']);
+            ->assertExactJson(['message' => 'شهر در حال استفاده است و قابل حذف نیست.']);
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
             $this->post('/api/v1/admin/auth/login', [
@@ -134,7 +144,7 @@ class ApiExceptionResponseTest extends DomainApiTestCase
         ]);
         $limited->assertTooManyRequests()
             ->assertHeader('content-type', 'application/json')
-            ->assertJson(['message' => 'Too many requests.']);
+            ->assertJson(['message' => 'تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.']);
         $this->assertNotNull($limited->headers->get('Retry-After'));
     }
 
@@ -162,33 +172,33 @@ class ApiExceptionResponseTest extends DomainApiTestCase
         $internal = $this->get('/api/v1/__testing/exception');
         $internal->assertStatus(500)
             ->assertHeader('content-type', 'application/json')
-            ->assertExactJson(['message' => 'An unexpected error occurred.'])
+            ->assertExactJson(['message' => 'خطای غیرمنتظره‌ای رخ داده است.'])
             ->assertDontSee('Sensitive SQL')
             ->assertDontSee('database connection');
 
         $this->get('/api/v1/__testing/payload-too-large')
             ->assertStatus(413)
-            ->assertExactJson(['message' => 'Payload too large.'])
+            ->assertExactJson(['message' => 'حجم درخواست بیش از حد مجاز است.'])
             ->assertDontSee('Internal request detail.');
 
         $this->get('/api/v1/__testing/unsupported-media')
             ->assertStatus(415)
-            ->assertExactJson(['message' => 'Unsupported media type.'])
+            ->assertExactJson(['message' => 'نوع رسانه پشتیبانی نمی‌شود.'])
             ->assertDontSee('Internal media detail.');
 
         $this->get('/api/v1/__testing/bad-request')
             ->assertBadRequest()
-            ->assertExactJson(['message' => 'Bad request.'])
+            ->assertExactJson(['message' => 'درخواست نامعتبر است.'])
             ->assertDontSee('Internal request detail.');
 
         $this->get('/api/v1/__testing/unavailable')
             ->assertStatus(503)
-            ->assertExactJson(['message' => 'Service unavailable.'])
+            ->assertExactJson(['message' => 'سرویس موقتاً در دسترس نیست.'])
             ->assertDontSee('Internal service detail.');
 
         $databaseError = $this->get('/api/v1/__testing/database-error');
         $databaseError->assertStatus(500)
-            ->assertExactJson(['message' => 'An unexpected error occurred.'])
+            ->assertExactJson(['message' => 'خطای غیرمنتظره‌ای رخ داده است.'])
             ->assertDontSee('private_table')
             ->assertDontSee('Connection detail.');
 

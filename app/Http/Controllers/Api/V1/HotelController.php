@@ -94,7 +94,7 @@ class HotelController extends ApiBaseController
         $hotels = $query->paginate($filters['per_page'] ?? 20);
         foreach ($hotels as $hotel) $hotel->setAttribute('price_basis', $hasStay ? 'stay_average' : 'base_price');
 
-        return $this->paginatedResponse(HotelListResource::collection($hotels), 'Hotels retrieved successfully.');
+        return $this->paginatedResponse(HotelListResource::collection($hotels), 'هتل‌ها با موفقیت دریافت شدند.');
     }
 
     public function show(Hotel $hotel, FaqService $faqs): JsonResponse
@@ -121,6 +121,6 @@ class HotelController extends ApiBaseController
         ])->loadAvg('approvedReviews', 'rating')->loadCount('approvedReviews');
         $hotel->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Hotel, (int) $hotel->getKey()));
 
-        return $this->successResponse(HotelResource::make($hotel), 'Hotel retrieved successfully.');
+        return $this->successResponse(HotelResource::make($hotel), 'هتل با موفقیت دریافت شد.');
     }
 }

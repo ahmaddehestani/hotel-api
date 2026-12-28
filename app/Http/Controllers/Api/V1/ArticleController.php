@@ -34,7 +34,7 @@ class ArticleController extends ApiBaseController
             }
         }
 
-        return $this->paginatedResponse(ArticleListResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Articles retrieved successfully.');
+        return $this->paginatedResponse(ArticleListResource::collection($query->paginate($filters['per_page'] ?? 20)), 'مقالات با موفقیت دریافت شدند.');
     }
 
     public function show(Article $article, FaqService $faqs, ArticleContentSanitizer $sanitizer): JsonResponse
@@ -51,6 +51,6 @@ class ArticleController extends ApiBaseController
         $article->setRelation('faqEntries', $faqs->publicItems(FaqScope::Article, (int) $article->getKey()));
         $article->content = $sanitizer->sanitize($article, (string) $article->content);
 
-        return $this->successResponse(ArticleResource::make($article), 'Article retrieved successfully.');
+        return $this->successResponse(ArticleResource::make($article), 'مقاله با موفقیت دریافت شد.');
     }
 }

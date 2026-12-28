@@ -18,29 +18,29 @@ class BannerController extends ApiBaseController
         if (isset($filters['placement'])) $query->where('placement', $filters['placement']);
         if (array_key_exists('is_active', $filters)) $query->where('is_active', (bool) $filters['is_active']);
         if (isset($filters['q'])) $query->where('title', 'like', '%'.$filters['q'].'%');
-        return $this->paginatedResponse(AdminBannerResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Banners retrieved successfully.');
+        return $this->paginatedResponse(AdminBannerResource::collection($query->paginate($filters['per_page'] ?? 20)), 'بنرها با موفقیت دریافت شدند.');
     }
 
     public function store(BannerRequest $request): JsonResponse
     {
         $banner = Banner::query()->create($request->validated())->refresh()->load('imageMedia');
-        return $this->successResponse(AdminBannerResource::make($banner), 'Banner created successfully.', 201);
+        return $this->successResponse(AdminBannerResource::make($banner), 'بنر با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Banner $banner): JsonResponse
     {
-        return $this->successResponse(AdminBannerResource::make($banner->load('imageMedia')), 'Banner retrieved successfully.');
+        return $this->successResponse(AdminBannerResource::make($banner->load('imageMedia')), 'بنر با موفقیت دریافت شد.');
     }
 
     public function update(BannerRequest $request, Banner $banner): JsonResponse
     {
         $banner = app(\App\Services\PromoScheduleService::class)->update($banner, $request->validated());
-        return $this->successResponse(AdminBannerResource::make($banner->load('imageMedia')), 'Banner updated successfully.');
+        return $this->successResponse(AdminBannerResource::make($banner->load('imageMedia')), 'بنر با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Banner $banner): JsonResponse
     {
         $banner->delete();
-        return $this->successResponse([], 'Banner deleted successfully.');
+        return $this->successResponse([], 'بنر با موفقیت حذف شد.');
     }
 }

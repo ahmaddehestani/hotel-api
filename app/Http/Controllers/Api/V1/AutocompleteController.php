@@ -16,6 +16,6 @@ class AutocompleteController extends ApiBaseController
         return $this->successResponse([
             'cities' => AutocompleteCityResource::collection($results['cities'])->resolve($request),
             'hotels' => AutocompleteHotelResource::collection($results['hotels'])->resolve($request),
-        ], 'Autocomplete retrieved successfully.');
+        ], 'پیشنهادهای جست‌وجو با موفقیت دریافت شد.');
     }
 }

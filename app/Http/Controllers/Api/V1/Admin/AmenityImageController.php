@@ -13,12 +13,12 @@ class AmenityImageController extends ApiBaseController
 {
     public function store(PromoImageUploadRequest $request, Amenity $amenity, PromoMediaService $media): JsonResponse
     {
-        return $this->successResponse(MediaResource::make($media->replace($amenity, 'amenity_image', $request->file('file'))), 'Amenity image uploaded successfully.', 201);
+        return $this->successResponse(MediaResource::make($media->replace($amenity, 'amenity_image', $request->file('file'))), 'تصویر امکان با موفقیت بارگذاری شد.', 201);
     }
 
     public function destroy(Amenity $amenity, PromoMediaService $media): JsonResponse
     {
         $media->delete($amenity, 'amenity_image');
-        return $this->successResponse([], 'Amenity image deleted successfully.');
+        return $this->successResponse([], 'تصویر امکان با موفقیت حذف شد.');
     }
 }

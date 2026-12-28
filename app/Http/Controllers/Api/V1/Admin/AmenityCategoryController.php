@@ -21,36 +21,36 @@ class AmenityCategoryController extends ApiBaseController
 
         $categories = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(AmenityCategoryResource::collection($categories), 'Amenity categories retrieved successfully.');
+        return $this->paginatedResponse(AmenityCategoryResource::collection($categories), 'دسته‌بندی‌های امکانات با موفقیت دریافت شدند.');
     }
 
     public function store(AmenityCategoryRequest $request): JsonResponse
     {
         $category = AmenityCategory::query()->create($request->validated());
 
-        return $this->successResponse(AmenityCategoryResource::make($category), 'Amenity category created successfully.', 201);
+        return $this->successResponse(AmenityCategoryResource::make($category), 'دسته‌بندی امکانات با موفقیت ایجاد شد.', 201);
     }
 
     public function show(AmenityCategory $amenityCategory): JsonResponse
     {
-        return $this->successResponse(AmenityCategoryResource::make($amenityCategory), 'Amenity category retrieved successfully.');
+        return $this->successResponse(AmenityCategoryResource::make($amenityCategory), 'دسته‌بندی امکانات با موفقیت دریافت شد.');
     }
 
     public function update(AmenityCategoryRequest $request, AmenityCategory $amenityCategory): JsonResponse
     {
         $amenityCategory->update($request->validated());
 
-        return $this->successResponse(AmenityCategoryResource::make($amenityCategory->refresh()), 'Amenity category updated successfully.');
+        return $this->successResponse(AmenityCategoryResource::make($amenityCategory->refresh()), 'دسته‌بندی امکانات با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(AmenityCategory $amenityCategory): JsonResponse
     {
         if ($amenityCategory->amenities()->exists()) {
-            return $this->errorResponse('Amenity category is in use and cannot be deleted.', 409);
+            return $this->errorResponse('دسته‌بندی امکانات در حال استفاده است و قابل حذف نیست.', 409);
         }
 
         $amenityCategory->delete();
 
-        return $this->successResponse([], 'Amenity category deleted successfully.');
+        return $this->successResponse([], 'دسته‌بندی امکانات با موفقیت حذف شد.');
     }
 }

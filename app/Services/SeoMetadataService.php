@@ -45,7 +45,7 @@ class SeoMetadataService
         DB::transaction(function () use ($type, $key, $data): void {
             $owner = $this->owner($type, $key, true);
             if ($owner instanceof SeoStaticPageOwner && array_key_exists('og_image_id', $data)) {
-                throw ValidationException::withMessages(['og_image_id' => 'Use the static page image endpoint.']);
+                throw ValidationException::withMessages(['og_image_id' => 'از مسیر بارگذاری تصویر صفحه ثابت استفاده کنید.']);
             }
             if (isset($data['og_image_id'])) {
                 $media = Media::query()->whereKey($data['og_image_id'])->first();
@@ -53,7 +53,7 @@ class SeoMetadataService
                     || (string) $media->model_id !== (string) $owner->getKey()
                     || ($owner instanceof SeoStaticPageOwner && $media->collection_name !== 'seo_og')
                     || ! in_array($media->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true)) {
-                    throw ValidationException::withMessages(['og_image_id' => 'The image must belong to this owner and be a supported image.']);
+                    throw ValidationException::withMessages(['og_image_id' => 'تصویر باید متعلق به همین مورد و از نوع تصویری مجاز باشد.']);
                 }
             }
             SeoMetadata::query()->updateOrCreate(['owner_type' => $type, 'owner_key' => $key], $data);

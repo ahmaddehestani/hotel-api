@@ -25,9 +25,9 @@ class HotelGalleryService
         try {
             foreach ($files as $file) {
                 $mediaDetails = ValidMediaUpload::inspect($file);
-                abort_if($mediaDetails === null, 422, 'The uploaded media is invalid.');
+                abort_if($mediaDetails === null, 422, 'رسانه بارگذاری‌شده نامعتبر است.');
 
-                abort_unless($mediaDetails['type'] === 'image', 422, 'Only images are accepted.');
+                abort_unless($mediaDetails['type'] === 'image', 422, 'فقط فایل تصویری پذیرفته می‌شود.');
                 $fileName = Str::uuid()->toString().'.'.$mediaDetails['extension'];
                 $owner = SharedMediaOwner::query()->orderBy('id')->firstOrFail();
                 $media = $owner->addMedia($file)

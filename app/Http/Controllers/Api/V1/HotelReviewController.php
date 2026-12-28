@@ -27,7 +27,7 @@ class HotelReviewController extends ApiBaseController
         };
         $reviews = $query->paginate($filters['per_page'] ?? 20);
 
-        return $this->paginatedResponse(HotelReviewResource::collection($reviews), 'Hotel reviews retrieved successfully.');
+        return $this->paginatedResponse(HotelReviewResource::collection($reviews), 'نظرات هتل با موفقیت دریافت شدند.');
     }
 
     public function store(StoreHotelReviewRequest $request, Hotel $hotel, ReviewSubmissionService $submissions): JsonResponse
@@ -35,6 +35,6 @@ class HotelReviewController extends ApiBaseController
         abort_unless($hotel->is_active && $hotel->is_published, 404);
         $review = $submissions->submitHotelReview($hotel, $request->validated(), (string) $request->ip());
 
-        return $this->successResponse(HotelReviewResource::make($review), 'Review submitted for moderation.', 201);
+        return $this->successResponse(HotelReviewResource::make($review), 'نظر شما برای بررسی ثبت شد.', 201);
     }
 }

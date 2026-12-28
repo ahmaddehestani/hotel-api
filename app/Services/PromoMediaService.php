@@ -54,7 +54,7 @@ class PromoMediaService
                 // Read the prerequisite after acquiring the same hotel lock used by video
                 // replacement and deletion, not from a possibly stale route-bound model.
                 if ($requiredCollection !== null && ! $owner->media()->where('collection_name', $requiredCollection)->exists()) {
-                    throw ValidationException::withMessages(['file' => 'An intro video must be uploaded before uploading its poster.']);
+                    throw ValidationException::withMessages(['file' => 'پیش از بارگذاری پوستر، باید ویدیوی معرفی هتل بارگذاری شود.']);
                 }
 
                 $expected = $legacyType ?? ($owner instanceof StoryItem ? $owner->media_type->value : 'image');
@@ -62,7 +62,7 @@ class PromoMediaService
                 $valid = ($expected === 'image' || $legacyType !== null)
                     ? ($details !== null && $details['type'] === $expected)
                     : ValidStoryVideo::inspect($file);
-                if (! $valid) throw ValidationException::withMessages(['file' => 'The uploaded file does not match the permitted media type.']);
+                if (! $valid) throw ValidationException::withMessages(['file' => 'فایل بارگذاری‌شده با نوع رسانه مجاز مطابقت ندارد.']);
                 $extension = $details['extension'] ?? strtolower($file->getClientOriginalExtension());
                 $old = $owner->media()->whereIn('collection_name', [$collection, ...$clearCollections])->get();
                 try {

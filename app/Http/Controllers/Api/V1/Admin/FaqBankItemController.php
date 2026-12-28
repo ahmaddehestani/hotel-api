@@ -21,7 +21,7 @@ class FaqBankItemController extends ApiBaseController
             $query->where(static fn ($items) => $items->where('question', 'like', '%'.$filters['q'].'%')->orWhere('answer', 'like', '%'.$filters['q'].'%'));
         }
 
-        return $this->paginatedResponse(FaqBankItemResource::collection($query->paginate($filters['per_page'] ?? 20)), 'FAQ bank items retrieved successfully.');
+        return $this->paginatedResponse(FaqBankItemResource::collection($query->paginate($filters['per_page'] ?? 20)), 'سؤالات بانک سؤالات متداول با موفقیت دریافت شدند.');
     }
 
     public function store(FaqBankItemRequest $request, string $scope): JsonResponse
@@ -30,14 +30,14 @@ class FaqBankItemController extends ApiBaseController
             'scope' => $this->scope($scope), 'is_active' => true, 'sort_order' => 0,
         ]);
 
-        return $this->successResponse(FaqBankItemResource::make($item), 'FAQ bank item created successfully.', 201);
+        return $this->successResponse(FaqBankItemResource::make($item), 'سؤال بانک سؤالات متداول با موفقیت ایجاد شد.', 201);
     }
 
     public function show(string $scope, int $item): JsonResponse
     {
         $faq = FaqBankItem::query()->where('scope', $this->scope($scope)->value)->findOrFail($item);
 
-        return $this->successResponse(FaqBankItemResource::make($faq), 'FAQ bank item retrieved successfully.');
+        return $this->successResponse(FaqBankItemResource::make($faq), 'سؤال بانک سؤالات متداول با موفقیت دریافت شد.');
     }
 
     public function update(FaqBankItemRequest $request, string $scope, int $item): JsonResponse
@@ -45,14 +45,14 @@ class FaqBankItemController extends ApiBaseController
         $faq = FaqBankItem::query()->where('scope', $this->scope($scope)->value)->findOrFail($item);
         $faq->update($request->validated());
 
-        return $this->successResponse(FaqBankItemResource::make($faq->refresh()), 'FAQ bank item updated successfully.');
+        return $this->successResponse(FaqBankItemResource::make($faq->refresh()), 'سؤال بانک سؤالات متداول با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(string $scope, int $item): JsonResponse
     {
         FaqBankItem::query()->where('scope', $this->scope($scope)->value)->findOrFail($item)->delete();
 
-        return $this->successResponse([], 'FAQ bank item deleted successfully.');
+        return $this->successResponse([], 'سؤال بانک سؤالات متداول با موفقیت حذف شد.');
     }
 
     private function scope(string $value): FaqScope

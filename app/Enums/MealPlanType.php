@@ -4,17 +4,22 @@ namespace App\Enums;
 
 enum MealPlanType: string
 {
-    case RoomOnly = 'room_only';
     case Breakfast = 'breakfast';
-    case HalfBoard = 'half_board';
+    case BreakfastLunch = 'breakfast_lunch';
     case FullBoard = 'full_board';
+    case RoomOnly = 'room_only';
+    case HalfBoard = 'half_board';
     case AllInclusive = 'all_inclusive';
 
     public function label(): string
     {
         return match ($this) {
-            self::RoomOnly => 'بدون وعده', self::Breakfast => 'صبحانه', self::HalfBoard => 'نیم‌برد',
-            self::FullBoard => 'فول‌برد', self::AllInclusive => 'آل اینکلوسیو',
+            self::Breakfast => 'با صبحانه',
+            self::BreakfastLunch => 'با صبحانه و ناهار',
+            self::FullBoard => 'با سه وعده غذایی',
+            self::RoomOnly => 'بدون وعده غذایی',
+            self::HalfBoard => 'نیم‌برد',
+            self::AllInclusive => 'آل اینکلوسیو',
         };
     }
 

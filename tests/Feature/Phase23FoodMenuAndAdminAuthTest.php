@@ -109,7 +109,7 @@ class Phase23FoodMenuAndAdminAuthTest extends DomainApiTestCase
         $current = $admin->createToken('current')->plainTextToken;
         $previous = $admin->createToken('previous')->plainTextToken;
         $this->withToken($current)->patchJson(self::CHANGE, $this->passwordPayload())
-            ->assertOk()->assertExactJson(['data' => [], 'message' => 'Password changed successfully.']);
+            ->assertOk()->assertExactJson(['data' => [], 'message' => 'رمز عبور با موفقیت تغییر شد.']);
         $this->assertSame(0, $admin->tokens()->count());
         $this->assertTrue(Hash::check('a-new-test-password!', $admin->fresh()->password));
 

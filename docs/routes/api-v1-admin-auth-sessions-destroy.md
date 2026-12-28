@@ -19,7 +19,7 @@ Accept: application/json
 ```
 
 ```json
-{"data": [], "message": "Session revoked successfully."}
+{"data": [], "message": "نشست با موفقیت باطل شد."}
 ```
 
 HTTP `200` موفق؛ `401` احراز هویت ناموفق؛ `403` نقش ناکافی؛ `404` شناسه وجود ندارد یا به کاربر دیگری تعلق دارد. سایر خطاها مطابق [API-CONVENTIONS.md](../API-CONVENTIONS.md) هستند.

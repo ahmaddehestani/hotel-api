@@ -76,7 +76,7 @@ class Hotel extends Model implements HasMedia
             // Recheck the pair on that current model in case a concurrent request cleared it.
             if ($hotel->isDirty(['latitude', 'longitude']) && (($hotel->latitude === null) !== ($hotel->longitude === null))) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
-                    $hotel->latitude === null ? 'latitude' : 'longitude' => 'Latitude and longitude must both be provided or both be null.',
+                    $hotel->latitude === null ? 'latitude' : 'longitude' => 'عرض و طول جغرافیایی باید هر دو وارد شوند یا هر دو خالی باشند.',
                 ]);
             }
         });

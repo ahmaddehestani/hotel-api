@@ -21,7 +21,7 @@ class ProvinceController extends ApiBaseController
             $query->where('name', 'like', '%'.$filters['q'].'%');
         }
 
-        return $this->paginatedResponse(ProvinceResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Provinces retrieved successfully.');
+        return $this->paginatedResponse(ProvinceResource::collection($query->paginate($filters['per_page'] ?? 20)), 'استان‌ها با موفقیت دریافت شدند.');
     }
 
     public function show(Province $province, FaqService $faqs): JsonResponse
@@ -29,7 +29,7 @@ class ProvinceController extends ApiBaseController
         $province->load(['featuredImageMedia', 'seoMetadata.ogImage']);
         $province->setRelation('faqEntries', $faqs->publicItems(\App\Enums\FaqScope::Province, (int) $province->getKey()));
 
-        return $this->successResponse(ProvinceDetailResource::make($province), 'Province retrieved successfully.');
+        return $this->successResponse(ProvinceDetailResource::make($province), 'استان با موفقیت دریافت شد.');
     }
 
     public function cities(PublicIndexRequest $request, Province $province): JsonResponse
@@ -41,6 +41,6 @@ class ProvinceController extends ApiBaseController
             $query->where('name', 'like', '%'.$filters['q'].'%');
         }
 
-        return $this->paginatedResponse(CityResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Province cities retrieved successfully.');
+        return $this->paginatedResponse(CityResource::collection($query->paginate($filters['per_page'] ?? 20)), 'شهرهای استان با موفقیت دریافت شدند.');
     }
 }

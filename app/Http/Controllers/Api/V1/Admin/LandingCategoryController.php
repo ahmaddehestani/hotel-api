@@ -19,36 +19,36 @@ class LandingCategoryController extends ApiBaseController
             ->orderBy('id')
             ->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(LandingCategoryResource::collection($categories), 'Landing categories retrieved successfully.');
+        return $this->paginatedResponse(LandingCategoryResource::collection($categories), 'دسته‌بندی‌های لندینگ با موفقیت دریافت شدند.');
     }
 
     public function store(LandingCategoryRequest $request): JsonResponse
     {
         $category = LandingCategory::query()->create($request->validated());
 
-        return $this->successResponse(LandingCategoryResource::make($category->refresh()), 'Landing category created successfully.', 201);
+        return $this->successResponse(LandingCategoryResource::make($category->refresh()), 'دسته‌بندی لندینگ با موفقیت ایجاد شد.', 201);
     }
 
     public function show(LandingCategory $landingCategory): JsonResponse
     {
-        return $this->successResponse(LandingCategoryResource::make($landingCategory), 'Landing category retrieved successfully.');
+        return $this->successResponse(LandingCategoryResource::make($landingCategory), 'دسته‌بندی لندینگ با موفقیت دریافت شد.');
     }
 
     public function update(LandingCategoryRequest $request, LandingCategory $landingCategory): JsonResponse
     {
         $landingCategory->update($request->validated());
 
-        return $this->successResponse(LandingCategoryResource::make($landingCategory->refresh()), 'Landing category updated successfully.');
+        return $this->successResponse(LandingCategoryResource::make($landingCategory->refresh()), 'دسته‌بندی لندینگ با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(LandingCategory $landingCategory): JsonResponse
     {
         if ($landingCategory->landings()->exists()) {
-            return $this->errorResponse('Landing category is in use and cannot be deleted.', 409);
+            return $this->errorResponse('دسته‌بندی لندینگ در حال استفاده است و قابل حذف نیست.', 409);
         }
 
         $landingCategory->delete();
 
-        return $this->successResponse([], 'Landing category deleted successfully.');
+        return $this->successResponse([], 'دسته‌بندی لندینگ با موفقیت حذف شد.');
     }
 }

@@ -15,7 +15,7 @@ class UpdateSiteSettingsRequest extends ApiFormRequest
             $parts = is_string($value) ? parse_url($value) : false;
             if (! is_array($parts) || ! filter_var($value, FILTER_VALIDATE_URL) || ! in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
                 || empty($parts['host']) || isset($parts['user']) || isset($parts['pass'])) {
-                $fail('The URL must be a valid HTTP(S) URL without credentials.');
+                $fail('نشانی اینترنتی باید معتبر و بدون اطلاعات ورود باشد.');
             }
         };
         return [
@@ -37,7 +37,7 @@ class UpdateSiteSettingsRequest extends ApiFormRequest
         $validator->after(function (Validator $validator): void {
             $allowed = array_keys($this->rules());
             foreach (array_keys($this->all()) as $key) {
-                if (! in_array($key, $allowed, true)) $validator->errors()->add($key, 'This field is not allowed.');
+                if (! in_array($key, $allowed, true)) $validator->errors()->add($key, 'ارسال این فیلد مجاز نیست.');
             }
         });
     }

@@ -26,7 +26,7 @@ class ArticleReviewController extends ApiBaseController
             default => $query->orderByDesc('created_at')->orderByDesc('id'),
         };
 
-        return $this->paginatedResponse(ArticleReviewResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Article reviews retrieved successfully.');
+        return $this->paginatedResponse(ArticleReviewResource::collection($query->paginate($filters['per_page'] ?? 20)), 'نظرات مقاله با موفقیت دریافت شدند.');
     }
 
     public function store(StoreArticleReviewRequest $request, Article $article, ReviewSubmissionService $submissions): JsonResponse
@@ -37,6 +37,6 @@ class ArticleReviewController extends ApiBaseController
             return $article->reviews()->create($data + ['status' => ReviewStatus::Pending]);
         });
 
-        return $this->successResponse(ArticleReviewResource::make($review), 'Article review submitted for moderation.', 201);
+        return $this->successResponse(ArticleReviewResource::make($review), 'نظر مقاله برای بررسی ثبت شد.', 201);
     }
 }

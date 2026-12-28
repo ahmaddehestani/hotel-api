@@ -47,7 +47,7 @@ class ReviewSubmissionService
             $rate = DB::table('review_submission_rate_limits')->where('key_hash', $rateKey)->lockForUpdate()->first();
             $limit = max(1, (int) config('reviews.submission_rate_limit', 3));
             if ($rate->hits >= $limit) {
-                throw new TooManyRequestsHttpException(max(1, $now->diffInSeconds($expiresAt)), 'Review submission limit reached.');
+                throw new TooManyRequestsHttpException(max(1, $now->diffInSeconds($expiresAt)), 'سقف مجاز ثبت نظر تکمیل شده است.');
             }
             DB::table('review_submission_rate_limits')->where('id', $rate->id)->increment('hits', 1, ['updated_at' => $now]);
 
@@ -70,7 +70,7 @@ class ReviewSubmissionService
                 ->first();
 
             if (!$claimInserted && Carbon::parse($claim->expires_at)->isFuture()) {
-                throw ValidationException::withMessages(['mobile' => ['A review cannot be submitted for this item with this mobile number yet.']]);
+                throw ValidationException::withMessages(['mobile' => ['هنوز امکان ثبت نظر مجدد برای این مورد با این شماره همراه وجود ندارد.']]);
             }
 
             DB::table('review_submission_claims')->where('id', $claim->id)->update([

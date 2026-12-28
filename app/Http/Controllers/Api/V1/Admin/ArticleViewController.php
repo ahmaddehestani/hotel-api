@@ -18,7 +18,7 @@ class ArticleViewController extends ApiBaseController
             'group_by' => ['sometimes', 'in:day,month,year'],
         ]);
         if (isset($filters['from'], $filters['to']) && $filters['to'] < $filters['from']) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['to' => 'The end date must not precede the start date.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['to' => 'تاریخ پایان نباید پیش از تاریخ شروع باشد.']);
         }
         $query = ArticleDailyView::query()->where('article_id', $article->id);
         if (isset($filters['from'])) $query->whereDate('date', '>=', $filters['from']);
@@ -41,6 +41,6 @@ class ArticleViewController extends ApiBaseController
             'period_views' => $periodViews,
             'aggregated_views' => $aggregated, 'period' => $period,
             'date_range' => ['from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null],
-        ], 'Article views retrieved.');
+        ], 'بازدیدهای مقاله با موفقیت دریافت شدند.');
     }
 }

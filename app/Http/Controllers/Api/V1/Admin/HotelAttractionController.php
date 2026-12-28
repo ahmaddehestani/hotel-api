@@ -16,6 +16,6 @@ class HotelAttractionController extends ApiBaseController
         $items = array_map(static fn (array $item): array => ['attraction_id' => (int) $item['attraction_id'], 'distance_meters' => (int) $item['distance_meters']], $request->validated('attractions'));
         $service->replaceHotelAttractions($hotel, $items);
         $hotel->load(['attractions' => fn ($query) => $query->with(['category', 'featuredImageMedia'])]);
-        return $this->successResponse(AttractionHotelResource::collection($hotel->attractions), 'Hotel attractions replaced successfully.');
+        return $this->successResponse(AttractionHotelResource::collection($hotel->attractions), 'جاذبه‌های مرتبط با هتل با موفقیت جایگزین شدند.');
     }
 }

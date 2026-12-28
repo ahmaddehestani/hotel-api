@@ -17,6 +17,6 @@ class LandingCategoryController extends ApiBaseController
             ->orderBy('id')
             ->get();
 
-        return $this->successResponse(LandingCategoryResource::collection($categories), 'Landing categories retrieved successfully.');
+        return $this->successResponse(LandingCategoryResource::collection($categories), 'دسته‌بندی‌های لندینگ با موفقیت دریافت شدند.');
     }
 }

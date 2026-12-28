@@ -19,21 +19,21 @@ class AuthController extends ApiBaseController
         $login = $userSessionService->login($request->validated());
 
         if ($login === null) {
-            return $this->errorResponse('Invalid email or password.', 401);
+            return $this->errorResponse('ایمیل یا رمز عبور اشتباه است.', 401);
         }
 
         return $this->successResponse([
             'token' => $login['token'],
             'token_type' => 'Bearer',
             'user' => AdminUserResource::make($login['user']),
-        ], 'Login successful.');
+        ], 'ورود با موفقیت انجام شد.');
     }
 
     public function changePassword(AdminChangePasswordRequest $request, UserSessionService $userSessionService): JsonResponse
     {
         $userSessionService->changePassword($request->user(), $request->validated());
 
-        return $this->successResponse([], 'Password changed successfully.');
+        return $this->successResponse([], 'رمز عبور با موفقیت تغییر شد.');
     }
 
     public function logout(Request $request): JsonResponse
@@ -44,32 +44,32 @@ class AuthController extends ApiBaseController
             $token->delete();
         }
 
-        return $this->successResponse([], 'Logout successful.');
+        return $this->successResponse([], 'خروج با موفقیت انجام شد.');
     }
 
     public function me(Request $request): JsonResponse
     {
-        return $this->successResponse(AdminUserResource::make($request->user()), 'Current user retrieved successfully.');
+        return $this->successResponse(AdminUserResource::make($request->user()), 'کاربر فعلی با موفقیت دریافت شد.');
     }
 
     public function sessions(Request $request, UserSessionService $userSessionService): JsonResponse
     {
         $sessions = $userSessionService->sessionsFor($request->user());
 
-        return $this->paginatedResponse(SessionResource::collection($sessions), 'Sessions retrieved successfully.');
+        return $this->paginatedResponse(SessionResource::collection($sessions), 'نشست‌ها با موفقیت دریافت شدند.');
     }
 
     public function revokeSession(Request $request, string $session, UserSessionService $userSessionService): JsonResponse
     {
         $userSessionService->revokeSession($request->user(), $session);
 
-        return $this->successResponse([], 'Session revoked successfully.');
+        return $this->successResponse([], 'نشست با موفقیت باطل شد.');
     }
 
     public function logoutAll(Request $request, UserSessionService $userSessionService): JsonResponse
     {
         $userSessionService->revokeAll($request->user());
 
-        return $this->successResponse([], 'All sessions revoked successfully.');
+        return $this->successResponse([], 'تمام نشست‌ها با موفقیت باطل شدند.');
     }
 }

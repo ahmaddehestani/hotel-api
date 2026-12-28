@@ -23,7 +23,7 @@ class SitemapLimitsTest extends TestCase
         $coordinator = new SitemapCoordinator($source, app(SitemapXmlWriter::class));
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Sitemap limit exceeded.');
+        $this->expectExceptionMessage('تعداد نشانی‌های نقشه سایت از حد مجاز گذشته است.');
         $coordinator->root();
     }
 
@@ -43,7 +43,7 @@ class SitemapLimitsTest extends TestCase
     {
         config(['seo.frontend_url' => 'https://frontend.example.test']);
         $this->mock(SitemapCoordinator::class, function ($mock): void {
-            $mock->shouldReceive('root')->once()->andThrow(new RuntimeException('Sitemap limit exceeded.'));
+            $mock->shouldReceive('root')->once()->andThrow(new RuntimeException('تعداد نشانی‌های نقشه سایت از حد مجاز گذشته است.'));
         });
 
         $this->get('/sitemap.xml')->assertStatus(503);

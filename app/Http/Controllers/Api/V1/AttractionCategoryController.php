@@ -11,6 +11,6 @@ class AttractionCategoryController extends ApiBaseController
     public function index(): JsonResponse
     {
         $categories = AttractionCategory::query()->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
-        return $this->successResponse(AttractionCategoryResource::collection($categories), 'Attraction categories retrieved successfully.');
+        return $this->successResponse(AttractionCategoryResource::collection($categories), 'دسته‌بندی‌های جاذبه با موفقیت دریافت شدند.');
     }
 }

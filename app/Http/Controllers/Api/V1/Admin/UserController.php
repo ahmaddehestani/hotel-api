@@ -24,7 +24,7 @@ class UserController extends ApiBaseController
 
         return $this->paginatedResponse(
             AdminUserResource::collection($query->paginate($request->validated('per_page', 20))),
-            'Users retrieved successfully.'
+            'کاربران با موفقیت دریافت شدند.'
         );
     }
 
@@ -32,18 +32,18 @@ class UserController extends ApiBaseController
     {
         $user = User::query()->create($request->safe()->only(['name', 'email', 'password']));
 
-        return $this->successResponse(AdminUserResource::make($user), 'User created successfully.', 201);
+        return $this->successResponse(AdminUserResource::make($user), 'کاربر با موفقیت ایجاد شد.', 201);
     }
 
     public function show(User $user): JsonResponse
     {
-        return $this->successResponse(AdminUserResource::make($user), 'User retrieved successfully.');
+        return $this->successResponse(AdminUserResource::make($user), 'کاربر با موفقیت دریافت شد.');
     }
 
     public function update(AdminUserRequest $request, User $user): JsonResponse
     {
         $user->update($request->safe()->only(['name', 'email']));
 
-        return $this->successResponse(AdminUserResource::make($user->refresh()), 'User updated successfully.');
+        return $this->successResponse(AdminUserResource::make($user->refresh()), 'کاربر با موفقیت به‌روزرسانی شد.');
     }
 }

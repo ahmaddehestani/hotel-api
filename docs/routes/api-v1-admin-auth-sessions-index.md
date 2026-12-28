@@ -31,7 +31,7 @@
   ],
   "links": {"first": "http://localhost/api/v1/admin/auth/sessions?page=1", "last": "http://localhost/api/v1/admin/auth/sessions?page=1", "prev": null, "next": null},
   "meta": {"current_page": 1, "from": 1, "last_page": 1, "links": [{"url": null, "label": "&laquo; Previous", "active": false}, {"url": "http://localhost/api/v1/admin/auth/sessions?page=1", "label": "1", "active": true}, {"url": null, "label": "Next &raquo;", "active": false}], "path": "http://localhost/api/v1/admin/auth/sessions", "per_page": 20, "to": 1, "total": 1},
-  "message": "Sessions retrieved successfully."
+  "message": "نشست‌ها با موفقیت دریافت شدند."
 }
 ```
 
@@ -39,7 +39,7 @@
 
 ## خطاها
 
-- `401`: توکن غایب، نامعتبر یا منقضی؛ `{"message":"Unauthenticated."}`
-- `403`: کاربر نقش admin ندارد؛ `{"message":"Forbidden."}`
+- `401`: توکن غایب، نامعتبر یا منقضی؛ `{"message":"برای دسترسی ابتدا وارد حساب کاربری شوید."}`
+- `403`: کاربر نقش admin ندارد؛ `{"message":"شما مجوز دسترسی به این بخش را ندارید."}`
 
 قالب JSON و حفظ headerها در [API-CONVENTIONS.md](../API-CONVENTIONS.md) آمده است. تغییر رمز، ابطال دوره‌ای و سیاست عمر توکن در این route انجام نمی‌شوند.

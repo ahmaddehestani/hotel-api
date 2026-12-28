@@ -12,6 +12,6 @@ class ContactMessageController extends ApiBaseController
     {
         ContactMessage::query()->create($request->validated());
 
-        return $this->successResponse([], 'Message received.', 201);
+        return $this->successResponse([], 'پیام با موفقیت دریافت شد.', 201);
     }
 }

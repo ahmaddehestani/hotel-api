@@ -95,10 +95,37 @@ class HotelRoomApiTest extends DomainApiTestCase
         $this->getJson($url)->assertNotFound();
     }
 
+    public function test_new_meal_plan_preserves_existing_values_and_is_available_publicly(): void
+    {
+        $this->signInAsAdmin();
+        $this->getJson('/api/v1/admin/meal-plan-types')->assertOk()->assertJsonPath('data', [
+            ['value' => 'breakfast', 'label' => 'با صبحانه'],
+            ['value' => 'breakfast_lunch', 'label' => 'با صبحانه و ناهار'],
+            ['value' => 'full_board', 'label' => 'با سه وعده غذایی'],
+            ['value' => 'room_only', 'label' => 'بدون وعده غذایی'],
+            ['value' => 'half_board', 'label' => 'نیم‌برد'],
+            ['value' => 'all_inclusive', 'label' => 'آل اینکلوسیو'],
+        ]);
+        $hotel = $this->createHotel($this->createCity(), ['is_active' => true, 'is_published' => true]);
+        $room = $this->createRoom($hotel, ['is_active' => true]);
+        $old = $room->mealPlans()->firstOrFail();
+        $base = '/api/v1/admin/hotels/'.$hotel->getKey().'/rooms/'.$room->getKey().'/meal-plans';
+        $new = $this->postJson($base, ['meal_plan_type' => 'breakfast_lunch', 'sort_order' => 15])
+            ->assertCreated()->assertJsonPath('data.meal_plan_type', 'breakfast_lunch')->json('data');
+        $this->postJson($base, ['meal_plan_type' => 'breakfast_lunch'])
+            ->assertUnprocessable()->assertJsonValidationErrors('meal_plan_type');
+        $this->assertDatabaseHas('room_meal_plans', ['id' => $old->getKey(), 'meal_plan_type' => $old->meal_plan_type->value]);
+        $this->getJson('/api/v1/rooms/'.$room->getKey())->assertOk()
+            ->assertJsonFragment(['meal_plan_type' => 'breakfast_lunch']);
+        $this->getJson('/api/v1/hotels/'.$hotel->slug)->assertOk()
+            ->assertJsonFragment(['meal_plan_type' => 'breakfast_lunch']);
+        $this->assertDatabaseHas('room_meal_plans', ['id' => $new['id'], 'room_id' => $room->getKey()]);
+    }
+
     public function test_meal_plan_types_are_fixed_and_rooms_with_price_history_cannot_be_deleted(): void
     {
         $this->signInAsAdmin();
-        $this->getJson('/api/v1/admin/meal-plan-types')->assertOk()->assertJsonCount(5, 'data');
+        $this->getJson('/api/v1/admin/meal-plan-types')->assertOk()->assertJsonCount(6, 'data');
         $hotel = $this->createHotel($this->createCity());
         $room = $this->createRoom($hotel);
         DB::table('rooms')->where('id', $room->getKey())->update(['first_priced_at' => now()]);

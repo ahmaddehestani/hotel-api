@@ -19,6 +19,6 @@ class AmenityCategoryController extends ApiBaseController
 
         $categories = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(AmenityCategoryResource::collection($categories), 'Amenity categories retrieved successfully.');
+        return $this->paginatedResponse(AmenityCategoryResource::collection($categories), 'دسته‌بندی‌های امکانات با موفقیت دریافت شدند.');
     }
 }
