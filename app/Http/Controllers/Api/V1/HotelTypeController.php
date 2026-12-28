@@ -18,6 +18,6 @@ class HotelTypeController extends ApiBaseController
             $query->where('name', 'like', '%'.$filters['q'].'%');
         }
 
-        return $this->paginatedResponse(HotelTypeResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Hotel types retrieved successfully.');
+        return $this->paginatedResponse(HotelTypeResource::collection($query->paginate($filters['per_page'] ?? 20)), 'انواع هتل با موفقیت دریافت شدند.');
     }
 }

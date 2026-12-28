@@ -27,7 +27,7 @@
     "name": "شیراز",
     "slug": "shiraz"
   },
-  "message": "City retrieved successfully."
+  "message": "شهر با موفقیت دریافت شد."
 }
 ```
 
@@ -62,7 +62,7 @@
     "to": 1,
     "total": 1
   },
-  "message": "Cities retrieved successfully."
+  "message": "شهرها با موفقیت دریافت شدند."
 }
 ```
 
@@ -124,7 +124,7 @@
 
 ```json
 {
-  "message": "The given data was invalid.",
+  "message": "اطلاعات واردشده معتبر نیست.",
   "errors": {
     "name": ["The name field is required."]
   }
@@ -134,7 +134,7 @@
 سایر خطاها `message` دارند و جزئیات داخلی/`errors` را به‌صورت ساختگی اضافه نمی‌کنند:
 
 ```json
-{"message": "Forbidden."}
+{"message": "شما مجوز دسترسی به این بخش را ندارید."}
 ```
 
 هیچ `error_code`, `code` یا `success` موازی به پاسخ اضافه نشده است. برای branching سمت client از HTTP Status Code استفاده کنید، نه تطبیق متن message. خطاهای دستی فعلی مانند conflict نیز `{message}` می‌مانند. متن پیام‌های Field Validation از Laravel/Form Request می‌آید و برای نمایش مستقیم به کاربر نهایی طراحی نشده است.
@@ -192,7 +192,7 @@ Accept: application/json
 ```json
 {
   "data": {"id": 12, "name": "شیراز", "slug": "shiraz"},
-  "message": "City retrieved successfully."
+  "message": "شهر با موفقیت دریافت شد."
 }
 ```
 

@@ -32,7 +32,7 @@ class HotelController extends ApiBaseController
 
         $hotels = $query->paginate($filters['per_page'] ?? 20);
 
-        return $this->paginatedResponse(AdminHotelResource::collection($hotels), 'Hotels retrieved successfully.');
+        return $this->paginatedResponse(AdminHotelResource::collection($hotels), 'هتل‌ها با موفقیت دریافت شدند.');
     }
 
     public function store(HotelRequest $request): JsonResponse
@@ -53,14 +53,14 @@ class HotelController extends ApiBaseController
 
         $this->loadAdminHotelDetail($hotel);
 
-        return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel created successfully.', 201);
+        return $this->successResponse(AdminHotelResource::make($hotel), 'هتل با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Hotel $hotel): JsonResponse
     {
         $this->loadAdminHotelDetail($hotel);
 
-        return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel retrieved successfully.');
+        return $this->successResponse(AdminHotelResource::make($hotel), 'هتل با موفقیت دریافت شد.');
     }
 
     public function update(HotelRequest $request, Hotel $hotel): JsonResponse
@@ -79,7 +79,7 @@ class HotelController extends ApiBaseController
 
         $this->loadAdminHotelDetail($hotel->refresh());
 
-        return $this->successResponse(AdminHotelResource::make($hotel), 'Hotel updated successfully.');
+        return $this->successResponse(AdminHotelResource::make($hotel), 'هتل با موفقیت به‌روزرسانی شد.');
     }
 
     private function loadAdminHotelDetail(Hotel $hotel): void

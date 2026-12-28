@@ -18,7 +18,7 @@ class RoomManagementService
             $roomIsActive = $data['is_active'] ?? true;
             $hasActivePlan = collect($plans)->contains(static fn (array $plan): bool => $plan['is_active'] ?? true);
             if ($roomIsActive && ! $hasActivePlan) {
-                throw ValidationException::withMessages(['meal_plans' => 'An active room must have at least one active meal plan.']);
+                throw ValidationException::withMessages(['meal_plans' => 'اتاق فعال باید حداقل یک وعده غذایی فعال داشته باشد.']);
             }
             $room = $hotel->rooms()->create($data);
             $room->mealPlans()->createMany(array_map(static fn (array $plan): array => [
@@ -38,7 +38,7 @@ class RoomManagementService
             unset($data['hotel_id'], $data['meal_plans']);
             $locked->fill($data);
             if ($locked->is_active && ! $locked->mealPlans()->where('is_active', true)->exists()) {
-                throw ValidationException::withMessages(['is_active' => 'An active room must have at least one active meal plan.']);
+                throw ValidationException::withMessages(['is_active' => 'اتاق فعال باید حداقل یک وعده غذایی فعال داشته باشد.']);
             }
             $locked->save();
             return $locked->refresh()->load(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')]);
@@ -64,11 +64,11 @@ class RoomManagementService
             unset($data['room_id']);
             if (array_key_exists('meal_plan_type', $data)) $data['name'] = $data['meal_plan_type'];
             if ($lockedPlan->first_priced_at !== null && isset($data['meal_plan_type']) && $data['meal_plan_type'] !== $lockedPlan->meal_plan_type->value) {
-                throw ValidationException::withMessages(['meal_plan_type' => 'A meal plan with pricing history cannot change its type.']);
+                throw ValidationException::withMessages(['meal_plan_type' => 'نوع وعده غذایی دارای سابقه قیمت‌گذاری قابل تغییر نیست.']);
             }
             $lockedPlan->fill($data);
             if ($lockedRoom->is_active && $lockedPlan->is_active === false && $lockedPlan->isDirty('is_active') && $lockedRoom->mealPlans()->where('is_active', true)->count() <= 1) {
-                throw ValidationException::withMessages(['is_active' => 'An active room must keep at least one active meal plan.']);
+                throw ValidationException::withMessages(['is_active' => 'اتاق فعال باید حداقل یک وعده غذایی فعال را حفظ کند.']);
             }
             $lockedPlan->save();
             return $lockedPlan->refresh();
@@ -80,10 +80,10 @@ class RoomManagementService
         DB::transaction(function () use ($room, $mealPlan): void {
             $lockedRoom = Room::query()->lockForUpdate()->findOrFail($room->getKey());
             $plan = $lockedRoom->mealPlans()->whereKey($mealPlan->getKey())->lockForUpdate()->firstOrFail();
-            if ($plan->first_priced_at !== null) throw ValidationException::withMessages(['meal_plan' => 'A meal plan with pricing history cannot be deleted.']);
-            if ($lockedRoom->mealPlans()->count() <= 1) throw ValidationException::withMessages(['meal_plans' => 'A room must keep at least one meal plan.']);
+            if ($plan->first_priced_at !== null) throw ValidationException::withMessages(['meal_plan' => 'وعده غذایی دارای سابقه قیمت‌گذاری قابل حذف نیست.']);
+            if ($lockedRoom->mealPlans()->count() <= 1) throw ValidationException::withMessages(['meal_plans' => 'اتاق باید حداقل یک وعده غذایی داشته باشد.']);
             if ($lockedRoom->is_active && $plan->is_active && $lockedRoom->mealPlans()->where('is_active', true)->count() <= 1) {
-                throw ValidationException::withMessages(['meal_plans' => 'An active room must keep at least one active meal plan.']);
+                throw ValidationException::withMessages(['meal_plans' => 'اتاق فعال باید حداقل یک وعده غذایی فعال را حفظ کند.']);
             }
             $plan->delete();
         });
@@ -93,7 +93,7 @@ class RoomManagementService
     {
         DB::transaction(function () use ($hotel, $room): void {
             $locked = $hotel->rooms()->whereKey($room->getKey())->lockForUpdate()->firstOrFail();
-            if ($locked->first_priced_at !== null) throw ValidationException::withMessages(['room' => 'A room with pricing history cannot be deleted.']);
+            if ($locked->first_priced_at !== null) throw ValidationException::withMessages(['room' => 'اتاق دارای سابقه قیمت‌گذاری قابل حذف نیست.']);
             $locked->delete();
         });
     }

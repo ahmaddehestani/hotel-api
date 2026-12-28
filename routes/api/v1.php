@@ -71,7 +71,7 @@ Route::get('/health', static function (): JsonResponse {
         'data' => [
             'status' => 'ok',
         ],
-        'message' => 'API is available.',
+        'message' => 'رابط برنامه‌نویسی در دسترس است.',
     ]);
 })->name('api.v1.health');
 

@@ -15,6 +15,6 @@ class RoomController extends ApiBaseController
             ->whereHas('mealPlans', fn ($q) => $q->where('is_active', true))
             ->with(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
             ->firstOrFail();
-        return $this->successResponse(RoomResource::make($room), 'Room retrieved successfully.');
+        return $this->successResponse(RoomResource::make($room), 'اتاق با موفقیت دریافت شد.');
     }
 }

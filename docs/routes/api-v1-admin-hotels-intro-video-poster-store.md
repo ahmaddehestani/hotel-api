@@ -9,5 +9,5 @@
 - نمونه:
 
 ```json
-{"data":{"id":12,"name":"poster","mime_type":"image/jpeg","size":10240,"url":"https://example.test/storage/12/example.jpg"},"message":"Media uploaded successfully."}
+{"data":{"id":12,"name":"poster","mime_type":"image/jpeg","size":10240,"url":"https://example.test/storage/12/example.jpg"},"message":"رسانه با موفقیت بارگذاری شد."}
 ```

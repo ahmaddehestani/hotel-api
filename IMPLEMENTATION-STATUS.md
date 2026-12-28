@@ -581,3 +581,11 @@ route:list فعلی، ۸۶ route مدیریتی زیر `/api/v1/admin` و ۱۲ r
 - food_menu nullable TEXT و Request/Resourceهای هتل؛ دو Migration افزایشی برای متن و نشانگر یکتای ادمین اصلی.
 - مسیر POST users حذف و کد داخلی حفظ شده؛ تنها حساب Seeder با نشانگر و نقش admin دسترسی دارد؛ تغییر رمز و ابطال توکن تراکنشی است. قراردادهای تاریخی متعارض بالا با این بخش جایگزین شده‌اند.
 - PHPUnit، MySQL/SQLite migration execution و Swagger generation: NOT_RUN؛ فایل Swagger فعال به‌صورت ایستا برای Phase 23 اصلاح شده، بازتولید کامل لازم است.
+
+## Phase 24 — وعده‌های غذایی و زبان فارسی API
+
+- مقادیر معتبر: `breakfast` (با صبحانه)، `breakfast_lunch` (با صبحانه و ناهار)، `full_board` (با سه وعده غذایی)، `room_only` (بدون وعده غذایی)، `half_board` (نیم‌برد)، `all_inclusive` (آل اینکلوسیو).
+- تنها مقدار جدید `breakfast_lunch` است. انواع قبلی، شناسه‌ها، ارتباط اتاق و وعده و تمام قیمت‌ها حفظ شده‌اند. ستون موجود رشته‌ای است؛ Migration یا Backfill لازم نیست.
+- پیام‌های تولیدشده توسط API به فارسی ارائه می‌شوند، مستقل از Accept-Language. کلیدهای JSON، مقدارهای Enum، شناسه‌ها، URL، وضعیت HTTP و فیلدهای خطا بدون تغییر هستند. محتوای ثبت‌شده کاربران ترجمه نمی‌شود.
+
+- تست‌ها و Swagger runtime: NOT_RUN؛ فایل Swagger فعال به‌صورت ایستا اصلاح شده است.

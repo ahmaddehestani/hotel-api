@@ -26,36 +26,36 @@ class StreetController extends ApiBaseController
 
         $streets = $query->paginate($filters['per_page'] ?? 20);
 
-        return $this->paginatedResponse(AdminStreetResource::collection($streets), 'Streets retrieved successfully.');
+        return $this->paginatedResponse(AdminStreetResource::collection($streets), 'خیابان‌ها با موفقیت دریافت شدند.');
     }
 
     public function store(StreetRequest $request): JsonResponse
     {
         $street = Street::query()->create($request->validated())->load('city');
 
-        return $this->successResponse(AdminStreetResource::make($street), 'Street created successfully.', 201);
+        return $this->successResponse(AdminStreetResource::make($street), 'خیابان با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Street $street): JsonResponse
     {
-        return $this->successResponse(AdminStreetResource::make($street->load('city')), 'Street retrieved successfully.');
+        return $this->successResponse(AdminStreetResource::make($street->load('city')), 'خیابان با موفقیت دریافت شد.');
     }
 
     public function update(StreetRequest $request, Street $street): JsonResponse
     {
         $street->update($request->validated());
 
-        return $this->successResponse(AdminStreetResource::make($street->refresh()->load('city')), 'Street updated successfully.');
+        return $this->successResponse(AdminStreetResource::make($street->refresh()->load('city')), 'خیابان با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Street $street): JsonResponse
     {
         if ($street->hotels()->exists()) {
-            return $this->errorResponse('Street is in use and cannot be deleted.', 409);
+            return $this->errorResponse('خیابان در حال استفاده است و قابل حذف نیست.', 409);
         }
 
         $street->delete();
 
-        return $this->successResponse([], 'Street deleted successfully.');
+        return $this->successResponse([], 'خیابان با موفقیت حذف شد.');
     }
 }

@@ -10,6 +10,6 @@ class SiteSettingsController extends ApiBaseController
 {
     public function show(SiteSettingsService $settings): JsonResponse
     {
-        return $this->successResponse(SiteSettingResource::make($settings->read()), 'Site settings retrieved.');
+        return $this->successResponse(SiteSettingResource::make($settings->read()), 'تنظیمات سایت با موفقیت دریافت شدند.');
     }
 }

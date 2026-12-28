@@ -16,7 +16,7 @@ class PromoScheduleService
             $start = array_key_exists('starts_at', $data) ? $data['starts_at'] : $owner->starts_at;
             $end = array_key_exists('ends_at', $data) ? $data['ends_at'] : $owner->ends_at;
             if ($start && $end && CarbonImmutable::parse($end)->lessThanOrEqualTo(CarbonImmutable::parse($start))) {
-                throw ValidationException::withMessages(['ends_at' => 'The end time must be after the start time.']);
+                throw ValidationException::withMessages(['ends_at' => 'زمان پایان باید پس از زمان شروع باشد.']);
             }
             $owner->update($data);
             return $owner->refresh();

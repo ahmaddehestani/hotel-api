@@ -18,7 +18,7 @@ Accept: application/json
 پاسخ `200 OK`:
 
 ```json
-{"data": [], "message": "Logout successful."}
+{"data": [], "message": "خروج با موفقیت انجام شد."}
 ```
 
 Statusها: `200`, `401`, `403`. پس از پاسخ موفق، Bearer جاری در درخواست بعدی `401` می‌دهد. خطاها و قالب پاسخ مرکزی در [API-CONVENTIONS.md](../API-CONVENTIONS.md) آمده‌اند.

@@ -28,13 +28,13 @@ class PublicHotelIndexRequest extends PublicIndexRequest
     {
         $validator->after(function ($validator): void {
             if ($this->input('min_price') !== null && $this->input('max_price') !== null && (int) $this->input('min_price') > (int) $this->input('max_price')) {
-                $validator->errors()->add('max_price', 'max_price must be greater than or equal to min_price.');
+                $validator->errors()->add('max_price', 'حداکثر قیمت باید بزرگ‌تر یا مساوی حداقل قیمت باشد.');
             }
             if ($this->input('check_in') && $this->input('check_out') && ! $validator->errors()->has('check_in') && ! $validator->errors()->has('check_out')) {
                 $start = CarbonImmutable::createFromFormat('!Y-m-d', $this->input('check_in'), 'Asia/Tehran');
                 $end = CarbonImmutable::createFromFormat('!Y-m-d', $this->input('check_out'), 'Asia/Tehran');
-                if ($start->toDateString() < CarbonImmutable::today('Asia/Tehran')->toDateString()) $validator->errors()->add('check_in', 'check_in cannot be in the past.');
-                if ((int) $start->diffInDays($end) > 60) $validator->errors()->add('check_out', 'A stay cannot exceed 60 nights.');
+                if ($start->toDateString() < CarbonImmutable::today('Asia/Tehran')->toDateString()) $validator->errors()->add('check_in', 'تاریخ ورود نمی‌تواند در گذشته باشد.');
+                if ((int) $start->diffInDays($end) > 60) $validator->errors()->add('check_out', 'مدت اقامت نمی‌تواند بیش از ۶۰ شب باشد.');
             }
         });
     }

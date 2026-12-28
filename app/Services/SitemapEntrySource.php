@@ -17,7 +17,7 @@ class SitemapEntrySource
     public function entries(): Generator
     {
         $origin = app(SitemapFrontendOrigin::class)->resolve();
-        if ($origin === null) throw new RuntimeException('Frontend origin is not configured.');
+        if ($origin === null) throw new RuntimeException('دامنه عمومی سایت تنظیم نشده است.');
         $seo = app(PublicSeoService::class);
         foreach (['homepage', 'contact', 'hotels_index', 'articles_index', 'landings_index', 'attractions_index'] as $key) {
             $resolved = $seo->staticPage($key);

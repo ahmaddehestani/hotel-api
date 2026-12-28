@@ -42,7 +42,7 @@ curl -X POST 'https://api.example.test/api/v1/admin/hotels/12/gallery/media' \
 نمونهٔ خطای validation:
 
 ```json
-{"message":"The given data was invalid.","errors":{"file":["فایل باید رسانهٔ معتبر و مجاز با پسوند سازگار باشد و از سقف حجم همان نوع بیشتر نباشد."]}}
+{"message":"اطلاعات واردشده معتبر نیست.","errors":{"file":["فایل باید رسانهٔ معتبر و مجاز با پسوند سازگار باشد و از سقف حجم همان نوع بیشتر نباشد."]}}
 ```
 
 قالب مرکزی خطا: validation با status 422 و کلیدهای message و rrors؛ سایر Exceptionها با کلید message. خطاهای دسترسی 401/403، منبع/مسیر ناموجود 404، Method نامعتبر 405 و rate limit 429 status واقعی خود را حفظ می‌کنند. مثال‌های دقیق در [API-CONVENTIONS.md](../API-CONVENTIONS.md).

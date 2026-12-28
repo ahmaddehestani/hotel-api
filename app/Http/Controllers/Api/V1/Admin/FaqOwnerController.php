@@ -23,7 +23,7 @@ class FaqOwnerController extends ApiBaseController
         return $this->successResponse([
             'bank_items' => FaqBankItemResource::collection($sets['bank_items'])->resolve($request),
             'custom_items' => CustomFaqResource::collection($sets['custom_items'])->resolve($request),
-        ], 'Owner FAQs retrieved successfully.');
+        ], 'سؤالات متداول مرتبط با موفقیت دریافت شدند.');
     }
 
     public function replaceBankItems(ReplaceFaqBankItemsRequest $request, string $scope, int $owner, FaqService $faqs): JsonResponse
@@ -41,7 +41,7 @@ class FaqOwnerController extends ApiBaseController
         $faqs->assertOwner($faqScope, $owner);
         $item = $faqs->createCustom($faqScope, $owner, $request->validated() + ['is_active' => true, 'sort_order' => 0]);
 
-        return $this->successResponse(CustomFaqResource::make($item), 'Custom FAQ created successfully.', 201);
+        return $this->successResponse(CustomFaqResource::make($item), 'سؤال متداول اختصاصی با موفقیت ایجاد شد.', 201);
     }
 
     public function updateCustom(CustomFaqRequest $request, string $scope, int $owner, int $faq, FaqService $faqs): JsonResponse
@@ -50,7 +50,7 @@ class FaqOwnerController extends ApiBaseController
         $faqs->assertOwner($faqScope, $owner);
         $item = $faqs->updateCustom($faqScope, $owner, $faq, $request->validated());
 
-        return $this->successResponse(CustomFaqResource::make($item->refresh()), 'Custom FAQ updated successfully.');
+        return $this->successResponse(CustomFaqResource::make($item->refresh()), 'سؤال متداول اختصاصی با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroyCustom(string $scope, int $owner, int $faq, FaqService $faqs): JsonResponse
@@ -59,7 +59,7 @@ class FaqOwnerController extends ApiBaseController
         $faqs->assertOwner($faqScope, $owner);
         $faqs->deleteCustom($faqScope, $owner, $faq);
 
-        return $this->successResponse([], 'Custom FAQ deleted successfully.');
+        return $this->successResponse([], 'سؤال متداول اختصاصی با موفقیت حذف شد.');
     }
 
     public function showSite(FaqService $faqs, Request $request): JsonResponse
@@ -69,7 +69,7 @@ class FaqOwnerController extends ApiBaseController
         return $this->successResponse([
             'bank_items' => FaqBankItemResource::collection($sets['bank_items'])->resolve($request),
             'custom_items' => CustomFaqResource::collection($sets['custom_items'])->resolve($request),
-        ], 'Site FAQs retrieved successfully.');
+        ], 'سؤالات متداول سایت با موفقیت دریافت شدند.');
     }
 
     public function replaceSiteBankItems(ReplaceFaqBankItemsRequest $request, FaqService $faqs): JsonResponse
@@ -83,7 +83,7 @@ class FaqOwnerController extends ApiBaseController
     {
         $item = $faqs->createCustom(FaqScope::Site, FaqService::SITE_OWNER_ID, $request->validated() + ['is_active' => true, 'sort_order' => 0]);
 
-        return $this->successResponse(CustomFaqResource::make($item), 'Site FAQ created successfully.', 201);
+        return $this->successResponse(CustomFaqResource::make($item), 'سؤال متداول سایت با موفقیت ایجاد شد.', 201);
     }
 
     public function updateSiteCustom(CustomFaqRequest $request, int $faq, FaqService $faqs): JsonResponse
@@ -91,14 +91,14 @@ class FaqOwnerController extends ApiBaseController
         $item = $faqs->findCustom(FaqScope::Site, FaqService::SITE_OWNER_ID, $faq);
         $item->update($request->validated());
 
-        return $this->successResponse(CustomFaqResource::make($item->refresh()), 'Site FAQ updated successfully.');
+        return $this->successResponse(CustomFaqResource::make($item->refresh()), 'سؤال متداول سایت با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroySiteCustom(int $faq, FaqService $faqs): JsonResponse
     {
         $faqs->findCustom(FaqScope::Site, FaqService::SITE_OWNER_ID, $faq)->delete();
 
-        return $this->successResponse([], 'Site FAQ deleted successfully.');
+        return $this->successResponse([], 'سؤال متداول سایت با موفقیت حذف شد.');
     }
 
     private function scope(string $value): FaqScope

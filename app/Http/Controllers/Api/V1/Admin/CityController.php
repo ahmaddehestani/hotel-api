@@ -22,7 +22,7 @@ class CityController extends ApiBaseController
 
         $cities = $query->paginate($request->validated('per_page', 20));
 
-        return $this->paginatedResponse(AdminCityResource::collection($cities), 'Cities retrieved successfully.');
+        return $this->paginatedResponse(AdminCityResource::collection($cities), 'شهرها با موفقیت دریافت شدند.');
     }
 
     public function store(CityRequest $request): JsonResponse
@@ -30,33 +30,33 @@ class CityController extends ApiBaseController
         $city = app(\App\Services\SlugReservationService::class)->create('city', City::class, $request->validated());
         $city->load('province.featuredImageMedia', 'featuredImageMedia');
 
-        return $this->successResponse(AdminCityResource::make($city), 'City created successfully.', 201);
+        return $this->successResponse(AdminCityResource::make($city), 'شهر با موفقیت ایجاد شد.', 201);
     }
 
     public function show(City $city): JsonResponse
     {
-        return $this->successResponse(AdminCityResource::make($city->load('province.featuredImageMedia', 'featuredImageMedia')), 'City retrieved successfully.');
+        return $this->successResponse(AdminCityResource::make($city->load('province.featuredImageMedia', 'featuredImageMedia')), 'شهر با موفقیت دریافت شد.');
     }
 
     public function update(CityRequest $request, City $city): JsonResponse
     {
         $data = $request->validated();
         if (isset($data['province_id']) && (int) $data['province_id'] !== (int) $city->province_id && $city->hotels()->exists()) {
-            return $this->errorResponse('A city with hotels cannot be moved to another province.', 409);
+            return $this->errorResponse('شهری که هتل دارد قابل انتقال به استان دیگر نیست.', 409);
         }
         app(\App\Services\GeoHotelSlugService::class)->update($city, $data, 'city');
 
-        return $this->successResponse(AdminCityResource::make($city->refresh()->load('province.featuredImageMedia', 'featuredImageMedia')), 'City updated successfully.');
+        return $this->successResponse(AdminCityResource::make($city->refresh()->load('province.featuredImageMedia', 'featuredImageMedia')), 'شهر با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(City $city): JsonResponse
     {
         if ($city->streets()->exists() || $city->hotels()->exists()) {
-            return $this->errorResponse('City is in use and cannot be deleted.', 409);
+            return $this->errorResponse('شهر در حال استفاده است و قابل حذف نیست.', 409);
         }
 
         DB::transaction(fn () => $city->delete());
 
-        return $this->successResponse([], 'City deleted successfully.');
+        return $this->successResponse([], 'شهر با موفقیت حذف شد.');
     }
 }

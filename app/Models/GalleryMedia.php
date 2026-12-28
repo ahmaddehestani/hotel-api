@@ -15,7 +15,7 @@ class GalleryMedia extends Media
             $locked = static::query()->whereKey($this->getKey())->lockForUpdate()->first();
             if ($locked === null) return false;
             if ($locked->model_type === (new SharedMediaOwner)->getMorphClass()) {
-                abort_if($locked->galleryHotels()->exists(), 409, 'Media is in use.');
+                abort_if($locked->galleryHotels()->exists(), 409, 'رسانه در حال استفاده است.');
             }
             return parent::delete();
         });

@@ -9,6 +9,25 @@ use Tests\Support\DomainApiTestCase;
 
 class Phase08PricingTest extends DomainApiTestCase
 {
+    public function test_breakfast_lunch_uses_existing_daily_price_and_quote_contract(): void
+    {
+        $this->signInAsAdmin();
+        $hotel = $this->createHotel($this->createCity());
+        $room = $this->createRoom($hotel);
+        $old = $room->mealPlans()->firstOrFail();
+        $old->update(['base_price' => 999]);
+        $base = "/api/v1/admin/hotels/{$hotel->id}/rooms/{$room->id}/meal-plans";
+        $plan = $this->postJson($base, ['meal_plan_type' => 'breakfast_lunch', 'base_price' => 150])
+            ->assertCreated()->assertJsonPath('data.meal_plan_type', 'breakfast_lunch')->json('data');
+        $today = CarbonImmutable::today('Asia/Tehran');
+        $date = $today->toDateString();
+        $this->patchJson($base.'/'.$plan['id'].'/daily-prices/'.$date, ['original_price' => 150, 'final_price' => 120])
+            ->assertOk()->assertJsonPath('data.final_price', 120);
+        $this->getJson('/api/v1/meal-plans/'.$plan['id'].'/quote?check_in='.$date.'&check_out='.$today->addDay()->toDateString())
+            ->assertOk()->assertJsonPath('data.total_price', 120);
+        $this->assertSame(999, $old->fresh()->base_price);
+    }
+
     public function test_daily_price_zero_discount_quote_and_missing_night_are_distinct(): void
     {
         $this->signInAsAdmin();

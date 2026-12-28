@@ -17,7 +17,7 @@ Accept: application/json
 ```
 
 ```json
-{"data":{"id":17,"name":"Sara","email":"sara@example.test"},"message":"User retrieved successfully."}
+{"data":{"id":17,"name":"Sara","email":"sara@example.test"},"message":"کاربر با موفقیت دریافت شد."}
 ```
 
 `200` موفق؛ `401` بدون/با token نامعتبر؛ `403` نقش ناکافی؛ `404` کاربر ناموجود. خروجی شامل password، remember token، role/permission یا نشست‌ها نیست. قالب خطا در [API-CONVENTIONS.md](../API-CONVENTIONS.md).

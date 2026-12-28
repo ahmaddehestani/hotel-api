@@ -11,6 +11,6 @@ class ArticleCategoryController extends ApiBaseController
     public function index(): JsonResponse
     {
         $categories = ArticleCategory::query()->publiclyAvailable()->orderBy('sort_order')->orderBy('id')->get();
-        return $this->successResponse(ArticleCategoryResource::collection($categories), 'Article categories retrieved successfully.');
+        return $this->successResponse(ArticleCategoryResource::collection($categories), 'دسته‌بندی‌های مقاله با موفقیت دریافت شدند.');
     }
 }

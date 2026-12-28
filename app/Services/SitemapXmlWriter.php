@@ -29,7 +29,7 @@ class SitemapXmlWriter
         foreach ($entries as $entry) {
             $url = $entry['loc'] ?? '';
             if (! is_string($url) || ! filter_var($url, FILTER_VALIDATE_URL) || ! in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
-                throw new InvalidArgumentException('A valid absolute HTTP(S) URL is required.');
+                throw new InvalidArgumentException('نشانی کامل و معتبر اینترنتی لازم است.');
             }
             $escape = static fn (string $value): string => htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
             $item = '<url><loc>'.$escape($url).'</loc>';

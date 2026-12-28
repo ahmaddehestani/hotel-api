@@ -15,28 +15,28 @@ class HotelRoomController extends ApiBaseController
     public function index(Hotel $hotel): JsonResponse
     {
         $rooms = $hotel->rooms()->with(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])->orderBy('sort_order')->orderBy('id')->paginate(20);
-        return $this->paginatedResponse(RoomResource::collection($rooms), 'Rooms retrieved successfully.');
+        return $this->paginatedResponse(RoomResource::collection($rooms), 'اتاق‌ها با موفقیت دریافت شدند.');
     }
 
     public function store(RoomRequest $request, Hotel $hotel, RoomManagementService $service): JsonResponse
     {
-        return $this->successResponse(RoomResource::make($service->createRoom($hotel, $request->validated())), 'Room created successfully.', 201);
+        return $this->successResponse(RoomResource::make($service->createRoom($hotel, $request->validated())), 'اتاق با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Hotel $hotel, Room $room): JsonResponse
     {
         $room = $hotel->rooms()->whereKey($room->getKey())->with(['featuredImageMedia', 'mealPlans' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])->firstOrFail();
-        return $this->successResponse(RoomResource::make($room), 'Room retrieved successfully.');
+        return $this->successResponse(RoomResource::make($room), 'اتاق با موفقیت دریافت شد.');
     }
 
     public function update(RoomRequest $request, Hotel $hotel, Room $room, RoomManagementService $service): JsonResponse
     {
-        return $this->successResponse(RoomResource::make($service->updateRoom($hotel, $room, $request->validated())), 'Room updated successfully.');
+        return $this->successResponse(RoomResource::make($service->updateRoom($hotel, $room, $request->validated())), 'اتاق با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Hotel $hotel, Room $room, RoomManagementService $service): JsonResponse
     {
         $service->deleteRoom($hotel, $room);
-        return $this->successResponse([], 'Room deleted successfully.');
+        return $this->successResponse([], 'اتاق با موفقیت حذف شد.');
     }
 }

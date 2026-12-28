@@ -137,7 +137,7 @@ Accept: application/json
       "email": "admin@example.test"
     }
   },
-  "message": "Login successful."
+  "message": "ورود با موفقیت انجام شد."
 }
 ```
 
@@ -228,7 +228,7 @@ curl -X POST 'https://api.example.test/api/v1/admin/hotels/12/gallery/media' \
 
 ```json
 {
-  "message": "The given data was invalid.",
+  "message": "اطلاعات واردشده معتبر نیست.",
   "errors": {
     "file": ["فایل باید رسانهٔ معتبر و مجاز با پسوند سازگار باشد و از سقف حجم همان نوع بیشتر نباشد."]
   }
@@ -273,7 +273,7 @@ Content-Type: multipart/form-data
       {"id": 9, "meal_plan_type": "breakfast", "meal_plan_label": "صبحانه", "is_active": true, "sort_order": 0}
     ]
   },
-  "message": "Room updated successfully."
+  "message": "اتاق با موفقیت به‌روزرسانی شد."
 }
 ```
 
@@ -352,7 +352,7 @@ Content-Type: multipart/form-data
     "is_complete": true,
     "daily_prices": []
   },
-  "message": "Price quote retrieved successfully."
+  "message": "استعلام قیمت با موفقیت دریافت شد."
 }
 ```
 
@@ -620,3 +620,11 @@ HTML با Purify allowlist موجود پاک‌سازی می‌شود؛ تگ/و�
 `food_menu` متن سادهٔ اختیاری (`string|null`)، حداکثر ۱۶٬۳۸۳ نویسه (حداکثر ۴ بایت UTF-8 به‌ازای هر نویسه در ستون TEXT) است. در PUT/PATCH عدم ارسال آن مقدار قبلی را حفظ می‌کند و `null` آن را پاک می‌کند. در فرانت‌اند به‌صورت متن، نه HTML خام، نمایش داده شود. مستقل از Meal Plan و قیمت‌گذاری است.
 
 [تغییر گذرواژه](routes/api-v1-admin-auth-change-password.md): رمز جدید حداقل ۱۲ نویسه و حداکثر ۷۲ بایت، با رمز فعلی و تأیید. فقط حساب Seeder که نشانگر داخلی یکتا دارد وارد می‌شود. توکن‌های سایر حساب‌ها رد می‌شوند. سند JSON موجود برای تغییرات Phase 23 به‌صورت ایستا اصلاح شده است؛ بازتولید کامل Swagger و آزمون آن NOT_RUN هستند و باید در محیط ایزوله انجام شوند.
+
+## Phase 24 — وعده‌های غذایی و زبان فارسی API
+
+- مقادیر معتبر: `breakfast` (با صبحانه)، `breakfast_lunch` (با صبحانه و ناهار)، `full_board` (با سه وعده غذایی)، `room_only` (بدون وعده غذایی)، `half_board` (نیم‌برد)، `all_inclusive` (آل اینکلوسیو).
+- تنها مقدار جدید `breakfast_lunch` است. انواع قبلی، شناسه‌ها، ارتباط اتاق و وعده و تمام قیمت‌ها حفظ شده‌اند. ستون موجود رشته‌ای است؛ Migration یا Backfill لازم نیست.
+- پیام‌های تولیدشده توسط API به فارسی ارائه می‌شوند، مستقل از Accept-Language. کلیدهای JSON، مقدارهای Enum، شناسه‌ها، URL، وضعیت HTTP و فیلدهای خطا بدون تغییر هستند. محتوای ثبت‌شده کاربران ترجمه نمی‌شود.
+
+- تست‌ها و Swagger runtime: NOT_RUN؛ فایل Swagger فعال به‌صورت ایستا اصلاح شده است.

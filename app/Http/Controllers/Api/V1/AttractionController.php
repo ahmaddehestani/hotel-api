@@ -19,7 +19,7 @@ class AttractionController extends ApiBaseController
         if (isset($filters['city_id'])) $query->where('city_id', $filters['city_id']);
         if (isset($filters['province_id'])) $query->whereHas('city', fn ($city) => $city->where('province_id', $filters['province_id']));
         if (isset($filters['q'])) $query->where(fn ($search) => $search->where('name', 'like', '%'.$filters['q'].'%')->orWhere('excerpt', 'like', '%'.$filters['q'].'%'));
-        return $this->paginatedResponse(AttractionListResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Attractions retrieved successfully.');
+        return $this->paginatedResponse(AttractionListResource::collection($query->paginate($filters['per_page'] ?? 20)), 'جاذبه‌ها با موفقیت دریافت شدند.');
     }
 
     public function show(Attraction $attraction): JsonResponse
@@ -31,6 +31,6 @@ class AttractionController extends ApiBaseController
             'hotels' => fn ($hotels) => $hotels->where('hotels.is_active', true)->where('hotels.is_published', true)
                 ->with(['city.province.featuredImageMedia', 'city.featuredImageMedia', 'featuredImageMedia'])->withAvg('approvedReviews', 'rating'),
         ]);
-        return $this->successResponse(AttractionResource::make($attraction), 'Attraction retrieved successfully.');
+        return $this->successResponse(AttractionResource::make($attraction), 'جاذبه با موفقیت دریافت شد.');
     }
 }

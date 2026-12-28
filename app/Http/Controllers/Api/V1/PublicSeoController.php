@@ -9,6 +9,6 @@ class PublicSeoController extends ApiBaseController
 {
     public function staticPage(string $key, PublicSeoService $service): JsonResponse
     {
-        return $this->successResponse($service->staticPage($key), 'SEO retrieved successfully.');
+        return $this->successResponse($service->staticPage($key), 'سئو با موفقیت دریافت شد.');
     }
 }

@@ -67,7 +67,7 @@ class HotelRequest extends ApiFormRequest
             $longitude = array_key_exists('longitude', $this->all()) ? $this->input('longitude') : $hotel?->longitude;
 
             if (($latitude === null) !== ($longitude === null)) {
-                $validator->errors()->add($latitude === null ? 'latitude' : 'longitude', 'Latitude and longitude must both be provided or both be null.');
+                $validator->errors()->add($latitude === null ? 'latitude' : 'longitude', 'عرض و طول جغرافیایی باید هر دو وارد شوند یا هر دو خالی باشند.');
             }
 
             $built = array_key_exists('year_built', $this->all()) ? $this->input('year_built') : $hotel?->year_built;

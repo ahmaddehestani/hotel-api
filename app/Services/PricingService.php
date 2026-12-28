@@ -36,9 +36,9 @@ class PricingService
         $start = CarbonImmutable::createFromFormat('!Y-m-d', $checkIn, self::BUSINESS_TIMEZONE);
         $end = CarbonImmutable::createFromFormat('!Y-m-d', $checkOut, self::BUSINESS_TIMEZONE);
         $nights = (int) $start->diffInDays($end);
-        if ($nights < 1 || $nights > 60) throw ValidationException::withMessages(['check_out' => 'The stay must contain between 1 and 60 nights.']);
+        if ($nights < 1 || $nights > 60) throw ValidationException::withMessages(['check_out' => 'مدت اقامت باید بین ۱ تا ۶۰ شب باشد.']);
         if ($start->toDateString() < CarbonImmutable::today(self::BUSINESS_TIMEZONE)->toDateString()) {
-            throw ValidationException::withMessages(['check_in' => 'The check-in date cannot be in the past.']);
+            throw ValidationException::withMessages(['check_in' => 'تاریخ ورود نمی‌تواند در گذشته باشد.']);
         }
 
         $rows = $plan->dailyPrices()->with('childPrices')->where('date', '>=', $checkIn)->where('date', '<', $checkOut)->orderBy('date')->get()->keyBy(fn ($rate) => $rate->date->format('Y-m-d'));
@@ -74,7 +74,7 @@ class PricingService
     public function bulkUpsert(Hotel $hotel, Room $room, RoomMealPlan $plan, array $data): int
     {
         $dates = $this->selectedDates($data['from'], $data['to'], $data['weekdays'] ?? null);
-        if ($dates === []) throw ValidationException::withMessages(['weekdays' => 'The selected weekdays do not occur in the requested date range.']);
+        if ($dates === []) throw ValidationException::withMessages(['weekdays' => 'روزهای هفته انتخاب‌شده در بازه تاریخ درخواستی وجود ندارند.']);
         foreach ($dates as $date) $this->assertNotPast($date, 'from');
 
         return DB::transaction(function () use ($hotel, $room, $plan, $data, $dates): int {
@@ -149,7 +149,7 @@ class PricingService
         $start = CarbonImmutable::createFromFormat('!Y-m-d', $from, self::BUSINESS_TIMEZONE);
         $end = CarbonImmutable::createFromFormat('!Y-m-d', $to, self::BUSINESS_TIMEZONE);
         $days = (int) $start->diffInDays($end) + 1;
-        if ($start->gt($end) || $days > $maxDays) throw ValidationException::withMessages(['to' => "The date range must be ordered and no longer than {$maxDays} days."]);
+        if ($start->gt($end) || $days > $maxDays) throw ValidationException::withMessages(['to' => "ترتیب تاریخ‌ها باید صحیح باشد و بازه نباید بیش از {$maxDays} روز باشد."]);
         $dates = [];
         for ($date = $start; $date->lte($end); $date = $date->addDay()) $dates[] = $date->toDateString();
         return $dates;
@@ -161,12 +161,12 @@ class PricingService
         if (! $alreadyLocked) $this->lockPlan($hotel, $room, $plan);
         $rate = $plan->dailyPrices()->whereDate('date', $date)->lockForUpdate()->first();
         if (! $rate && (! array_key_exists('original_price', $data) || ! array_key_exists('final_price', $data))) {
-            throw ValidationException::withMessages(['original_price' => 'A new daily price requires original_price and final_price.']);
+            throw ValidationException::withMessages(['original_price' => 'برای ثبت قیمت روزانه جدید، قیمت اصلی و قیمت نهایی الزامی هستند.']);
         }
         $original = (int) ($data['original_price'] ?? $rate?->original_price);
         $final = (int) ($data['final_price'] ?? $rate?->final_price);
         if ($original < 0 || $final < 0 || $original > self::MAX_AMOUNT || $final > self::MAX_AMOUNT || $original < $final) {
-            throw ValidationException::withMessages(['final_price' => 'Prices must be non-negative, within the supported integer range, and original_price must be at least final_price.']);
+            throw ValidationException::withMessages(['final_price' => 'قیمت‌ها باید نامنفی و در محدوده مجاز باشند و قیمت اصلی نباید کمتر از قیمت نهایی باشد.']);
         }
 
         $rate ??= new RoomDailyPrice(['date' => $date]);
@@ -176,14 +176,14 @@ class PricingService
         $rate->save();
 
         if (array_key_exists('child_prices', $data)) {
-            if ($data['child_prices'] === null) throw ValidationException::withMessages(['child_prices' => 'child_prices must be an array; use an empty array to clear the saved values.']);
+            if ($data['child_prices'] === null) throw ValidationException::withMessages(['child_prices' => 'قیمت‌های کودکان باید به شکل فهرست ارسال شوند؛ برای پاک کردن مقادیر، فهرست خالی ارسال کنید.']);
             Hotel::query()->whereKey($hotel->getKey())->lockForUpdate()->firstOrFail();
             $ranges = $hotel->childAgeRanges()->get()->keyBy('id');
             $rate->childPrices()->delete();
             foreach ($data['child_prices'] as $entry) {
                 $range = $ranges->get($entry['age_range_id']);
-                if (! $range) throw ValidationException::withMessages(['child_prices' => 'Every child age range must belong to this hotel.']);
-                if ($entry['price'] < 0 || $entry['price'] > self::MAX_AMOUNT) throw ValidationException::withMessages(['child_prices' => 'Child prices must be non-negative and within the supported integer range.']);
+                if (! $range) throw ValidationException::withMessages(['child_prices' => 'تمام بازه‌های سنی کودکان باید متعلق به همین هتل باشند.']);
+                if ($entry['price'] < 0 || $entry['price'] > self::MAX_AMOUNT) throw ValidationException::withMessages(['child_prices' => 'قیمت کودکان باید نامنفی و در محدوده عددی مجاز باشد.']);
                 $rate->childPrices()->create(['age_range_id' => $range->getKey(), 'min_age' => $range->min_age, 'max_age' => $range->max_age, 'price' => $entry['price']]);
             }
         }
@@ -203,10 +203,10 @@ class PricingService
 
     private function assertNoAgeOverlap(Hotel $hotel, int $min, int $max, ?int $ignore = null): void
     {
-        if ($min > $max) throw ValidationException::withMessages(['max_age' => 'max_age must be greater than or equal to min_age.']);
+        if ($min > $max) throw ValidationException::withMessages(['max_age' => 'حداکثر سن باید بزرگ‌تر یا مساوی حداقل سن باشد.']);
         $query = $hotel->childAgeRanges()->where('min_age', '<=', $max)->where('max_age', '>=', $min);
         if ($ignore !== null) $query->where('id', '<>', $ignore);
-        if ($query->exists()) throw ValidationException::withMessages(['min_age' => 'Child age ranges cannot overlap.']);
+        if ($query->exists()) throw ValidationException::withMessages(['min_age' => 'بازه‌های سنی کودکان نباید هم‌پوشانی داشته باشند.']);
     }
 
     private function selectedDates(string $from, string $to, ?array $weekdays): array
@@ -219,7 +219,7 @@ class PricingService
     private function assertNotPast(string $date, string $field): void
     {
         if ($date < CarbonImmutable::today(self::BUSINESS_TIMEZONE)->toDateString()) {
-            throw ValidationException::withMessages([$field => 'Past daily prices cannot be created, updated, or deleted.']);
+            throw ValidationException::withMessages([$field => 'قیمت روزانه تاریخ گذشته قابل ثبت، ویرایش یا حذف نیست.']);
         }
     }
 }

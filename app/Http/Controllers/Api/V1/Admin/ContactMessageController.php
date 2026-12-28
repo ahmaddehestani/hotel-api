@@ -18,24 +18,24 @@ class ContactMessageController extends ApiBaseController
         if (array_key_exists('is_read', $filters)) {
             $filters['is_read'] ? $query->whereNotNull('read_at') : $query->whereNull('read_at');
         }
-        return $this->paginatedResponse(AdminContactMessageResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Messages retrieved.');
+        return $this->paginatedResponse(AdminContactMessageResource::collection($query->paginate($filters['per_page'] ?? 20)), 'پیام‌ها با موفقیت دریافت شدند.');
     }
 
     public function show(ContactMessage $contactMessage): JsonResponse
     {
-        return $this->successResponse(AdminContactMessageResource::make($contactMessage), 'Message retrieved.');
+        return $this->successResponse(AdminContactMessageResource::make($contactMessage), 'پیام با موفقیت دریافت شد.');
     }
 
     public function update(UpdateContactMessageRequest $request, ContactMessage $contactMessage): JsonResponse
     {
         $contactMessage->read_at = $request->boolean('is_read') ? ($contactMessage->read_at ?? now()) : null;
         $contactMessage->save();
-        return $this->successResponse(AdminContactMessageResource::make($contactMessage), 'Message updated.');
+        return $this->successResponse(AdminContactMessageResource::make($contactMessage), 'پیام با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(ContactMessage $contactMessage): JsonResponse
     {
         $contactMessage->delete();
-        return $this->successResponse([], 'Message deleted.');
+        return $this->successResponse([], 'پیام با موفقیت حذف شد.');
     }
 }

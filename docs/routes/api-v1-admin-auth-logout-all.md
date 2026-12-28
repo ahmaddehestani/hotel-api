@@ -18,7 +18,7 @@ Accept: application/json
 ```
 
 ```json
-{"data": [], "message": "All sessions revoked successfully."}
+{"data": [], "message": "تمام نشست‌ها با موفقیت باطل شدند."}
 ```
 
 HTTP `200` موفق؛ `401` احراز هویت ناموفق؛ `403` نقش ناکافی. خطاها در قالب [API-CONVENTIONS.md](../API-CONVENTIONS.md) هستند. Logout قبلی همچنان فقط نشست جاری را باطل می‌کند.

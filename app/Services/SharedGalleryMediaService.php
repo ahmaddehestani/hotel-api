@@ -31,11 +31,11 @@ class SharedGalleryMediaService
             $lockedMedia = GalleryMedia::query()->whereKey($media->getKey())->lockForUpdate()->firstOrFail();
             abort_unless($lockedMedia->model_type === (new SharedMediaOwner)->getMorphClass()
                 && $lockedMedia->collection_name === 'hotel-images'
-                && in_array($lockedMedia->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true), 422, 'Invalid shared gallery media.');
+                && in_array($lockedMedia->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true), 422, 'رسانه مشترک گالری نامعتبر است.');
             try {
                 $hotel->sharedGalleryMedia()->attach($lockedMedia->getKey(), $attributes);
             } catch (UniqueConstraintViolationException $exception) {
-                abort(409, 'Media is already attached to this hotel.');
+                abort(409, 'رسانه قبلاً به همین هتل اختصاص یافته است.');
             }
         });
     }

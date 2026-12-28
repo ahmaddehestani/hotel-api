@@ -15,8 +15,8 @@ class AdminGalleryUploadRequest extends ApiFormRequest
     {
         $validator->after(function ($validator): void {
             if ($this->hasFile('file') && ($this->hasFile('files') || $this->file('files'))) {
-                $validator->errors()->add('file', 'The file field cannot be sent together with files.');
-                $validator->errors()->add('files', 'The files field cannot be sent together with file.');
+                $validator->errors()->add('file', 'ارسال هم‌زمان فایل تکی و مجموعه فایل‌ها مجاز نیست.');
+                $validator->errors()->add('files', 'ارسال هم‌زمان مجموعه فایل‌ها و فایل تکی مجاز نیست.');
             }
         });
     }

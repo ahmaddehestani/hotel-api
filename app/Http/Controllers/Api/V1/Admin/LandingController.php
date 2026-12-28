@@ -45,7 +45,7 @@ class LandingController extends ApiBaseController
 
         return $this->paginatedResponse(
             AdminLandingResource::collection($query->paginate($filters['per_page'] ?? 20)),
-            'Landings retrieved successfully.'
+            'لندینگ‌ها با موفقیت دریافت شدند.'
         );
     }
 
@@ -53,52 +53,52 @@ class LandingController extends ApiBaseController
     {
         $landing = $landings->create($request->validated());
 
-        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'Landing created successfully.', 201);
+        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'لندینگ با موفقیت ایجاد شد.', 201);
     }
 
     public function show(Landing $landing, FaqService $faqs): JsonResponse
     {
-        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'Landing retrieved successfully.');
+        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'لندینگ با موفقیت دریافت شد.');
     }
 
     public function update(LandingRequest $request, Landing $landing, LandingService $landings, FaqService $faqs): JsonResponse
     {
         $landing = $landings->update($landing, $request->validated());
 
-        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'Landing updated successfully.');
+        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'لندینگ با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Landing $landing): JsonResponse
     {
         \Illuminate\Support\Facades\DB::transaction(fn () => $landing->delete(), 3);
 
-        return $this->successResponse([], 'Landing deleted successfully.');
+        return $this->successResponse([], 'لندینگ با موفقیت حذف شد.');
     }
 
     public function replaceHotels(LandingHotelReplaceRequest $request, Landing $landing, LandingService $landings, FaqService $faqs): JsonResponse
     {
         $landing = $landings->replaceHotels($landing, $request->validated('hotel_ids'));
 
-        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'Landing hotels replaced successfully.');
+        return $this->successResponse(AdminLandingResource::make($this->loadManageRelations($landing, $faqs)), 'هتل‌های مرتبط با لندینگ با موفقیت جایگزین شدند.');
     }
 
     public function storeFeaturedImage(LandingFeaturedImageRequest $request, Landing $landing): JsonResponse
     {
         $details = ValidMediaUpload::inspect($request->file('file'));
-        abort_if($details === null, 422, 'The uploaded image is invalid.');
+        abort_if($details === null, 422, 'تصویر بارگذاری‌شده نامعتبر است.');
 
         $media = $landing->addMediaFromRequest('file')
             ->usingFileName(Str::uuid()->toString().'.'.$details['extension'])
             ->toMediaCollection('featured_image', 'public');
 
-        return $this->successResponse(MediaResource::make($media), 'Landing featured image uploaded successfully.', 201);
+        return $this->successResponse(MediaResource::make($media), 'تصویر شاخص لندینگ با موفقیت بارگذاری شد.', 201);
     }
 
     public function deleteFeaturedImage(Landing $landing): JsonResponse
     {
         $landing->clearMediaCollection('featured_image');
 
-        return $this->successResponse([], 'Landing featured image deleted successfully.');
+        return $this->successResponse([], 'تصویر شاخص لندینگ با موفقیت حذف شد.');
     }
 
     private function loadManageRelations(Landing $landing, FaqService $faqs): Landing

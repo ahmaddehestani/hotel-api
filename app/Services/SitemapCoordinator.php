@@ -15,7 +15,7 @@ class SitemapCoordinator
         foreach ($this->source->entries() as $entry) {
             $url = $entry['loc'];
             if (! isset($entries[$url])) {
-                if (count($entries) >= SitemapXmlWriter::MAX_URLS) throw new RuntimeException('Sitemap limit exceeded.');
+                if (count($entries) >= SitemapXmlWriter::MAX_URLS) throw new RuntimeException('تعداد نشانی‌های نقشه سایت از حد مجاز گذشته است.');
                 $entries[$url] = $entry;
             } elseif (($entry['lastmod'] ?? '') > ($entries[$url]['lastmod'] ?? '')) {
                 $entries[$url] = $entry;

@@ -7403,10 +7403,11 @@
                         "schema": {
                             "type": "string",
                             "enum": [
-                                "room_only",
                                 "breakfast",
-                                "half_board",
+                                "breakfast_lunch",
                                 "full_board",
+                                "room_only",
+                                "half_board",
                                 "all_inclusive"
                             ]
                         }
@@ -7573,10 +7574,11 @@
                         "schema": {
                             "type": "string",
                             "enum": [
-                                "room_only",
                                 "breakfast",
-                                "half_board",
+                                "breakfast_lunch",
                                 "full_board",
+                                "room_only",
+                                "half_board",
                                 "all_inclusive"
                             ]
                         }
@@ -22971,7 +22973,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Password changed successfully.",
+                        "description": "رمز عبور با موفقیت تغییر شد.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -23617,10 +23619,11 @@
                     "meal_plan_type": {
                         "type": "string",
                         "enum": [
-                            "room_only",
                             "breakfast",
-                            "half_board",
+                            "breakfast_lunch",
                             "full_board",
+                            "room_only",
+                            "half_board",
                             "all_inclusive"
                         ]
                     },
@@ -23983,10 +23986,11 @@
                     "meal_plan_type": {
                         "type": "string",
                         "enum": [
-                            "room_only",
                             "breakfast",
-                            "half_board",
+                            "breakfast_lunch",
                             "full_board",
+                            "room_only",
+                            "half_board",
                             "all_inclusive"
                         ]
                     },
@@ -24646,15 +24650,17 @@
                     "meal_plan_type": {
                         "type": "string",
                         "enum": [
-                            "room_only",
                             "breakfast",
-                            "half_board",
+                            "breakfast_lunch",
                             "full_board",
+                            "room_only",
+                            "half_board",
                             "all_inclusive"
                         ]
                     },
                     "meal_plan_label": {
-                        "type": "string"
+                        "type": "string",
+                        "example": "با صبحانه و ناهار"
                     },
                     "is_active": {
                         "type": "boolean"
@@ -24782,15 +24788,17 @@
                     "meal_plan_type": {
                         "type": "string",
                         "enum": [
-                            "room_only",
                             "breakfast",
-                            "half_board",
+                            "breakfast_lunch",
                             "full_board",
+                            "room_only",
+                            "half_board",
                             "all_inclusive"
                         ]
                     },
                     "meal_plan_label": {
-                        "type": "string"
+                        "type": "string",
+                        "example": "با صبحانه و ناهار"
                     },
                     "base_price": {
                         "type": [
@@ -26260,15 +26268,17 @@
                                         "value": {
                                             "type": "string",
                                             "enum": [
-                                                "room_only",
                                                 "breakfast",
-                                                "half_board",
+                                                "breakfast_lunch",
                                                 "full_board",
+                                                "room_only",
+                                                "half_board",
                                                 "all_inclusive"
                                             ]
                                         },
                                         "label": {
-                                            "type": "string"
+                                            "type": "string",
+                                            "example": "با صبحانه و ناهار"
                                         }
                                     },
                                     "required": [

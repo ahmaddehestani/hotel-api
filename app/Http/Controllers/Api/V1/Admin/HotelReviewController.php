@@ -17,19 +17,19 @@ class HotelReviewController extends ApiBaseController
         $filters = $request->validated();
         $query = $this->filteredQuery($filters)->where('hotel_id', $hotel->getKey());
 
-        return $this->paginatedResponse(AdminHotelReviewResource::collection($query->paginate($filters['per_page'] ?? 20)), 'Hotel reviews retrieved successfully.');
+        return $this->paginatedResponse(AdminHotelReviewResource::collection($query->paginate($filters['per_page'] ?? 20)), 'نظرات هتل با موفقیت دریافت شدند.');
     }
 
     public function all(AdminHotelReviewIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();
 
-        return $this->paginatedResponse(AdminHotelReviewResource::collection($this->filteredQuery($filters)->paginate($filters['per_page'] ?? 20)), 'Hotel reviews retrieved successfully.');
+        return $this->paginatedResponse(AdminHotelReviewResource::collection($this->filteredQuery($filters)->paginate($filters['per_page'] ?? 20)), 'نظرات هتل با موفقیت دریافت شدند.');
     }
 
     public function show(HotelReview $review): JsonResponse
     {
-        return $this->successResponse(AdminHotelReviewResource::make($review), 'Hotel review retrieved successfully.');
+        return $this->successResponse(AdminHotelReviewResource::make($review), 'نظر هتل با موفقیت دریافت شد.');
     }
 
     public function update(UpdateHotelReviewRequest $request, Hotel $hotel, HotelReview $review): JsonResponse
@@ -47,7 +47,7 @@ class HotelReviewController extends ApiBaseController
     {
         $review->delete();
 
-        return $this->successResponse([], 'Hotel review deleted successfully.');
+        return $this->successResponse([], 'نظر هتل با موفقیت حذف شد.');
     }
 
     private function saveReview(UpdateHotelReviewRequest $request, HotelReview $review): JsonResponse
@@ -57,7 +57,7 @@ class HotelReviewController extends ApiBaseController
             $data['manager_replied_at'] = filled($data['manager_reply']) ? now() : null;
         }
         $review->update($data);
-        return $this->successResponse(AdminHotelReviewResource::make($review->refresh()), 'Hotel review updated successfully.');
+        return $this->successResponse(AdminHotelReviewResource::make($review->refresh()), 'نظر هتل با موفقیت به‌روزرسانی شد.');
     }
 
     private function filteredQuery(array $filters): \Illuminate\Database\Eloquent\Builder

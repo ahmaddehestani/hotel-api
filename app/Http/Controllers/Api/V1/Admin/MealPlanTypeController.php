@@ -10,6 +10,6 @@ class MealPlanTypeController extends ApiBaseController
 {
     public function index(): JsonResponse
     {
-        return $this->successResponse(MealPlanType::options(), 'Meal plan types retrieved successfully.');
+        return $this->successResponse(MealPlanType::options(), 'انواع وعده‌های غذایی با موفقیت دریافت شدند.');
     }
 }
